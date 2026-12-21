@@ -1,0 +1,18 @@
+/* Notifications: header bell + badge, page cards (matches the Joyn app's Notifications screen) */
+.nbell{position:relative}
+.nbell .nb{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--red,#c8202b);color:#fff;font:800 11px/19px var(--font,inherit);text-align:center;border:2px solid #fff;box-sizing:content-box;pointer-events:none}
+.nbell .nb[hidden]{display:none}
+.tr .ib2.nbell{display:grid!important}           /* the 960-1139px rule that hides the 2nd header button must not hide the bell */
+.nt-seg{margin-bottom:14px}
+.nt-l{display:grid;gap:10px}
+.nt-c{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.nt-c.unread{border-left:4px solid var(--red,#c8202b);background:#fffafa}
+.nt-m{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;font:inherit;color:inherit;padding:4px;border-radius:12px;cursor:pointer}
+.nt-m:hover{background:var(--soft,#f6f6f8)}.nt-m:focus-visible{outline:2px solid var(--ink,#111);outline-offset:2px}
+.nt-i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--soft,#f1f1f5)}
+.nt-stock{background:#fdecee;color:var(--red,#c8202b)}.nt-pay{background:#fff4e0;color:#b45309}.nt-sys{background:#eef2ff;color:#4338ca}
+.nt-t{display:flex;flex-direction:column;gap:2px;min-width:0}.nt-t b{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nt-b{color:var(--ink2,#444);overflow-wrap:anywhere}
+.nt-u{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--red,#c8202b);color:#fff;border-radius:99px;padding:2px 7px}
+.nt-a{display:flex;gap:6px;flex:none}
+@media(max-width:560px){.nt-c{flex-wrap:wrap}.nt-a{width:100%;justify-content:flex-end}}

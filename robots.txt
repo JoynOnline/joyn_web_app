@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app.html
+Disallow: /careers-sent.html
+Disallow: /gtm-backup-20261206T082834/
+Disallow: /error_pages/
+
+Sitemap: https://joynonline.com/sitemap.xml

@@ -1,0 +1,23 @@
+/* "Continue with Google" button + "or" divider — shared by login.html and signup.html (js/google-auth.js) */
+.ga-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:1.5px solid #D0D6E1!important;background:#fff!important;color:#0B1220!important;cursor:pointer;
+  font-family:'Inter',system-ui,sans-serif;font-weight:600;transition:background .2s,border-color .2s,box-shadow .25s}
+.ga-btn:hover{background:#F6F8FC!important;border-color:#AEB8C9!important;box-shadow:0 12px 26px -18px rgba(11,18,32,.45)}
+.ga-btn:focus-visible{outline:2px solid #0B1220;outline-offset:3px}
+.ga-btn .ga-g{flex:none;width:20px;height:20px}
+.ga-btn[disabled]{opacity:.7;cursor:progress;box-shadow:none}
+.ga-btn .ga-sp{display:none;flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #D0D6E1;border-top-color:#0B1220;animation:gaSpin .7s linear infinite}
+.ga-btn.loading .ga-sp{display:block}.ga-btn.loading .ga-g{display:none}
+@keyframes gaSpin{to{transform:rotate(360deg)}}
+.ga-or{display:flex;align-items:center;gap:14px;color:#6B7280;font:400 14px 'Inter',system-ui,sans-serif}
+.ga-or::before,.ga-or::after{content:"";flex:1;height:1px;background:#E1E6EE}
+/* the Google option is for step 1 only; while entering the one-time code it steps aside */
+.lg-card:has(.st[data-step="2"]:not([hidden])) .ga,.au-form:has(.st[data-step="2"]:not([hidden])) .ga{display:none}
+
+/* login.html sizing */
+.lg-card .ga-btn{margin-top:0;height:58px;border-radius:14px;font-size:17px}
+/* signup.html sizing: follows the sign-up card's own button scale */
+.au-form .ga-or{margin-top:calc(var(--a,1.4px)*16);font-size:calc(var(--a,1.4px)*11.5)}
+.au-form .ga-btn{margin-top:calc(var(--a,1.4px)*14)!important;font-size:calc(var(--a,1.4px)*13.5)}
+.au-form .ga-btn .ga-g{width:calc(var(--a,1.4px)*15);height:calc(var(--a,1.4px)*15)}
+@media(max-width:640px){.lg-card .ga-btn{height:54px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.ga-btn .ga-sp{animation-duration:1.6s}}

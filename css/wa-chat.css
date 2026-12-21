@@ -1,0 +1,85 @@
+/* JOYN WhatsApp support chat — same widget as the mobile app (floating button + chat popup -> WhatsApp).
+   Loaded automatically by js/wa-chat.js. Black & white with WhatsApp green for the WhatsApp actions. */
+.wac{--wa:#25D366;--wa-d:#128C7E;--ink:#0B1220;--mut:#667085;--line:#E4E7EC;--bg:#EFEAE2;--off:0px;
+  position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + var(--off) + env(safe-area-inset-bottom,0px));z-index:25;
+  font-family:inherit;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.4}
+.wac *,.wac *::before,.wac *::after{box-sizing:border-box}
+.wac button{font:inherit;color:inherit}
+.wac[hidden]{display:none}
+
+/* floating button */
+.wac-fab{position:relative;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--wa);color:#fff!important;cursor:pointer;
+  box-shadow:0 14px 30px -10px rgba(18,140,126,.55),0 2px 6px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s}
+.wac-fab:hover{transform:translateY(-2px) scale(1.03);background:#20bd5a}
+.wac-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wac-fab svg{width:32px;height:32px;transition:transform .3s,opacity .2s}
+.wac-fab .wac-x{position:absolute;width:24px;height:24px;opacity:0;transform:rotate(-90deg)}
+.wac.open .wac-fab .wac-logo{opacity:0;transform:rotate(90deg) scale(.6)}
+.wac.open .wac-fab .wac-x{opacity:1;transform:none}
+.wac-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#F04438;border:2px solid #fff}
+.wac.open .wac-dot,.wac.seen .wac-dot{display:none}
+
+/* small "need help?" hint next to the button */
+.wac-hint{position:absolute;right:72px;bottom:8px;display:flex;align-items:center;gap:8px;width:max-content;max-width:min(260px,calc(100vw - 110px));padding:10px 12px 10px 14px;border-radius:14px 14px 4px 14px;
+  background:#fff;box-shadow:0 12px 30px -12px rgba(16,24,40,.35),0 0 0 1px rgba(16,24,40,.06);font-size:14px;font-weight:500;cursor:pointer;
+  opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.wac-hint.show{opacity:1;transform:none;pointer-events:auto}
+.wac-hint button{display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:50%;background:#F2F4F7;cursor:pointer;flex:none}
+.wac-hint button svg{width:12px;height:12px}
+
+/* popup */
+.wac-pop{position:absolute;right:0;bottom:76px;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100svh - 120px - var(--off)));display:flex;flex-direction:column;
+  border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -20px rgba(16,24,40,.45),0 0 0 1px rgba(16,24,40,.08);
+  transform-origin:bottom right;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .22s,transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
+.wac.open .wac-pop{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s,transform .28s cubic-bezier(.2,.7,.2,1)}
+.wac-hd{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--ink);color:#fff}
+.wac-av{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:visible}
+.wac-av img{width:30px;height:30px;object-fit:contain;border-radius:50%}
+.wac-av::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--wa);border:2px solid var(--ink)}
+.wac-ttl{flex:1;min-width:0}
+.wac-ttl b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.wac-ttl span{display:block;font-size:12.5px;color:rgba(255,255,255,.72)}
+.wac-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff!important;cursor:pointer}
+.wac-close:hover{background:rgba(255,255,255,.2)}
+.wac-close svg{width:18px;height:18px}
+
+.wac-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23000' fill-opacity='.035'%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3Ccircle cx='38' cy='28' r='2'/%3E%3Ccircle cx='18' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.wac-day{align-self:center;margin:0 0 4px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.85);font-size:11.5px;color:var(--mut)}
+.wac-msg{max-width:84%;padding:9px 12px 8px;border-radius:12px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;overflow-wrap:anywhere;animation:wacIn .3s cubic-bezier(.2,.7,.2,1)}
+.wac-msg time{display:block;margin-top:3px;text-align:right;font-size:10.5px;color:var(--mut)}
+.wac-bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.wac-me{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}
+.wac-msg a{color:var(--wa-d);font-weight:600}
+.wac-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:12px;border-top-left-radius:4px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wac-typing i{width:7px;height:7px;border-radius:50%;background:#98A2B3;animation:wacDot 1.2s infinite}
+.wac-typing i:nth-child(2){animation-delay:.15s}.wac-typing i:nth-child(3){animation-delay:.3s}
+.wac-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 4px;animation:wacIn .3s cubic-bezier(.2,.7,.2,1)}
+.wac-chip{padding:8px 12px;border:1px solid #D0D5DD;border-radius:999px;background:#fff;font-size:13.5px!important;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.wac-chip:hover{border-color:var(--ink);background:#F9FAFB}
+.wac-chip--wa{background:var(--ink);border-color:var(--ink);color:#fff!important}
+.wac-chip--wa:hover{background:#1d2939}
+.wac-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.wac-ft{display:flex;align-items:flex-end;gap:8px;padding:10px 10px 8px;background:#F0F2F5;border-top:1px solid var(--line)}
+.wac-ft textarea{flex:1;min-width:0;height:44px;max-height:110px;resize:none;padding:11px 14px;border:0;border-radius:22px;background:#fff;font:inherit;font-size:15px;line-height:1.45;color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--line)}
+.wac-ft textarea:focus{box-shadow:0 0 0 2px var(--ink)}
+.wac-send{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--wa);color:#fff!important;cursor:pointer;transition:background .2s,transform .2s}
+.wac-send:hover{background:var(--wa-d)}
+.wac-send:active{transform:scale(.94)}
+.wac-send svg{width:20px;height:20px;margin-left:2px}
+.wac-note{padding:0 12px 9px;background:#F0F2F5;text-align:center;font-size:11.5px;color:var(--mut)}
+.wac-note svg{width:12px;height:12px;vertical-align:-2px;color:var(--wa-d)}
+
+@keyframes wacIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wacDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* phones: full-width sheet */
+@media(max-width:520px){
+  .wac{right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--off) + env(safe-area-inset-bottom,0px))}
+  .wac-fab{width:56px;height:56px}.wac-fab svg{width:30px;height:30px}
+  .wac-pop{position:fixed;left:8px;right:8px;bottom:calc(84px + var(--off) + env(safe-area-inset-bottom,0px));width:auto;height:min(560px,calc(100svh - 110px - var(--off)))}
+  .wac-hint{right:66px}
+}
+@media(prefers-reduced-motion:reduce){.wac *,.wac-pop{animation:none!important;transition:none!important}}
+@media print{.wac{display:none!important}}

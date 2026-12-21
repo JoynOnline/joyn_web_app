@@ -1,0 +1,49 @@
+
+name: Deploy UAT Frontend
+
+on:
+  push:
+    branches:
+      - uat
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install sshpass and rsync
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass rsync
+
+      - name: Deploy frontend to MilesWeb
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+          DEPLOY_PATH: /var/www/569a273d-2a91-4b42-9e8e-3291f181463f/uat.web
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SERVER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          export SSHPASS="$SERVER_PASSWORD"
+
+          rsync -avz \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.htaccess' \
+            --exclude='*.swp' \
+            -e "sshpass -e ssh -p $SERVER_PORT -o StrictHostKeyChecking=yes" \
+            ./ "$SERVER_USER@$SERVER_HOST:$DEPLOY_PATH/"

@@ -1,0 +1,224 @@
+/* JOYN — Sales list redesign ("Clean Status-First").
+   Loaded after items.css. Every rule is scoped to .pu-lwrap.slx, so Purchases and every other screen are untouched.
+   Presentation only: all data-* hooks, ids and behaviour of the Sales list are unchanged. */
+
+.pu-lwrap.slx,.pu-form.slx2{--slx-orange:#c2570c;--slx-orange-bg:#fff4ea;--slx-orange-line:#f3c9a1;--slx-green:#15803d;--slx-green-bg:#dcf5e5}
+
+/* ---------- header: light, calm, one clear primary action ---------- */
+.slx .pu-lhero{background:transparent;color:var(--ink);padding:4px 0 0;border-radius:0;overflow:visible;margin-bottom:16px}
+.slx .pu-lhero .pu-hrow{gap:14px;flex-wrap:wrap}
+.slx .pu-lhero h1{color:var(--ink);font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.slx .pu-lhero .pu-hsub{color:var(--mut);font-size:14px;font-weight:600;margin-top:4px}
+.slx .pu-lt{gap:16px}
+.slx .pu-lt .ib{width:48px;height:48px;border-radius:50%;background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.slx .pu-lt .ib:hover{background:#2a2a31;border-color:#2a2a31}
+.slx .pu-lhero .pu-hbtn{display:flex;gap:10px;align-items:center}
+.slx .pu-lhero .pu-hbtn .ib{background:#fff;border:1px solid var(--line);color:var(--ink);width:48px;height:48px;border-radius:16px;box-shadow:var(--sh)}
+.slx .pu-lhero .pu-hbtn .ib:hover{border-color:#cfc6b8;background:#fff}
+.slx .pu-lhero .pu-hbtn .ib[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
+.slx .pu-lhero .pu-hbtn .ib[aria-pressed=false]{opacity:1}
+.slx-newtop{min-height:48px;padding:0 24px;border-radius:16px;font-weight:800;font-size:15px;box-shadow:0 12px 24px -10px rgba(200,32,43,.55)}
+.slx-newtop:hover{filter:brightness(1.05)}
+
+/* ---------- summary tiles (display only, from the same filtered list) ---------- */
+.slx-stats{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.slx-stats:empty{display:none}
+.slx-s{background:#fff;border:2px solid transparent;border-radius:20px;padding:16px 20px;box-shadow:var(--sh);min-width:0}
+.slx-s small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.slx-s b{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slx-s i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--slx-green);margin-top:2px}
+.slx-s.dk{background:var(--ink);color:#fff}.slx-s.dk small{color:#a8a29a}
+.slx-s.or{background:var(--slx-orange-bg);border-color:var(--slx-orange-line)}.slx-s.or b{color:var(--slx-orange)}
+
+/* ---------- filters: same fields, calmer and more compact ---------- */
+.slx .pu-filters{border-radius:24px;padding:16px 20px 18px;margin-bottom:14px}
+.slx .pu-fh{margin-bottom:12px;gap:10px}
+.slx .pu-fh .pu-fbar{display:none}
+.slx .pu-fh b{font-size:17px;letter-spacing:-.02em}
+.slx .pu-fh .pu-oi.sm{width:34px;height:34px;border-radius:50%}
+.slx .pu-gear{border:1px solid var(--line);box-shadow:none;border-radius:12px;background:#fff}
+.slx .pu-gear:hover{background:var(--soft)}
+.slx .slx-fgrid{gap:12px 14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.slx .slx-fgrid>.slx-f{grid-column:span 3}
+.slx .slx-fgrid>.slx-fd{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,460px) 1fr;column-gap:20px;row-gap:5px;align-items:center}
+.slx .slx-fd>.lab{grid-column:1/-1;margin:0}.slx .slx-fd .slx-qk{margin-top:0}
+.slx .slx-f .lab{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut);margin-bottom:5px}
+.slx .slx-f .inp,.slx .slx-f select{min-height:46px;border-radius:14px;border:1.5px solid #e6dfd2;background:#fff;font-weight:600;transition:border-color .15s,box-shadow .15s}
+.slx .slx-f .inp:hover,.slx .slx-f select:hover{border-color:#cfc6b8}
+.slx .slx-f .inp:focus,.slx .slx-f select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,20,.08);outline:0}
+.slx .slx-qk{gap:6px;margin-top:10px}
+.slx .slx-q{min-height:38px;padding:0 15px;border:1.5px solid #e6dfd2;font-weight:700;color:#4a443d;transition:background .15s,border-color .15s,color .15s}
+.slx .slx-q:hover{border-color:#b9b0a2;background:var(--soft)}
+.slx .slx-q.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.slx .slx-pills{margin-top:14px}
+.slx .pu-fh .b.sm{border-radius:99px;font-weight:800}
+
+/* ---------- list: status-first table on desktop ---------- */
+.slx .pu-cards.slx-tbl{display:block;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+.slx-th,.slx .slx-tbl .pu-oc2,.slx-tf{display:grid;grid-template-columns:130px minmax(0,2fr) minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 104px;column-gap:14px;align-items:center;padding:0 26px}
+.slx-th{height:46px;background:#faf7f1;color:#8a8379;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+.slx-tf{height:56px;background:#faf7f1;border-top:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.slx-tf span:nth-child(2),.slx-tf span:nth-child(3),.slx-tf span:nth-child(4){color:var(--ink)}
+.slx-tf span:first-child{grid-column:1/4}
+.slx-tf span:nth-child(2){grid-column:4}.slx-tf span:nth-child(3){grid-column:5}.slx-tf span:nth-child(4){grid-column:6}
+.slx-tf .slx-due{color:var(--slx-orange)}
+.slx .slx-tbl .pu-oc2{border:0;border-top:1px solid #f0eadf;border-radius:0;box-shadow:none;min-height:74px;padding-top:12px;padding-bottom:12px;row-gap:0;transition:background .15s,box-shadow .15s;gap:0 14px}
+.slx .slx-tbl .pu-oc2:hover{background:#fbf9f4;box-shadow:inset 4px 0 0 var(--ink);border-color:#f0eadf}
+.slx .slx-tbl .pu-oc2:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.slx .slx-tbl .pu-c1,.slx .slx-tbl .pu-c2,.slx .slx-tbl .pu-c3{display:contents}
+.slx .slx-tbl .pu-st{grid-column:1;grid-row:1/3;justify-self:start}
+.slx .slx-tbl .pu-cn{grid-column:2;grid-row:1;align-self:end;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.slx .slx-tbl .pu-cno{grid-column:2;grid-row:2;align-self:start;font-size:12px}
+.slx .slx-tbl .pu-cd{grid-column:3;grid-row:1/3;font-size:14px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slx .slx-tbl .pu-c3>div:nth-child(1){grid-column:4;grid-row:1/3}
+.slx .slx-tbl .pu-c3>div:nth-child(2){grid-column:5;grid-row:1/3}
+.slx .slx-tbl .pu-c3>div:nth-child(3){grid-column:6;grid-row:1/3}
+.slx .slx-tbl .pu-c3 .pu-ca{grid-column:7;grid-row:1/3;justify-self:end}
+.slx .slx-tbl .pu-c3 small{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slx .slx-tbl .pu-c3 b{font-size:15px;font-weight:700}
+.slx .slx-tbl .pu-c3>div:nth-child(3) b:not(.slx-due){color:#a39b8f;font-weight:600}
+.slx .slx-tbl .pu-c3 .slx-due{color:var(--slx-orange);font-weight:800}
+
+/* status chip with a dot (text stays PAID / CREDIT) */
+.slx .pu-st{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;font-size:12px;font-weight:800;letter-spacing:.04em;line-height:1.2}
+.slx .pu-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.slx .pu-st.paid{background:var(--slx-green-bg);color:var(--slx-green)}
+.slx .pu-st.pending{background:#ffe9d2;color:var(--slx-orange)}
+
+/* row actions: Share is primary, Delete is calm until hovered */
+.slx .pu-ca{gap:8px}
+.slx .pu-ic{width:40px;height:40px;border-radius:12px;background:#f4efe6;color:var(--ink);transition:background .15s,color .15s}
+.slx .pu-ic:hover{background:#e9e2d6}
+.slx .pu-ic[data-lm^="sale-share"]{background:var(--ink);color:#fff}
+.slx .pu-ic[data-lm^="sale-share"]:hover{background:#2a2a31}
+.slx .pu-ic>svg,.slx .pu-ic>i{width:19px;height:19px}
+.slx .slx-del{color:#6b645d}.slx .slx-del:hover{background:#fee2e2;color:#c8202b}
+.slx .pu-ic:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* pager, empty state */
+.slx .pu-pager{margin-top:14px;font-weight:600}
+.slx .pu-empty2{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}
+
+/* desktop: New Sale lives in the header; the bottom bar is for phones */
+@media(min-width:901px){.slx .pu-addbar{display:none}}
+@media(max-width:900px){.slx-newtop{display:none}}
+
+/* ---------- tablet / phone: calm cards ---------- */
+@media(max-width:900px){
+ .slx-th,.slx-tf{display:none}
+ .slx .pu-cards.slx-tbl{display:grid;gap:12px;background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+ .slx .slx-tbl .pu-oc2{display:grid;grid-template-columns:none;padding:16px 18px;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);min-height:0}
+ .slx .slx-tbl .pu-oc2:hover{box-shadow:var(--sh);background:#fff;border-color:#cfc6b8}
+ .slx .slx-tbl .pu-c1,.slx .slx-tbl .pu-c2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .slx .slx-tbl .pu-c3{display:grid}
+ .slx .slx-tbl .pu-st,.slx .slx-tbl .pu-cn,.slx .slx-tbl .pu-cno,.slx .slx-tbl .pu-cd,.slx .slx-tbl .pu-c3>div,.slx .slx-tbl .pu-c3>div:nth-child(n),.slx .slx-tbl .pu-c3 .pu-ca{grid-column:auto;grid-row:auto;align-self:auto;justify-self:auto}
+ .slx .slx-tbl .pu-c3{grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:12px}
+ .slx .slx-tbl .pu-cn{font-size:18px}
+ .slx .slx-tbl .pu-cd{font-size:13px;font-weight:600;color:var(--mut)}
+ .slx .slx-tbl .pu-c3 small{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;font-size:12px}
+ .slx .slx-tbl .pu-c3 b{font-size:18px;font-weight:700}
+ .slx .pu-ic{width:44px;height:44px}
+ .slx-stats{display:flex;overflow-x:auto;gap:10px;margin:0 -16px 14px;padding:2px 16px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+ .slx-stats::-webkit-scrollbar{display:none}
+ .slx-s{flex:none;min-width:158px;scroll-snap-align:start;padding:14px 16px}
+ .slx-s b{font-size:21px}
+}
+@media(max-width:900px){.slx .slx-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.slx .slx-fgrid>.slx-f,.slx .slx-fgrid>.slx-fd{grid-column:1/-1;grid-template-columns:1fr}}
+@media(max-width:560px){
+ .slx .pu-lhero .pu-hrow{flex-wrap:nowrap;gap:10px}.slx .pu-lt{min-width:0;flex:1;gap:12px}.slx .pu-lt>div{min-width:0}.slx .pu-lhero h1{font-size:28px}.slx .pu-lhero .pu-hsub{font-size:12px;line-height:1.35}
+ .slx .pu-lhero .pu-hbtn{gap:8px}.slx .pu-lhero .pu-hbtn .ib{width:44px;height:44px;border-radius:14px}.slx .pu-lt .ib{width:44px;height:44px}
+ .slx .pu-cards.slx-tbl{grid-template-columns:1fr}
+ .slx .slx-fgrid{grid-template-columns:1fr}
+ .slx .pu-filters{padding:14px 16px 16px;border-radius:22px}
+}
+@media(max-width:430px){.slx .slx-tbl .pu-c3{grid-template-columns:1fr 1fr}.slx .slx-tbl .pu-c3 .pu-ca{grid-column:1/-1;justify-content:flex-end}}
+
+@media(prefers-reduced-motion:reduce){.slx *{transition:none!important}}
+@media print{.slx-stats,.slx-th,.slx-tf{display:none}}
+
+/* =====================================================================
+   SALES — New Sale / Edit Sale / Sale details  (.pu-form.slx2)
+   Same family as the Sales list: light header, stat tiles, calm cards,
+   one clear primary action. Presentation only — markup hooks, ids and
+   behaviour are untouched. Purchases keeps its own look (scoped to slx2).
+   ===================================================================== */
+
+/* header */
+.pu-form.slx2 .pu-hero{background:transparent;color:var(--ink);padding:4px 0 0;border-radius:0;overflow:visible;margin-bottom:16px}
+.pu-form.slx2 .pu-hero h1{color:var(--ink);font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:14px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pu-form.slx2 .pu-hsub{color:var(--mut);font-size:14px;font-weight:600;margin:4px 0 16px}
+.pu-form.slx2 .pu-hrow>.ib{width:48px;height:48px;border-radius:50%;background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.pu-form.slx2 .pu-hrow>.ib:hover{background:#2a2a31}
+.pu-form.slx2 .pu-hbtn{gap:10px}
+.pu-form.slx2 .pu-hbtn .ib{width:48px;height:48px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:var(--sh)}
+.pu-form.slx2 .pu-hbtn .ib:hover{background:#fff;border-color:#cfc6b8}
+.pu-form.slx2 .pu-hbtn .ib[aria-label="Delete sale"]:hover{background:#fee2e2;color:#c8202b;border-color:#f5b5b5}
+.pu-form.slx2 .pu-ring circle:nth-of-type(1){stroke:#e6dfd2}
+.pu-form.slx2 .pu-ring circle:nth-of-type(2){stroke:var(--ink)}
+.pu-form.slx2 .pu-ring text{fill:var(--ink)}
+
+/* stat tiles */
+.pu-form.slx2 .pu-tiles{gap:14px}
+.pu-form.slx2 .pu-tiles>div{background:#fff;border:2px solid transparent;border-radius:20px;padding:16px 20px;color:var(--mut);font-size:13px;box-shadow:var(--sh);min-width:0}
+.pu-form.slx2 .pu-tiles b{color:var(--ink);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis}
+.pu-form.slx2 .pu-tiles>div.dk{background:var(--ink);color:#a8a29a}
+.pu-form.slx2 .pu-tiles>div.dk b{color:#fff}
+.pu-form.slx2 .pu-tiles>div.or{background:var(--slx-orange-bg);border-color:var(--slx-orange-line);color:var(--slx-orange)}
+.pu-form.slx2 .pu-tiles>div.or b{color:var(--slx-orange)}
+
+/* cards */
+.pu-form.slx2 .card{border-radius:24px;border:1px solid var(--line);box-shadow:var(--sh);background:#fff}
+.pu-form.slx2 .pu-sh h2,.pu-form.slx2 .pu-ih h2{font-size:18px;letter-spacing:-.02em}
+.pu-form.slx2 .pu-oi.sm{background:#f4efe6;border-radius:12px}
+.pu-form.slx2 .pu-oi.sm.dk{background:var(--ink)}
+.pu-form.slx2 .pu-items{overflow:hidden}
+.pu-form.slx2 .pu-ih{background:#faf7f1;margin:-22px -22px 12px;padding:16px 22px;border-radius:0;border-bottom:1px solid var(--line)}
+
+/* fields — same look as the Sales filters */
+.pu-form.slx2 .inp,.pu-form.slx2 select.inp,.pu-form.slx2 textarea.inp,.pu-form.slx2 textarea{border:1.5px solid #e6dfd2;border-radius:14px;background:#fff;font-weight:600;transition:border-color .15s,box-shadow .15s}
+.pu-form.slx2 .inp:hover,.pu-form.slx2 textarea:hover{border-color:#cfc6b8}
+.pu-form.slx2 .inp:focus,.pu-form.slx2 textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,20,.08);outline:0}
+.pu-form.slx2 .pu-pick,.pu-form.slx2 .pu-row{background:#fff;border:1.5px solid #e6dfd2;border-radius:14px;min-height:54px;transition:border-color .15s,background .15s}
+.pu-form.slx2 .pu-pick:hover,.pu-form.slx2 .pu-row:hover{border-color:#b9b0a2;background:#fdfcf9}
+.pu-form.slx2 .pu-pick:focus-visible,.pu-form.slx2 .pu-row:focus-visible{border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,20,.08)}
+.pu-form.slx2 .lab{font-size:13px;font-weight:800;color:#4a443d}
+.pu-form.slx2 .pu-hint{font-size:13px}
+.pu-form.slx2 .pu-chipb{background:#fff;border:1.5px solid #e6dfd2;font-weight:800;min-height:40px}
+.pu-form.slx2 .pu-chipb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pu-form.slx2 .sxtog{background:#f4efe6;border-radius:16px;padding:4px;border:0}
+.pu-form.slx2 .sxtog button{border-radius:12px;min-height:44px;font-weight:800}
+.pu-form.slx2 .sxtog button.on{background:var(--ink);color:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.pu-form.slx2 .pu-order{padding-top:18px;padding-bottom:18px}
+
+/* summary */
+.pu-form.slx2 .pu-total{padding:16px 0}
+.pu-form.slx2 .pu-amt{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em}
+.pu-form.slx2 .pu-bal{border-radius:18px}
+.pu-form.slx2 .pu-brk .tot span,.pu-form.slx2 .kv span{color:var(--mut)}
+
+/* items table in the details page */
+.pu-form.slx2 .itd table{border-collapse:separate;border-spacing:0}
+.pu-form.slx2 .itd th{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#8a8379;background:#faf7f1}
+.pu-form.slx2 .itd tbody tr:hover td{background:#fbf9f4}
+
+/* action bar: bigger targets, one obvious primary */
+.pu-form.slx2 .pu-bar{border-radius:22px;padding:10px;gap:10px;border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.28)}
+.pu-form.slx2 .pu-bar .b{min-height:52px;border-radius:16px;font-weight:800}
+.pu-form.slx2 #pu-bar-s .pu-save{background:linear-gradient(135deg,#c8202b,#a3141d);border-color:transparent;color:#fff;box-shadow:0 12px 24px -10px rgba(200,32,43,.55)}
+.pu-form.slx2 #pu-bar-s .pu-save:hover{filter:brightness(1.06)}
+.pu-form.slx2 #pu-bar-s .pu-save:disabled{filter:grayscale(.4);opacity:.7;box-shadow:none}
+
+@media(max-width:640px){
+ .pu-form.slx2 .pu-tiles{gap:8px}
+ .pu-form.slx2 .pu-tiles>div{padding:12px 12px;border-radius:16px}
+ .pu-form.slx2 .pu-tiles b{font-size:17px}
+ .pu-form.slx2 .pu-hrow>.ib,.pu-form.slx2 .pu-hbtn .ib{width:44px;height:44px}
+ .pu-form.slx2 .pu-hbtn{gap:8px}
+ .pu-form.slx2 .pu-ih{margin:-18px -18px 10px;padding:14px 18px}
+}
+@media print{.pu-form.slx2 .pu-hero{background:#fff!important}.pu-form.slx2 .pu-tiles>div{box-shadow:none;border:1px solid #ddd}}
+
+/* two-column pages: the shorter column stays in view while the longer one scrolls (see js/sales-layout.js) */
+.pu-form.slx2 .pu-col.slx-stick{position:sticky;align-self:start}
+@media(max-width:900px){.pu-form.slx2 .pu-col.slx-stick{position:static}}
+@media print{.pu-form.slx2 .pu-col.slx-stick{position:static}}

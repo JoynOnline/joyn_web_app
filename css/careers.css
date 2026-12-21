@@ -1,0 +1,152 @@
+/* JOYN careers page (careers.html). Builds on css/home-v3.css + css/home-art.css (same fonts, buttons, curves)
+   and css/contact-modal.css (the application form uses the same black & white dialog as "Contact us"). */
+
+/* ---------- hero ---------- */
+.cr-hero-in{position:relative;z-index:1;max-width:900px;text-align:center;padding:clamp(48px,6vw,92px) 0 clamp(56px,6vw,96px)}
+.cr-hero .h3-h{margin-top:24px;font-size:clamp(38px,4.6vw,64px)}
+.cr-hero .h3-lead{max-width:680px;margin:26px auto 0}
+.cr-hero .h3-ctas{justify-content:center}
+.cr-out{background:#fff;color:var(--ink);border:1.5px solid #C9D1DE}
+.cr-out:hover{border-color:var(--ink);box-shadow:0 12px 26px -16px rgba(11,18,32,.4)}
+.cr-facts{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cr-facts li{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);
+  box-shadow:0 6px 16px -12px rgba(20,45,110,.35);font:500 14px var(--f);color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cr-facts li b{font-weight:700;color:var(--blue)}
+.cr-facts .ic{width:17px;height:17px;color:var(--blue)}
+
+/* ---------- life at JOYN ---------- */
+.cr-perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.cr-perk{min-height:0;padding:24px 22px}
+.cr-perk h3{margin-top:16px;font:700 17px/1.3 var(--f);letter-spacing:-.01em}
+.cr-perk p{margin-top:8px;font:400 14.5px/1.55 var(--f);color:var(--mut)}
+
+/* ---------- roles ---------- */
+.cr-rhd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cr-rhd .hd3 p{margin-top:12px;color:var(--mut);font:400 16px/1.5 var(--f)}
+.cr-filter{display:flex;flex-wrap:wrap;gap:8px}
+.cr-f{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font:600 14px var(--f);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.cr-f i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--soft);font-size:12px}
+.cr-f:hover{border-color:#B9C3D6}
+.cr-f.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cr-f.on i{background:rgba(255,255,255,.18);color:#fff}
+.cr-f:focus-visible,.cr-more:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cr-jobs{display:grid;gap:16px;margin-top:32px}
+.cr-none{margin-top:24px;text-align:center;color:var(--mut)}
+
+.cr-job{border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:box-shadow .3s,border-color .3s;scroll-margin-top:96px}
+.cr-job:hover,.cr-job.open{border-color:#CDD7EA;box-shadow:0 1px 2px rgba(15,30,70,.04),0 24px 48px -30px rgba(20,45,110,.4)}
+.cr-job[hidden]{display:none}
+.cr-job-hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:start;padding:26px 26px 24px}
+.cr-job-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#EEF3FF,#E2EAFF);color:var(--blue)}
+.cr-job-ic .ic{width:24px;height:24px}
+.cr-team{display:inline-block;font:700 11.5px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.cr-job-t h3{margin-top:8px;font:700 clamp(19px,1.7vw,23px)/1.25 var(--f);letter-spacing:-.02em}
+.cr-job-t h3 span{font-weight:500;color:var(--mut)}
+.cr-job-t>p{margin-top:8px;max-width:640px;font:400 15px/1.55 var(--f);color:#3D4659}
+.cr-meta{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cr-meta li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;background:var(--soft);border:1px solid var(--line2);font:500 13px var(--f);color:#3D4659}
+.cr-meta .ic{width:14px;height:14px;color:var(--mut)}
+.cr-job-act{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.cr-job-act .b3{margin:0;height:48px}
+.cr-more{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;
+  font:600 14px var(--f);color:var(--ink);cursor:pointer}
+.cr-more:hover{background:var(--soft)}
+.cr-chev{width:17px;height:17px;transition:transform .3s var(--ease)}
+.cr-job.open .cr-chev{transform:rotate(180deg)}
+
+/* smooth expand (grid rows 0fr -> 1fr) */
+.cr-job-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.cr-job.open .cr-job-d{grid-template-rows:1fr}
+.cr-job-dw{overflow:hidden;min-height:0}
+.cr-job-di{margin:0 26px;padding:24px 0 26px;border-top:1px solid var(--line);opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s var(--ease)}
+.cr-job.open .cr-job-di{opacity:1;transform:none;transition-delay:.08s}
+.js .cr-job:not(.open) .cr-job-d{visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
+.cr-job-di h4{font:700 15px/1.3 var(--f);letter-spacing:-.01em}
+.cr-about p,.cr-plus p,.cr-how p{margin-top:8px;font:400 15px/1.6 var(--f);color:#3D4659}
+.cr-about{max-width:900px}
+.cr-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:26px}
+.cr-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.cr-list li{display:grid;grid-template-columns:20px 1fr;gap:10px;font:400 14.5px/1.55 var(--f);color:#2B3446}
+.cr-tk{width:18px;height:18px;margin-top:2px;color:var(--ink)}
+.cr-tk path{stroke:var(--ink)}
+.cr-plus{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--soft);border:1px solid var(--line2)}
+.cr-how{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;padding:20px 22px;border-radius:16px;background:linear-gradient(180deg,#F3F7FF,#EAF1FF);border:1px solid #DCE6FA}
+.cr-how p{max-width:640px}
+.cr-how .b3{margin:0;flex:none}
+
+/* ---------- CV upload (inside the shared black & white dialog) ---------- */
+.ap-drop{position:relative;display:flex;align-items:center;gap:12px;min-height:calc(var(--h,46px) + 12px);padding:8px 14px;border:1.5px dashed #B7C0CE;border-radius:12px;background:#FAFBFC;
+  cursor:pointer;transition:border-color .2s,background .2s}
+.ap-drop:hover,.ap-drop.over{border-color:#111;background:#F3F4F6}
+.ap-drop:focus-within{border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,.12)}
+.ap-drop.bad{border-color:#B42318;background:#FFF8F7}
+.ap-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ap-drop-ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#111;color:#fff}
+.ap-drop-ic .ic{width:18px;height:18px}
+.ap-drop-t{display:flex;flex-direction:column;gap:2px;font:400 14px/1.3 var(--f);color:#333}
+.ap-drop-t b{font-weight:600;color:#111;text-decoration:underline;text-underline-offset:3px}
+.ap-drop-t small{font-size:12px;color:#6B7280}
+.ap-file{display:flex;align-items:center;gap:12px;min-height:calc(var(--h,46px) + 12px);padding:8px 8px 8px 12px;border:1.5px solid #111;border-radius:12px;background:#fff}
+.ap-file[hidden],.ap-drop[hidden]{display:none}
+.ap-file-ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#F3F4F6;color:#111}
+.ap-file-ic .ic{width:18px;height:18px}
+.ap-file-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font:400 14px/1.3 var(--f)}
+.ap-file-t b{font-weight:600;color:#111;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-file-t small{font-size:12px;color:#6B7280}
+.ap-file-x{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:none;color:#111;cursor:pointer}
+.ap-file-x:hover{background:#F3F4F6}
+.ap-file-x .ic{width:18px;height:18px}
+.ap .cm-sub{margin-top:4px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){.cr-perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .cr-job-hd{grid-template-columns:auto minmax(0,1fr)}
+  .cr-job-act{grid-column:1/-1;flex-direction:row}
+  .cr-job-act .b3{flex:1}
+  .cr-cols{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:640px){
+  .cr-hero-in{text-align:left}
+  .cr-hero .h3-ctas{justify-content:stretch}
+  .cr-facts{justify-content:flex-start}
+  .cr-facts li{height:36px;font-size:13.5px}
+  .cr-perks{grid-template-columns:1fr;margin-top:28px}
+  .cr-rhd{align-items:flex-start}
+  .cr-filter{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .cr-f{flex:none}
+  .cr-job-hd{grid-template-columns:1fr;gap:14px;padding:20px 18px}
+  .cr-job-ic{width:44px;height:44px;border-radius:12px}
+  .cr-job-act{flex-direction:column}
+  .cr-job-di{margin:0 18px;padding:20px 0 22px}
+  .cr-how{flex-direction:column;align-items:stretch;padding:18px}
+  .cr-how .b3{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cr-job-d,.cr-job-di,.cr-chev{transition:none!important}}
+
+/* current page in the navbar */
+.nv3-links a[aria-current="page"]{background:#EEF2FA;font-weight:600}
+.nv3-menu a[aria-current="page"]{font-weight:700}
+
+/* ---------- compact hero: "Small team. Real impact." visible without scrolling ---------- */
+.cr-hero-in{padding:clamp(18px,2.4vw,40px) 0 clamp(26px,2.8vw,44px)}
+.cr-hero .h3-h{margin-top:16px;font-size:clamp(32px,3.7vw,54px);line-height:1.06}
+.cr-hero .h3-lead{max-width:620px;margin-top:16px;font-size:clamp(16px,1.25vw,19px)}
+.cr-hero .h3-ctas{margin-top:22px}
+.cr-hero .b3{height:48px}
+.cr-facts{margin-top:18px;gap:8px}
+.cr-facts li{height:34px;padding:0 13px;font-size:13.5px}
+.cr #why{padding-top:clamp(26px,3vw,48px)}
+.cr #why .hd3 h2{margin-top:12px}
+@media(max-width:640px){
+  .cr-hero-in{padding:14px 0 22px}
+  .cr-hero .h3-h{font-size:clamp(30px,8.6vw,36px)}
+  .cr-hero .h3-lead{margin-top:12px;font-size:15.5px}
+  .cr-hero .h3-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .cr-hero .h3-ctas .b3{width:auto;margin:0;height:46px;padding:0 12px;font-size:14px}
+  .cr-facts{flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+  .cr-facts::-webkit-scrollbar{display:none}
+  .cr-facts li{flex:none;height:32px;font-size:13px}
+  .cr #why{padding-top:24px}
+}

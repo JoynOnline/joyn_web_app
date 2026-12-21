@@ -1,0 +1,40 @@
+/* JOYN — shared additions, loaded on EVERY page (including the homepage).
+   Strictly additive: nothing here changes the homepage's existing look. It only styles the new navigation links,
+   the Contact Us button, the mobile-menu height and the shared footer's bottom bar. Tokens come from styles.css. */
+
+/* skip link (keyboard / screen reader) */
+.x-skip{position:absolute;left:12px;top:-72px;z-index:300;background:var(--acc);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
+.x-skip:focus{top:12px}
+
+/* header: five links + Contact Us + Sign In need slightly tighter spacing on small laptops */
+@media(max-width:1100px) and (min-width:901px){.links a{padding:8px 12px}.act .btn.sm{padding:0 14px}}
+.mnav.open{max-height:600px}
+.mnav a[aria-current=page]:not(.btn){color:var(--acc)}
+
+/* footer: link hover underline + bottom bar with legal links */
+.fg2 nav a{width:fit-content;position:relative}
+.fg2 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.fg2 nav a:hover::after,.fg2 nav a:focus-visible::after{transform:scaleX(1)}
+.x-copybar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+.x-legal-links{display:flex;gap:6px 22px;flex-wrap:wrap}
+.x-legal-links a{color:#8d8d87;transition:color .2s}.x-legal-links a:hover{color:var(--acc)}
+#sup a{color:#cfcfca;font-weight:600;font-size:14px;overflow-wrap:anywhere}#sup a:hover{color:var(--acc)}
+
+/* page-to-page cross-fade (progressive enhancement: browsers without support simply navigate normally) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* footer v2: brand + Product + Company + Contact (markup shared by every marketing page; contact rows rendered by js/footer.js) */
+.fg2{grid-template-columns:1.45fr .8fr 1fr 1.35fr}
+.fg2 .ft-brand p{color:#a3a39d;max-width:340px}.fg2 .ft-brand .ft-tag{margin-top:14px;color:#cfcfca;font-weight:600}
+.fg2 .ft-contact{display:grid;gap:11px;align-content:start}.fg2 .ft-contact h4{margin:0 0 6px}
+.ft-ct{list-style:none;margin:0;padding:0;display:grid;gap:14px}.ft-ct:empty{display:none}
+.ft-ct li{display:flex;gap:12px;align-items:flex-start}
+.ft-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--acc);background:rgba(255,255,255,.05);border:1px solid #1f1f24;transition:border-color .2s,background .2s}
+.ft-ct li:hover .ft-ic{border-color:rgba(200,242,61,.5);background:rgba(200,242,61,.08)}
+.ft-tx{display:grid;gap:2px;min-width:0;font-size:14px;line-height:1.5;color:#cfcfca;font-weight:600;overflow-wrap:anywhere}
+.ft-tx small{font:700 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:#6e6e68}
+.ft-tx a{width:fit-content;max-width:100%;transition:color .2s}.ft-tx a:hover,.ft-tx a:focus-visible{color:var(--acc)}
+.fg2 .ft-none{margin:0;max-width:260px;color:#8d8d87;font-size:14px}.fg2 .ft-none[hidden]{display:none}
+.fg2 .ft-none a{color:var(--acc);font-weight:700;white-space:nowrap}.fg2 .ft-none a:hover{text-decoration:underline}
+@media(max-width:1000px){.fg2{grid-template-columns:1fr 1fr}.fg2 .ft-brand{grid-column:1/-1}}
+@media(max-width:560px){.fg2{grid-template-columns:1fr;gap:34px}.x-copybar{flex-direction:column}}

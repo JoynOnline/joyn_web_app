@@ -1,0 +1,167 @@
+/* ============================================================================
+   JOYN homepage v2 (Dec 2026): full-bleed video hero, capability marquee, scroll-tilt product stage,
+   and a softer blur-fade reveal for every section below. Homepage only (index.html), loaded after bw-exact.css.
+   Motion respects prefers-reduced-motion and the on-page "Pause motion" control (js/home-motion.js).
+   ========================================================================== */
+
+/* ---------- header floats over the video, turns solid after the hero ---------- */
+.has-vhero .nv{position:fixed;top:0;left:0;right:0}
+.nv{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,-webkit-backdrop-filter .35s,backdrop-filter .35s}
+.nv-logo img,.nv-links a,.nv-signin,.nv-burger{transition:filter .35s ease,color .35s ease,background .35s ease,border-color .35s ease}
+.nv--over{background:transparent!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nv--over .nv-logo img{filter:invert(1) brightness(1.15)}
+.nv--over .nv-links a{color:#fff}
+.nv--over .nv-links a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.7)}
+.nv--over .nv-signin{background:#fff!important;color:#111!important;border-color:#fff!important}
+.nv--over .nv-signin:hover{background:#EAF1FF!important}
+.nv--over .nv-burger{color:#fff}
+.nv--over:has(.nv-menu.open){background:rgba(246,249,255,.96)!important}
+.nv--over:has(.nv-menu.open) .nv-logo img{filter:none}
+.nv--over:has(.nv-menu.open) .nv-burger{color:#111}
+@media(max-width:820px){.nv--over .nv-signin{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.8)!important}
+  .nv--over:has(.nv-menu.open) .nv-signin{color:#111!important;border-color:#111!important}}
+/* thin reading-progress line under the header */
+.nv::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--read,0));background:#111;opacity:.85;pointer-events:none}
+.nv--over::after{opacity:0}
+
+/* ---------- hero ---------- */
+.hv{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:1fr auto;color:#fff;overflow:hidden;
+  background:#0A0F1C url("../assets/hero-poster.jpg") center/cover no-repeat}
+.hv-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease}
+.hv-video.on{opacity:1}
+.js .hv-video{animation:hvDrift 22s ease-in-out infinite alternate}
+@keyframes hvDrift{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.02) translate3d(-1%,-1%,0)}}
+.hv-shade{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 0% 60%,rgba(6,10,22,.86) 0%,rgba(6,10,22,.62) 42%,rgba(6,10,22,.18) 78%),
+  linear-gradient(180deg,rgba(6,10,22,.6) 0%,rgba(6,10,22,0) 26%,rgba(6,10,22,0) 62%,rgba(6,10,22,.82) 100%)}
+.hv-in{position:relative;width:var(--bw-wrap);margin:0 auto;align-self:center;padding:clamp(120px,16vh,170px) 0 clamp(48px,7vh,80px)}
+.hv-pill{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  font:600 12px/1 var(--bw-f);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.hv-pill i{width:7px;height:7px;border-radius:50%;background:#A9C8FF;box-shadow:0 0 0 0 rgba(169,200,255,.7);animation:hvPing 2.4s ease-out infinite}
+@keyframes hvPing{0%{box-shadow:0 0 0 0 rgba(169,200,255,.65)}70%,100%{box-shadow:0 0 0 9px rgba(169,200,255,0)}}
+.hv-h{margin:26px 0 0;font:700 clamp(44px,6.3vw,94px)/1.0 var(--bw-f);letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
+.hv-l{display:block}
+.hv-l2{color:#BFD3F6}
+/* word-by-word blur-in (spans added by js/home-motion.js) */
+.hv-h .w{display:inline-block;white-space:pre}
+.js .hv-h .w{opacity:0;filter:blur(14px);transform:translateY(.32em);animation:hvWord .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.18s + var(--i) * .07s)}
+@keyframes hvWord{to{opacity:1;filter:blur(0);transform:none}}
+.hv-lead span{display:block}
+.hv-lead{margin:26px 0 0;max-width:46ch;font:500 clamp(17px,1.45vw,21px)/1.5 var(--bw-f);color:rgba(255,255,255,.84)}
+.hv-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hv-ctas .bw-btn{height:56px;min-height:0;padding:0 26px;border-radius:12px;font:600 16px/1 var(--bw-f)}
+.hv-btn-main{background:#fff;color:#111;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.hv-btn-main:hover{background:#EAF1FF;color:#111}
+.hv-btn-main:hover svg.ar-r{transform:translateX(3px)}
+.hv-btn-dl:hover svg.ar-d{transform:translateY(2px)}
+.hv-note{margin:16px 0 0 2px;font:500 14px var(--bw-f);color:rgba(255,255,255,.66)}
+.js .hv-a{opacity:0;filter:blur(8px);transform:translateY(16px);animation:hvWord .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+
+/* capability marquee + pause */
+.hv-bar{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;
+  padding:16px max(20px,calc((100vw - 1200px)/2));border-top:1px solid rgba(255,255,255,.14);
+  background:rgba(6,10,22,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hv-bar-l{margin:0;font:600 12px/1 var(--bw-f);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+.hv-mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hv-mq-t{display:flex;flex:none;gap:10px;margin:0;padding:0 10px 0 0;list-style:none;animation:hvMq 48s linear infinite}
+.hv-mq-t li{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 15px;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font:600 14px/1 var(--bw-f);color:#fff}
+.hv-mq-t li::before{content:"";width:5px;height:5px;border-radius:50%;background:#A9C8FF}
+@keyframes hvMq{to{transform:translateX(-100%)}}
+.hv-mq:hover .hv-mq-t{animation-play-state:paused}
+.hv-pause{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;font:600 13px/1 var(--bw-f);transition:background .2s}
+.hv-pause:hover{background:rgba(255,255,255,.16)}
+.hv-pause svg{width:13px;height:13px}
+.hv-pause .i-play,.hv-pause[aria-pressed=true] .i-pause{display:none}
+.hv-pause[aria-pressed=true] .i-play{display:block}
+.hv.is-paused .hv-mq-t,.hv.is-paused .hv-video,.hv.is-paused .hv-pill i{animation-play-state:paused}
+.hv-scroll{position:absolute;left:50%;bottom:92px;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px}
+.hv-scroll span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hvCue 1.8s ease-in-out infinite}
+@keyframes hvCue{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-height:760px),(max-width:1080px){.hv-scroll{display:none}}
+
+/* ---------- product stage: screenshots tilt to flat as you scroll (--p 0→1 from js/home-motion.js) ---------- */
+.ps{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0 clamp(90px,11vw,150px);
+  background:radial-gradient(60% 50% at 50% 0%,rgba(120,160,255,.14),transparent 70%),var(--bw-tint,#F6F9FF)}
+.ps-head{width:min(780px,100% - 40px);margin:0 auto;text-align:center}
+.ps-h{margin:18px 0 0;font:700 clamp(34px,4.4vw,62px)/1.04 var(--bw-f);letter-spacing:-.04em;color:#111;text-wrap:balance}
+.ps-h span{color:#8a8a8a}
+.ps-sub{margin:20px auto 0;max-width:52ch;font:500 clamp(16px,1.3vw,19px)/1.55 var(--bw-f);color:#555}
+.ps-stage{--p:0;position:relative;margin-top:clamp(48px,6vw,80px);perspective:1600px}
+.ps-tilt{position:relative;width:min(1080px,100% - 48px);margin:0 auto;transform-origin:50% 0;will-change:transform;
+  transform:rotateX(calc((1 - var(--p)) * 22deg)) scale(calc(.9 + var(--p) * .1)) translateY(calc((1 - var(--p)) * 30px))}
+.ps-win{position:relative;border-radius:18px;background:#fff;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(17,17,17,.08),0 50px 100px -40px rgba(20,40,90,.45),0 18px 36px -24px rgba(17,17,17,.3)}
+.ps-bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#F3F6FB;border-bottom:1px solid #E3E9F3}
+.ps-bar i{width:10px;height:10px;border-radius:50%;background:#D5DCE7}
+.ps-bar span{margin:0 auto;padding:5px 40px;border-radius:7px;background:#fff;border:1px solid #E3E9F3;font:500 12px var(--bw-f);color:#777;transform:translateX(-24px)}
+.ps-shot{aspect-ratio:1896/982;border-radius:0;background:#F6F8FC}
+.ps-phone{position:absolute;right:-2.5%;bottom:-9%;width:20.5%;padding:8px;border-radius:34px;background:#0d0d0d;
+  box-shadow:inset 0 0 0 1.5px #2b2b2b,0 40px 70px -24px rgba(10,20,50,.55);transform:translateY(calc((1 - var(--p)) * 90px))}
+.ps-phone::before{content:"";position:absolute;z-index:2;top:16px;left:50%;width:30%;height:14px;transform:translateX(-50%);border-radius:99px;background:#000}
+.ps-shot-m{aspect-ratio:753/1600;border-radius:26px;background:#F6F8FC}
+.ps-tag{position:absolute;display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #E3E9F3;
+  box-shadow:0 18px 36px -18px rgba(20,40,90,.35);font:600 14px/1 var(--bw-f);color:#111;
+  opacity:calc(var(--p) * 1.4 - .25)}
+.ps-tag b{width:8px;height:8px;border-radius:50%;background:#111}
+.ps-tag--a{left:-4%;top:16%;transform:translateX(calc((1 - var(--p)) * -60px))}
+.ps-tag--b{left:-2.5%;bottom:12%;transform:translateX(calc((1 - var(--p)) * -80px))}
+.ps-tag--c{right:14%;top:-21px;transform:translateY(calc((1 - var(--p)) * -50px))}
+.js .ps-tag{animation:psFloat 6s ease-in-out infinite alternate}
+.js .ps-tag--b{animation-delay:-2s}.js .ps-tag--c{animation-delay:-4s}
+@keyframes psFloat{to{translate:0 -7px}}
+@media(max-width:900px){.ps-tag{display:none}.ps-phone{width:27%;right:-1%;border-radius:26px;padding:6px}.ps-phone::before{top:11px;height:10px}.ps-shot-m{border-radius:20px}.ps-win{border-radius:12px}.ps-bar{height:30px}.ps-bar span{display:none}}
+
+/* ---------- softer, premium reveal for every section below ---------- */
+.js .rv{filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{filter:none}
+.j-card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+@media(hover:hover){.j-card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(17,17,17,.04),0 34px 60px -36px rgba(20,40,90,.4)}}
+
+/* ---------- phones ---------- */
+@media(max-width:640px){
+  .hv{min-height:100svh}
+  .hv-in{width:100%;padding:110px 22px 36px}
+  .hv-pill{height:30px;font-size:10.5px;padding:0 12px}
+  .hv-h{font-size:clamp(38px,11vw,50px);margin-top:20px}
+  .hv-lead{font-size:16.5px;margin-top:18px}
+  .hv-ctas{display:grid;gap:12px;margin-top:28px}
+  .hv-ctas .bw-btn{width:100%;height:52px}
+  .hv-bar{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 16px}
+  .hv-bar-l{display:none}
+  .hv-mq-t li{height:32px;font-size:13px}
+  .hv-pause span{display:none}
+  .hv-pause{width:36px;padding:0;justify-content:center}
+  .ps-tilt{width:calc(100% - 32px)}
+  .ps-phone{bottom:-6%}
+}
+
+/* ---------- reduced motion: everything static and visible ---------- */
+@media(prefers-reduced-motion:reduce){
+  .js .hv-h .w,.js .hv-a{animation:none;opacity:1;filter:none;transform:none}
+  .js .hv-video,.hv-mq-t,.hv-pill i,.hv-scroll span,.js .ps-tag{animation:none}
+  .hv-mq-t[aria-hidden=true]{display:none}
+  .hv-mq{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}
+  .ps-stage{--p:1!important}
+  .js .rv{filter:none}
+}
+.nv--over .nv-menu:not(.open){background:transparent;border-color:transparent}
+
+/* ---------- hero as an inset rounded card (Zoho-style padding + curve), plus extra shrink on scroll ----------
+   --hx side gap, --hr corner radius, --hh header height (set by js/home-motion.js). --s 0→1 adds a little more inset while scrolling. */
+.has-vhero .nv{position:sticky}
+.hv{--s:0;--hx:clamp(12px,1.9vw,36px);--hr:clamp(24px,3.1vw,60px);
+  margin:clamp(8px,1vw,14px) var(--hx) 0;border-radius:var(--hr);min-height:calc(100svh - var(--hh,76px) - clamp(8px,1vw,14px));
+  clip-path:inset(0 calc(var(--s) * clamp(8px,1.4vw,24px)) calc(var(--s) * clamp(12px,1.6vw,26px)) round var(--hr));will-change:clip-path}
+.hv-in{padding:clamp(56px,10vh,112px) 0 clamp(40px,6vh,72px)}
+.hv-bar{padding-left:max(24px,calc((100vw - 1200px)/2 - var(--hx)));padding-right:max(24px,calc((100vw - 1200px)/2 - var(--hx)))}
+.hv-scroll{bottom:86px}
+.hv-in,.hv-bar{transform:scale(calc(1 - var(--s) * .02));transform-origin:50% 40%}
+@media(max-width:640px){.hv{--hx:10px;--hr:24px;margin-top:8px;min-height:calc(100svh - var(--hh,70px) - 8px)}
+  .hv-in{padding:56px 20px 32px}
+  .hv-bar{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.hv{clip-path:inset(0 round var(--hr))}.hv-in,.hv-bar{transform:none}}

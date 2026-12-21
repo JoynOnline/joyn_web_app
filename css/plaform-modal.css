@@ -1,0 +1,340 @@
+/* JOYN — App download popup. Tokens come from styles.css (--acc, --ink, --f, --ease); fallbacks keep it self-sufficient.
+   Everything is prefixed joyn-download- so it cannot clash with the Coming Soon popup (.cs-*) or any page style. */
+
+/* Hero trigger: the new download icon nudges down on hover instead of sideways (scoped to this one button) */
+#openPlatformModal:hover [data-lucide] {
+    transform: translateY(2px)
+}
+
+.joyn-download-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear .3s
+}
+
+.joyn-download-modal.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s
+}
+
+.joyn-download-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 9, 11, .72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity .3s ease
+}
+
+.joyn-download-modal.is-open .joyn-download-backdrop {
+    opacity: 1
+}
+
+.joyn-download-dialog {
+    position: relative;
+    width: min(440px, 100%);
+    margin: auto;
+    border-radius: 24px;
+    color: #fff;
+    font-family: var(--f, 'Manrope', system-ui, sans-serif);
+    outline: 0;
+    background: #101013;
+    border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: 0 40px 90px -24px rgba(0, 0, 0, .8), 0 0 0 1px rgba(200, 242, 61, .04);
+    opacity: 0;
+    transform: translateY(16px) scale(.95);
+    transition: opacity .3s ease, transform .45s var(--ease, cubic-bezier(.2, .7, .2, 1))
+}
+
+.joyn-download-modal.is-open .joyn-download-dialog {
+    opacity: 1;
+    transform: none
+}
+
+.joyn-download-dialog::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    border-radius: 24px 24px 0 0;
+    background: var(--acc, #c8f23d)
+}
+
+.joyn-download-dialog::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    pointer-events: none;
+    background: radial-gradient(120% 60% at 50% 0, rgba(200, 242, 61, .10), transparent 60%)
+}
+
+.joyn-download-body {
+    position: relative;
+    z-index: 1;
+    padding: clamp(32px, 6vw, 44px) clamp(20px, 5vw, 36px) clamp(22px, 4vw, 30px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center
+}
+
+.joyn-download-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: #cfcfca;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .12);
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, transform .2s
+}
+
+.joyn-download-close:hover {
+    background: #fff;
+    color: var(--ink, #09090b);
+    border-color: #fff
+}
+
+.joyn-download-close:active {
+    transform: scale(.94)
+}
+
+.joyn-download-logo {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(200, 242, 61, .08);
+    border: 1px solid rgba(200, 242, 61, .28)
+}
+
+.joyn-download-logo img {
+    display: block;
+    height: 24px;
+    width: auto
+}
+
+.joyn-download-title {
+    margin: 22px 0 0;
+    font: 800 clamp(26px, 6.5vw, 32px)/1.1 var(--f, 'Manrope', system-ui, sans-serif);
+    letter-spacing: -.03em;
+    color: #fff
+}
+
+.joyn-download-title em {
+    font-style: normal;
+    color: var(--acc, #c8f23d)
+}
+
+.joyn-download-desc {
+    margin: 12px 0 0;
+    max-width: 36ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #a3a39d
+}
+
+.joyn-download-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 26px
+}
+
+.joyn-download-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    background: #17171b;
+    border: 1px solid rgba(255, 255, 255, .1);
+    transition: transform .2s var(--ease, cubic-bezier(.2, .7, .2, 1)), background .2s, border-color .2s, box-shadow .25s
+}
+
+.joyn-download-btn:hover {
+    transform: translateY(-2px);
+    background: #1d1d22;
+    border-color: rgba(200, 242, 61, .55)
+}
+
+.joyn-download-btn:active {
+    transform: scale(.985)
+}
+
+.joyn-download-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .07);
+    color: #fff
+}
+
+.joyn-download-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px
+}
+
+.joyn-download-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px
+}
+
+.joyn-download-text small {
+    font: 500 12px var(--f, 'Manrope', system-ui, sans-serif);
+    color: #8f8f89
+}
+
+.joyn-download-text strong {
+    font: 700 16px var(--f, 'Manrope', system-ui, sans-serif);
+    letter-spacing: -.01em
+}
+
+.joyn-download-arrow {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: #8f8f89;
+    transition: transform .2s var(--ease, cubic-bezier(.2, .7, .2, 1)), color .2s
+}
+
+.joyn-download-btn:hover .joyn-download-arrow {
+    color: var(--acc, #c8f23d);
+    transform: translate(2px, -2px)
+}
+
+/* Sign In: the one filled button, so the three options are clearly distinguishable */
+.joyn-download-btn--signin {
+    margin-top: 6px;
+    background: var(--acc, #c8f23d);
+    border-color: var(--acc, #c8f23d);
+    color: var(--ink, #09090b)
+}
+
+.joyn-download-btn--signin .joyn-download-icon {
+    background: rgba(9, 9, 11, .12);
+    color: var(--ink, #09090b)
+}
+
+.joyn-download-btn--signin .joyn-download-text small {
+    color: rgba(9, 9, 11, .62)
+}
+
+.joyn-download-btn--signin .joyn-download-arrow {
+    color: var(--ink, #09090b)
+}
+
+.joyn-download-btn--signin:hover {
+    background: var(--acc2, #e9ff9a);
+    border-color: var(--acc2, #e9ff9a);
+    box-shadow: 0 12px 34px -8px rgba(200, 242, 61, .55)
+}
+
+.joyn-download-btn--signin:hover .joyn-download-arrow {
+    color: var(--ink, #09090b)
+}
+
+/* Store link not supplied yet: visibly unavailable, never a fake link */
+.joyn-download-btn[aria-disabled=true] {
+    cursor: not-allowed;
+    opacity: .55
+}
+
+.joyn-download-btn[aria-disabled=true]:hover {
+    transform: none;
+    background: #17171b;
+    border-color: rgba(255, 255, 255, .1)
+}
+
+.joyn-download-btn[aria-disabled=true] .joyn-download-arrow {
+    display: none
+}
+
+.joyn-download-close:focus-visible,
+.joyn-download-btn:focus-visible {
+    outline: 2px solid var(--acc, #c8f23d);
+    outline-offset: 3px;
+    box-shadow: none
+}
+
+.joyn-download-btn--signin:focus-visible {
+    outline-color: #fff
+}
+
+@media(max-width:380px) {
+    .joyn-download-btn {
+        padding: 10px 12px;
+        gap: 12px
+    }
+
+    .joyn-download-icon {
+        width: 38px;
+        height: 38px
+    }
+}
+
+@media(max-height:600px) {
+    .joyn-download-modal {
+        place-items: start center
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .joyn-download-backdrop,
+    .joyn-download-dialog {
+        transition: opacity .15s linear
+    }
+
+    .joyn-download-dialog {
+        transform: none
+    }
+
+    .joyn-download-btn,
+    .joyn-download-close,
+    .joyn-download-arrow {
+        transition: none
+    }
+
+    .joyn-download-btn:hover,
+    .joyn-download-btn:hover .joyn-download-arrow,
+    #openPlatformModal:hover [data-lucide] {
+        transform: none
+    }
+}

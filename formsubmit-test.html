@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FormSubmit test (delete after use)</title>
+<style>
+  body{font-family:Inter,system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 20px;color:#0B1220}
+  h1{font-size:22px}
+  p{color:#5B6475;line-height:1.5}
+  label{display:block;margin:14px 0 6px;font-weight:600}
+  input,select{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #ccd;border-radius:10px;font:inherit}
+  button{margin-top:20px;height:48px;padding:0 24px;border:0;border-radius:999px;background:#0B1220;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+  <h1>FormSubmit activation test</h1>
+  <p>Temporary page. Sends one test message so FormSubmit emails the activation link to the address you choose. FormSubmit's reply opens in a new tab: read what it says. <strong>Delete this file from the server afterwards.</strong></p>
+
+  <form id="t" method="POST" target="_blank">
+    <label for="to">Send to</label>
+    <select id="to">
+      <option value="careers@joynonline.com">careers@joynonline.com</option>
+      <option value="info@joynonline.com">info@joynonline.com</option>
+    </select>
+
+    <label for="n">Your name</label>
+    <input id="n" name="name" value="Test" required>
+
+    <label for="e">Your email</label>
+    <input id="e" name="email" type="email" required>
+
+    <input type="hidden" name="_subject" value="FormSubmit activation test">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+
+    <button type="submit">Send test</button>
+  </form>
+
+  <script>
+    document.getElementById('t').addEventListener('submit', function () {
+      this.action = 'https://formsubmit.co/' + document.getElementById('to').value;
+    });
+  </script>
+</body>
+</html>

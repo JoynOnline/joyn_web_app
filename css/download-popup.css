@@ -1,0 +1,51 @@
+/* JOYN — Download popup (homepage hero CTA). Tokens from styles.css (--ink, --acc, --f, --ease).
+   Same visual language as the Coming Soon popup (css/coming-soon.css), all selectors prefixed .dl-.
+   z-index 290 sits above the header (60) and below the Coming Soon popup (300), so the two never fight. */
+.dl{position:fixed;inset:0;z-index:290;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.dl[hidden]{display:none}
+.dl-bd{position:fixed;inset:0;background:rgba(9,9,11,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s ease}
+.dl.is-in .dl-bd{opacity:1}
+.dl-dlg{position:relative;width:min(480px,100%);margin:auto;border-radius:22px;color:#fff;font-family:var(--f);outline:0;background:#101013;border:1px solid rgba(255,255,255,.09);
+ box-shadow:0 40px 80px -24px rgba(0,0,0,.75);opacity:0;transform:translateY(14px) scale(.94);transition:opacity .45s ease,transform .55s var(--ease)}
+.dl.is-in .dl-dlg{opacity:1;transform:none}
+.dl-dlg::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:22px 22px 0 0;background:var(--acc)}
+.dl-body{padding:clamp(30px,5.5vw,42px) clamp(22px,5vw,38px) clamp(24px,4.5vw,32px);display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.dl-x{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#cfcfca;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dl-x:hover{background:#fff;color:var(--ink);border-color:#fff}
+.dl-x:focus-visible,.dl-btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px;box-shadow:none}
+.dl-logo img{display:block;height:28px;width:auto;opacity:.92}
+.dl-eye{margin:22px 0 0;font:800 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.dl-title{margin:10px 0 0;padding-right:28px;font:800 clamp(26px,6.4vw,34px)/1.1 var(--f);letter-spacing:-.03em;color:#fff}
+.dl-desc{margin:12px 0 0;max-width:42ch;font-size:15px;line-height:1.65;color:#a3a39d}
+.dl-btns{display:flex;flex-direction:column;gap:10px;margin-top:26px;width:100%}
+.dl-btn{display:flex;align-items:center;gap:14px;min-height:64px;padding:11px 16px;border-radius:14px;color:#fff;background:#17171b;border:1px solid rgba(255,255,255,.1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .25s}
+.dl-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.06)}
+.dl-t{flex:1;min-width:0;display:grid;gap:1px;text-align:left}
+.dl-t small{font:500 12px var(--f);color:#8f8f89}.dl-t strong{font:700 16px var(--f);letter-spacing:-.01em}
+.dl-ar{flex:none;color:#8f8f89;transition:transform .2s var(--ease),color .2s}
+.dl-btn:hover{transform:translateY(-2px);background:#1d1d22;border-color:rgba(200,242,61,.55);box-shadow:0 12px 28px -14px rgba(200,242,61,.35)}
+.dl-btn:hover .dl-ar{color:var(--acc);transform:translate(2px,-2px)}.dl-btn:active{transform:none}
+/* third button: existing account → login.html (accent fill so it reads as the way back in) */
+.dl-in{min-height:56px;justify-content:center;gap:8px;background:var(--acc);color:var(--ink);border-color:var(--acc);font:700 15px var(--f);text-align:center}
+.dl-in span{opacity:.72;font-weight:600}.dl-in b{font-weight:800}
+.dl-in:hover{background:var(--acc2);border-color:var(--acc2);box-shadow:0 10px 34px -6px rgba(200,242,61,.55)}
+.dl-in svg{transition:transform .2s var(--ease)}.dl-in:hover svg{transform:translateX(3px)}
+/* store link not configured yet (js/config.js): visibly unavailable, never a dead link */
+.dl-btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
+.dl-btn[aria-disabled=true]:hover{transform:none;background:#17171b;border-color:rgba(255,255,255,.1);box-shadow:none}
+.dl-btn[aria-disabled=true] .dl-ar{display:none}
+.dl-btn[aria-disabled=true] .dl-t small::after{content:" · Coming soon"}
+/* entrance */
+.dl-a{opacity:0;transform:translateY(10px)}
+.dl.is-in .dl-a{animation:dl-up .6s var(--ease) var(--cd,0s) both}
+@keyframes dl-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dl.is-out .dl-bd{opacity:0;transition-duration:.22s}
+.dl.is-out .dl-dlg{opacity:0;transform:translateY(8px) scale(.98);transition-duration:.22s}
+/* scroll lock (class based, so it cannot be undone by the Coming Soon popup's own inline lock) */
+html.dl-lock,html.dl-lock body{overflow:hidden}html.dl-lock body{padding-right:var(--dl-sw,0)}
+@media(max-width:380px){.dl-btn{padding:10px 12px;gap:12px}.dl-t strong{font-size:15px}}
+@media(max-height:600px){.dl{place-items:start center}}
+@media(prefers-reduced-motion:reduce){
+ .dl-bd,.dl-dlg{transition:opacity .2s}.dl-dlg{transform:none}.dl-a{opacity:1;transform:none}
+ .dl.is-in .dl-a{animation:none!important}.dl-btn,.dl-x{transition:none}.dl-btn:hover{transform:none}
+}

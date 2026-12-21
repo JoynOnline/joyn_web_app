@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M38NC33N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create your free account — JOYN</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Create your free JOYN account with your mobile number or Google. Sales, stock, payments and your team in one place. Every feature included, free at launch.">
+  <meta name="theme-color" content="#f6f9ff">
+  <script>document.documentElement.className += ' js'</script>
+  <link rel="icon" href="assets/fav.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/dashboard-webapp.jpeg">
+  <link rel="stylesheet" href="css/login-v2.css?v=20261207c">
+  <link rel="stylesheet" href="css/google-auth.css?v=20261207">
+  <!-- Sign-in uses the existing OTP flow: js/auth.js (POST /auth/send-otp, POST /auth/verify-otp) driven by js/login.js.
+       Same tracking (sign_up / login dataLayer events) and the same "session expired" notice for login.html#expired. -->
+  <script src="js/config.js?v=20261208d"></script>
+  <script src="js/api.js?v=20261206" defer></script>
+  <script src="js/auth.js?v=20261207" defer></script>
+  <script src="js/login.js?v=20261207" defer></script>
+  <script src="js/google-auth.js?v=20261207" defer></script>
+</head>
+<body class="lg">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M38NC33N"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <a class="lg-skip" href="#si_phone">Skip to sign up</a>
+  <div class="lg-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+  <header class="lg-top">
+    <a class="lg-logo" href="index.html" aria-label="JOYN home"><img src="assets/logo.png" alt="JOYN" width="96" height="40"></a>
+    <p class="lg-new">Already have an account? <a href="login.html">Sign in</a></p>
+  </header>
+
+  <main class="lg-main">
+    <section class="lg-pitch" aria-label="About JOYN">
+      <span class="lg-pill"><svg class="lg-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5Z" fill="currentColor" stroke="none"/></svg>Free at launch</span>
+      <h1>Run your business.<br><span class="lg-blue">Not the paperwork.<svg class="lg-swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M40 15C110 6 210 4 298 10"/></svg></span></h1>
+      <p class="lg-lead">Sales, stock, payments and your team.<br>All in one place.</p>
+      <div class="lg-dev" role="img" aria-label="JOYN dashboard on a laptop and in the mobile app">
+        <div class="lg-lap"><div class="lg-lid"><div class="lg-scr"><img src="assets/dashboard-webapp.jpeg" alt="" width="1896" height="982" data-shot="desktop"></div></div><div class="lg-base"></div></div>
+        <div class="lg-ph"><div class="lg-scr-m"><img src="assets/dashboard-mobile.jpeg" alt="" width="753" height="1600" data-shot="mobile"></div></div>
+      </div>
+    </section>
+
+    <section class="lg-card" aria-labelledby="lg-h">
+      <h2 id="lg-h">Sign up for Joyn</h2>
+      <p class="lg-sub" id="sub">Create your free account. Every feature included.</p>
+      <div class="lg-fw" id="fw"><div><div id="pn-in">
+        <form id="fin" novalidate data-sub1="Create your free account. Every feature included." data-sub2="Enter the code we sent to your phone.">
+          <div class="lg-alert" id="al_in" role="alert" hidden></div>
+          <div class="st" data-step="1">
+            <label class="lg-lbl" for="si_phone">Mobile number</label>
+            <div class="lg-row">
+              <div class="lg-cc"><label class="lg-vh" for="si_cc">Country code</label><select id="si_cc" autocomplete="tel-country-code"><option value="+91">+91</option></select></div>
+              <div class="lg-in au-ph" id="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><input id="si_phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile number" data-rule="phone" aria-describedby="si_phone_e lg-hint" required><span class="tick" aria-hidden="true"></span></div>
+            </div>
+            <p class="lg-err" id="si_phone_e" aria-live="polite"></p>
+            <p class="lg-hint" id="lg-hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>We'll send a one-time code to verify this number. No password needed.</p>
+            <button class="lg-btn" type="submit"><span class="sp" aria-hidden="true"></span><span class="bl">Create account</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="st" data-step="2" hidden>
+            <label class="lg-lbl lg-otpl" id="otp_l" for="otp0">Code sent to <b data-sent></b></label>
+            <div class="lg-otp au-otp" id="otpbox" role="group" aria-labelledby="otp_l"></div>
+            <input type="hidden" id="si_otp" data-rule="otp">
+            <p class="lg-err" id="si_otp_e" aria-live="polite" style="text-align:center"></p>
+            <button class="lg-btn" type="submit"><span class="sp" aria-hidden="true"></span><span class="bl">Verify &amp; create account</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="lg-otpa"><button type="button" data-resend>Resend code</button><button type="button" data-change>Change number</button></div>
+          </div>
+        </form>
+      </div></div></div>
+      <div class="ga"><div class="lg-or"><span>or</span></div>
+      <button type="button" class="lg-btn lg-btn--g ga-btn" data-google><span class="ga-sp" aria-hidden="true"></span><svg class="ga-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="ga-l">Sign up with Google</span></button></div>
+      <p class="lg-foot">Already have an account? <a href="login.html">Sign in</a></p>
+      <p class="lg-terms">By creating an account, you agree to our <a href="terms.html">Terms</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    </section>
+  </main>
+  <p class="lg-copy">© <span id="yr"></span> JOYN · <a href="index.html">Back to website</a></p>
+  <script>
+  /* dashboard screenshots can be swapped from js/config.js (DASHBOARD_PREVIEW_DESKTOP / _MOBILE) */
+  (function(){var C=window.JOYN||{},m={desktop:C.DASHBOARD_PREVIEW_DESKTOP,mobile:C.DASHBOARD_PREVIEW_MOBILE};
+   document.querySelectorAll('img[data-shot]').forEach(function(i){var u=m[i.getAttribute('data-shot')];if(u)i.src=u})})();
+  </script>
+</body>
+</html>

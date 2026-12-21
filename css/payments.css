@@ -1,0 +1,507 @@
+/* ============================================================================
+   JOYN — PAYMENTS MODULE (css/payments.css)
+   Reuses the site tokens from app.css (--ink, --mut, --line, --soft, --red, --grn, --r, --sh, --bd, --ring, --nav) and the
+   Purchase module's look (dark hero + tiles, filter card, sticky action bar, bottom sheets). Everything is namespaced `py-`.
+   Direction colours follow the Android app: Payment IN = green, Payment OUT = red.
+   ========================================================================== */
+.py-wrap{display:block;min-width:0}
+.py-hero{background:linear-gradient(160deg,#111 0%,#26262c 100%);color:#fff;border-radius:var(--r);padding:16px 18px 18px;margin-bottom:14px;position:relative;overflow:hidden}
+.py-hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.py-ht{display:flex;align-items:center;gap:14px;min-width:0}
+.py-ht h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.02em;color:#fff}
+.py-hsub{margin:2px 0 0;color:#cfcfd8;font-weight:600;font-size:14px}
+.py-hbtn{display:flex;gap:8px;align-items:center}
+.py-hero .ib{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;box-shadow:none}
+.py-hero .ib:hover{background:#ffffff2e;border-color:#ffffff55}
+.py-hero .ib.spin svg{animation:py-spin .8s linear infinite}
+@keyframes py-spin{to{transform:rotate(360deg)}}
+.py-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.py-tiles>div{background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;color:#d6d6de;display:grid;gap:2px;min-width:0}
+.py-tiles>div>span{display:flex;align-items:center;gap:6px}
+.py-tiles svg,.py-tiles i{width:13px;height:13px;flex:none}
+.py-tiles b{font-size:clamp(15px,3.4vw,22px);color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.py-tiles .in svg{color:#4ade80}.py-tiles .out svg{color:#fca5a5}
+.py-tiles .net.neg b{color:#fca5a5}.py-tiles .net.pos b{color:#86efac}
+
+/* filters */
+.py-filters{margin-bottom:14px;padding:14px 16px;display:grid;gap:12px}
+.py-fr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.py-seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px;max-width:100%}
+.py-seg button{border:0;background:none;padding:8px 16px;min-height:38px;border-radius:99px;font-weight:800;font-size:14px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.py-seg button svg{width:15px;height:15px}
+.py-seg button:hover{color:var(--ink)}
+.py-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.py-seg button[data-dir=in][aria-pressed=true]{background:var(--grn)}
+.py-seg button[data-dir=out][aria-pressed=true]{background:var(--red)}
+.py-search{position:relative;flex:1;min-width:200px}
+.py-search>svg,.py-search>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}
+.py-search input{width:100%;padding-left:40px}
+.py-chips{display:flex;gap:8px;flex-wrap:wrap}
+.py-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--soft);border-radius:99px;padding:7px 14px;min-height:36px;font-weight:700;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.py-chip:hover{border-color:#b9b9c4;background:#fff}
+.py-chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.py-adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.py-adv label{display:grid;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.py-adv .inp,.py-adv select,.py-adv input{width:100%}
+.py-adv[hidden]{display:none}
+.py-fclear{margin-left:auto}.py-fclear[hidden]{display:none}
+
+/* layout: list + summary */
+.py-grid{display:grid;gap:14px;align-items:start}
+@media(min-width:960px){.py-grid{grid-template-columns:minmax(0,1fr) 330px}.py-aside{position:sticky;top:14px}}
+.py-main{min-width:0}
+.py-aside{display:grid;gap:14px;min-width:0}
+.py-aside>.card,.py-aside>details{margin:0}
+.py-sumh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.py-sumh svg{width:18px;height:18px;color:var(--mut)}
+.py-mode{display:grid;gap:5px;padding:9px 0;border-top:1px solid #f3eee5}
+.py-mode:first-of-type{border-top:0;padding-top:0}
+.py-mode>div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}
+.py-mode>div span{display:flex;align-items:center;gap:8px;min-width:0}
+.py-mode>div svg{width:16px;height:16px;color:var(--mut);flex:none}
+.py-mode small{color:var(--mut);font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums}
+.py-bar2{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;display:flex}
+.py-bar2 i{display:block;height:100%}.py-bar2 .in{background:var(--grn)}.py-bar2 .out{background:var(--red)}
+.py-pend{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px;cursor:pointer;font:inherit}
+.py-pend:hover{background:#fff;border-color:#cfc3ae}
+.py-pend>div{flex:1;min-width:0}.py-pend small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}.py-pend b{font-size:18px;font-variant-numeric:tabular-nums}
+.py-pend.in b{color:#15803d}.py-pend.out b{color:var(--red)}
+.py-pend:disabled{opacity:.55;cursor:not-allowed}
+.py-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.py-ico svg{width:20px;height:20px}
+.py-ico.in{background:#e7f6ec;color:#15803d}.py-ico.out{background:#fdecee;color:var(--red)}
+.py-ico.sm{width:34px;height:34px;border-radius:11px}
+
+/* list */
+.py-day{margin:0 0 16px}
+.py-dh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 4px 8px;font-size:14px;font-weight:800;color:var(--ink2)}
+.py-dh small{color:var(--mut);font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.py-rows{list-style:none;margin:0;padding:0;background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.py-rows li+li{border-top:1px solid #f3eee5}
+.py-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:13px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:68px}
+.py-row:hover{background:#fafafb}
+.py-row:focus-visible{outline:3px solid rgba(200,32,43,.35);outline-offset:-3px}
+.py-m{flex:1;min-width:0}
+.py-m b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.py-m small{display:flex;gap:6px;align-items:center;color:var(--mut);font-weight:600;font-size:13px;margin-top:2px;flex-wrap:wrap}
+.py-m small i{font-style:normal;opacity:.6}
+.py-a{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.py-a b{display:block;font-size:17px;font-weight:800;white-space:nowrap}
+.py-a b.in{color:#15803d}.py-a b.out{color:var(--red)}
+.py-a small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.py-more{display:flex;justify-content:center;margin:6px 0 4px}
+.py-cap{font-size:13px;color:var(--mut);font-weight:600;margin:8px 4px}
+.py-empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:56px 20px;color:var(--mut)}
+.py-empty>svg,.py-empty>i{width:72px;height:72px;padding:20px;border-radius:50%;background:#0000000d;color:#111;margin-bottom:8px}
+.py-empty b{color:var(--ink);font-size:20px}.py-empty p{margin:0 0 8px;max-width:38ch}
+.py-empty .py-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* sticky action bar (same behaviour as .pu-bar) */
+.py-bar{display:flex;gap:10px;align-items:center;position:sticky;bottom:12px;z-index:5;background:#fffffff2;backdrop-filter:blur(6px);padding:10px;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);margin-top:6px}
+.py-bar .b{flex:1;min-height:52px;font-size:16px;border-radius:16px}
+@media(max-width:900px){.py-bar{bottom:calc(var(--nav,84px) + 8px + env(safe-area-inset-bottom))}}
+@media(min-width:901px){.py-bar{max-width:460px;margin-left:auto}}
+
+/* dialogs / sheets */
+.py-dlg{width:min(540px,calc(100vw - 24px));background:#fff}
+.py-dlg form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);margin:0}
+.py-grab{display:none;width:44px;height:5px;border-radius:9px;background:#c9c9d2;margin:10px auto 0;flex:none}
+@media(max-width:640px){.py-grab{display:block}.py-dlg{width:100%;max-width:100%}}
+.py-fh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+.py-fh h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0}
+.py-body{padding:14px 18px 8px;overflow-x:hidden;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.py-body>*{min-width:0}
+.py-foot{display:flex;gap:10px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;flex:none}
+.py-foot .b{flex:1;min-height:50px;border-radius:14px}
+.py-foot .b.main{flex:1.7;font-size:16px}
+.py-dir{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:5px}
+.py-dir button{border:0;background:none;border-radius:12px;min-height:46px;font-weight:800;color:var(--mut);display:flex;gap:8px;align-items:center;justify-content:center}
+.py-dir button svg{width:18px;height:18px}
+.py-dir button[aria-checked=true][data-dir=in]{background:var(--grn);color:#fff}
+.py-dir button[aria-checked=true][data-dir=out]{background:var(--red);color:#fff}
+.py-dir button:disabled{opacity:.45;cursor:not-allowed}
+.py-f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.py-f>label,.py-f>.py-lb{font-size:13px;font-weight:800;color:var(--ink2)}
+.py-f>label.req::after,.py-lb.req::after{content:" *";color:var(--red)}
+.py-pick{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--soft);font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.py-pick:hover{border-color:#b9b9c4;background:#fff}
+.py-pick:focus-visible{outline:none;border-color:var(--red);box-shadow:var(--ring)}
+.py-pick .py-m small{margin-top:1px}.py-pick .py-m{overflow:hidden}
+.py-pick>svg:last-child{width:18px;height:18px;color:var(--mut);flex:none}
+.py-pick .ph{color:var(--mut);font-weight:600}
+.py-av{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.py-amtbox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:16px;background:#fff;padding:6px 16px;min-height:68px;transition:border-color .15s,box-shadow .15s}
+.py-amtbox:focus-within{border-color:var(--red);box-shadow:var(--ring)}
+.py-amtbox[data-dir=in]:focus-within{border-color:var(--grn);box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+.py-amtbox[aria-invalid=true]{border-color:#dc2626!important}
+.py-amtbox span{font-size:28px;font-weight:800;color:var(--mut)}
+.py-amtbox input{flex:1;min-width:0;width:100%;border:0!important;outline:none!important;box-shadow:none!important;background:none;font-size:32px;font-weight:800;letter-spacing:-.02em;padding:0!important;min-height:0!important;font-variant-numeric:tabular-nums}
+.py-words{font-size:13px;color:var(--mut);font-weight:600;min-height:18px}
+.py-qa{display:flex;gap:8px;flex-wrap:wrap}
+.py-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.py-two{grid-template-columns:1fr}}
+.py-rcno{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px dashed var(--bd);border-radius:12px;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
+.py-modes{display:flex;gap:8px;flex-wrap:wrap}
+.py-mb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--soft);border-radius:14px;padding:9px 14px;min-height:44px;font-weight:700;color:var(--ink2);cursor:pointer}
+.py-mb svg{width:16px;height:16px}
+.py-mb:hover{border-color:#b9b9c4;background:#fff}
+.py-mb[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.py-mb.add{border-style:dashed;background:#fff}
+.py-mbw{display:inline-flex;align-items:center;gap:4px}
+.py-mx{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:#fff;color:var(--mut);padding:0;cursor:pointer}
+.py-mx:hover{color:var(--red);border-color:var(--red)}.py-mx svg{width:14px;height:14px}
+.py-after{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:700;border:1px solid var(--line);background:var(--soft);min-height:56px}
+.py-after>div{flex:1;min-width:0}.py-after small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}.py-after b{font-size:18px;font-variant-numeric:tabular-nums}
+.py-after.ok{background:#ecfdf3;border-color:#bbf7d0}.py-after.ok b{color:#15803d}
+.py-after.due{background:#fff7ed;border-color:#fed7aa}.py-after.due b{color:#c2410c}
+.py-after.adv{background:#eff6ff;border-color:#bfdbfe}.py-after.adv b{color:#1d4ed8}
+.py-after>svg{width:34px;height:34px;padding:8px;border-radius:10px;background:#fff;flex:none}
+.py-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 12px;font-weight:600;font-size:13.5px}
+.py-warn[hidden]{display:none}
+.py-note{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.py-note svg{width:15px;height:15px;flex:none;margin-top:1px}
+.py-err{margin:0;color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-weight:600}
+.py-err:empty{display:none}
+/* party picker view */
+.py-pv{display:flex;flex-direction:column;min-height:0;flex:1}
+.py-pv[hidden]{display:none}
+.py-pvs{padding:12px 18px 8px;flex:none}
+.py-pvl{overflow:auto;padding:0 10px 12px;flex:1;min-height:200px;max-height:52dvh}
+.py-po{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 8px;border-radius:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:60px}
+.py-po:hover,.py-po:focus-visible{background:var(--soft);outline:none}
+.py-po[aria-selected=true]{background:#fdecee}
+.py-pb{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.py-pb b{display:block;font-size:14.5px}.py-pb small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.py-pb.recv b{color:#15803d}.py-pb.pay b{color:var(--red)}.py-pb.adv b{color:#1d4ed8}
+.py-pvn{padding:24px 14px;text-align:center;color:var(--mut);font-weight:600}
+.py-fv[hidden]{display:none}
+.py-fv{display:flex;flex-direction:column;min-height:0;flex:1}
+
+/* receipt */
+.py-rc{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow-x:hidden;overflow-y:auto}
+.py-rch{display:grid;justify-items:center;gap:6px;text-align:center;padding:8px 0 2px}
+.py-rch .py-ico{width:56px;height:56px;border-radius:18px}.py-rch .py-ico svg{width:26px;height:26px}
+.py-rch small{color:var(--mut);font-weight:700}
+.py-rch .amt{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.py-rch .amt.in{color:#15803d}.py-rch .amt.out{color:var(--red)}
+.py-rch .wd{color:var(--mut);font-weight:600;font-size:13px;max-width:34ch}
+.py-kv{display:grid;margin:0;background:var(--soft);border-radius:16px;padding:4px 14px}
+.py-kv>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.py-kv>div:first-child{border-top:0}
+.py-kv dt{color:var(--mut);font-weight:600}.py-kv dd{margin:0;font-weight:700;text-align:right;word-break:break-word}
+.py-racts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.py-racts .b{min-height:46px}
+.py-racts .b.full{grid-column:1/-1}
+.py-biz{display:none}
+.py-sk{display:grid;gap:12px;padding:22px}
+
+/* print: only the receipt */
+@media print{
+ body.py-printing #root,body.py-printing .toast{display:none!important}
+ body.py-printing dialog.py-dlg{position:static!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;box-shadow:none!important;border:0!important;animation:none!important}
+ body.py-printing dialog.py-dlg::backdrop{display:none}
+ body.py-printing .py-fh button,body.py-printing .py-racts,body.py-printing .py-grab{display:none!important}
+ body.py-printing .py-biz{display:block;text-align:center;font-weight:800;font-size:18px;padding-top:6px}
+ body.py-printing .py-kv{background:#fff;border:1px solid #ddd}
+}
+@media(prefers-reduced-motion:reduce){.py-hero .ib.spin svg{animation:none}}
+
+@media(max-width:520px){
+ .py-tiles{grid-template-columns:1fr 1fr}.py-tiles .net{grid-column:1/-1}
+ .py-tiles b{font-size:19px}
+ .py-bar .b{padding:0 8px;white-space:nowrap;font-size:15px;gap:6px}
+ .py-hero{padding:14px 14px 16px}.py-filters{padding:12px}
+ .py-sl{display:none}
+ .py-foot .b.main{white-space:nowrap}
+}
+
+/* ======================================================================================================
+   JOYN — Payments redesign: same "Clean Status-First" look & feel as Sales, Purchase, Parties and Items.
+   Take Payment (IN) = green, Make Payment (OUT) = red. Presentation only: every data-py / data-pyf hook,
+   id and behaviour is unchanged. Appended last so it overrides the earlier rules.
+   ====================================================================================================== */
+.py-wrap,.py-dlg{--pw:#e6dfd2;--pl:#f0eadf;--pb:#faf7f1;--psh:0 1px 2px rgba(60,40,20,.06),0 6px 20px rgba(60,40,20,.05);--pink:#1c1917;--pmut:#6b645d;--pg:#15803d;--pgbg:#e7f7ed;--pr:#c8202b;--prbg:#fdecee}
+
+/* ---------- header ---------- */
+.py-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.py-tt{flex:1;min-width:0}
+.py-tt h1{margin:0;font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.05;color:var(--pink)}
+.py-hsub{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--pmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.py-back{width:46px;height:46px;border-radius:50%;border:0;background:var(--pink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.py-back:hover{background:#2e2a27}.py-back svg{width:20px;height:20px}
+.py-hb{display:flex;gap:10px;align-items:center;flex:none}
+.py-ib{width:48px;height:48px;border-radius:16px;border:1px solid var(--pl);background:#fff;color:var(--pink);box-shadow:var(--psh);display:grid;place-items:center;cursor:pointer;padding:0}
+.py-ib:hover{border-color:#cfc6b8}.py-ib svg{width:20px;height:20px}
+.py-ib.spin svg{animation:py-spin .8s linear infinite}
+.py-hnew{display:none;height:48px;min-height:48px;padding:0 22px;border-radius:16px;font-size:15px;font-weight:800;border:0;gap:9px}
+.py-hnew svg{width:19px;height:19px}
+.py-hnew.grn{background:linear-gradient(180deg,#1a9448,#15803d);color:#fff;box-shadow:0 10px 22px -10px rgba(21,128,61,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.py-hnew.red{background:linear-gradient(180deg,#d6303b,#c8202b);color:#fff;box-shadow:0 10px 22px -10px rgba(200,32,43,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.py-hnew:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+@media(min-width:901px){.py-hnew{display:inline-flex}.py-bar{display:none}}
+
+/* ---------- summary tiles ---------- */
+.py-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.py-s{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1.5px solid var(--pl);border-radius:22px;padding:18px 20px;box-shadow:var(--psh);min-width:0}
+.py-si{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:#f4efe6;color:var(--pink)}.py-si svg{width:21px;height:21px}
+.py-sb{min-width:0;flex:1}
+.py-s small{display:block;font-size:13px;font-weight:700;color:var(--pmut)}
+.py-s b{display:block;margin-top:3px;font-size:clamp(20px,1.9vw,26px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.py-s i{display:block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--pmut)}
+.py-s.in{background:var(--pgbg);border-color:#bfe8cd}.py-s.in .py-si{background:var(--pg);color:#fff}.py-s.in b,.py-s.in i{color:var(--pg)}
+.py-s.out{background:var(--prbg);border-color:#f6c4c8}.py-s.out .py-si{background:var(--pr);color:#fff}.py-s.out b,.py-s.out i{color:var(--pr)}
+.py-s.net{background:linear-gradient(160deg,#1c1917,#2e2a27);border-color:#1c1917;color:#fff}.py-s.net .py-si{background:rgba(255,255,255,.14);color:#fff}.py-s.net small,.py-s.net i{color:#c9c2b8}
+.py-s.net.pos b{color:#86efac}.py-s.net.neg b{color:#fca5a5}
+
+/* ---------- filter card ---------- */
+.py-filters{margin-bottom:16px;padding:16px 20px 18px;border:1px solid var(--pl);border-radius:24px;box-shadow:var(--psh);background:#fff;gap:14px}
+.py-seg{background:#f4efe6;border:0;border-radius:16px;padding:4px;gap:4px}
+.py-seg button{min-height:42px;padding:0 18px;border-radius:12px;font-weight:800;color:#6b645d}
+.py-seg button:hover{color:var(--pink)}
+.py-seg button[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:0 2px 8px rgba(28,25,23,.2)}
+.py-seg button[data-dir=in][aria-pressed=true]{background:var(--pg)}.py-seg button[data-dir=out][aria-pressed=true]{background:var(--pr)}
+.py-search>svg{left:14px;color:var(--pmut)}
+.py-search input,.py-adv .inp,.py-adv select,.py-adv input{height:46px;min-height:46px;border-radius:14px;border:1.5px solid var(--pw);background:#fff;box-shadow:none;font-weight:600;font-size:14px;transition:border-color .15s,box-shadow .15s}
+.py-search input{padding-left:42px;height:48px;border-radius:16px;font-size:14.5px}
+.py-search input:hover,.py-adv .inp:hover,.py-adv select:hover{border-color:#cfc6b8}
+.py-search input:focus,.py-adv .inp:focus,.py-adv select:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(17,17,17,.08);outline:0}
+.py-fclear{height:38px;padding:0 16px;border-radius:99px;border:1.5px solid var(--pw);background:#fff;color:var(--pink);font-weight:800}.py-fclear:hover{background:#f7f3ec;border-color:#b9b0a2}
+.py-chips{align-items:center}
+.py-cl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a8379;margin-right:4px}.py-cl svg{width:14px;height:14px}
+.py-chip{min-height:38px;padding:0 16px;border:1.5px solid var(--pw);background:#fff;color:#4a443d;font-weight:700;font-size:13.5px}
+.py-chip:hover{border-color:#b9b0a2;background:var(--pb)}
+.py-chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.py-adv{gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.py-adv label{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--pmut);gap:5px}
+
+/* ---------- ledger ---------- */
+.py-day{margin:0 0 18px}
+.py-dh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--pink)}
+.py-dt2{display:flex;gap:8px}
+.py-dt2 em{font-style:normal;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.py-dt2 em.in{background:var(--pgbg);color:var(--pg)}.py-dt2 em.out{background:var(--prbg);color:var(--pr)}
+.py-rows{border:1px solid var(--pl);border-radius:24px;box-shadow:var(--psh)}
+.py-rows li+li{border-top:1px solid var(--pl)}
+.py-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto 150px 18px;align-items:center;gap:14px;padding:12px 22px 12px 18px;min-height:76px;transition:background .15s,box-shadow .15s;position:relative}
+.py-row:hover{background:#fbf9f4;box-shadow:inset 4px 0 0 var(--pink)}
+.py-row.in:hover{box-shadow:inset 4px 0 0 var(--pg)}.py-row.out:hover{box-shadow:inset 4px 0 0 var(--pr)}
+.py-row:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.py-ico{width:48px;height:48px;border-radius:16px}.py-ico svg{width:21px;height:21px}
+.py-ico.in{background:var(--pgbg);color:var(--pg)}.py-ico.out{background:var(--prbg);color:var(--pr)}
+.py-m b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.py-m small{font-size:13px;font-weight:600;margin-top:3px}
+.py-md{display:none}
+.py-mchip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;background:#f4efe6;color:#4a443d;font-size:13px;font-weight:700;white-space:nowrap}.py-mchip svg{width:15px;height:15px;color:var(--pmut)}
+.py-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.py-a b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.py-a b.in{color:var(--pg)}.py-a b.out{color:var(--pr)}
+.py-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px!important;font-weight:800!important;letter-spacing:.04em;text-transform:uppercase}
+.py-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.py-pill.in{background:var(--pgbg);color:var(--pg)!important}.py-pill.out{background:var(--prbg);color:var(--pr)!important}
+.py-cv{color:#b9b0a2;display:grid;place-items:center;transition:transform .15s,color .15s}.py-cv svg{width:18px;height:18px}
+.py-row:hover .py-cv{color:var(--pink);transform:translateX(2px)}
+.py-more{margin:10px 0 4px}.py-more .b{height:44px;border-radius:99px;border:1.5px solid var(--pw);font-weight:800;padding:0 24px}
+.py-cap{display:flex;gap:8px;align-items:flex-start;background:#fff7e6;border:1px solid #f5d28a;border-radius:14px;padding:10px 14px;color:#8a5a00;font-weight:600}.py-cap svg{width:16px;height:16px;flex:none;margin-top:2px}
+.py-empty{padding:64px 20px;border-radius:26px;border:1px solid var(--pl);box-shadow:var(--psh);background:#fff}
+.py-empty>svg,.py-empty>i{background:linear-gradient(160deg,#1c1917,#3b3530);color:#fff;border-radius:50%}
+.py-empty b{font-size:20px;letter-spacing:-.02em}
+
+/* ---------- aside summary ---------- */
+.py-aside>.card{border:1px solid var(--pl);border-radius:24px;box-shadow:var(--psh);padding:18px 20px}
+.py-sumh{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.py-sumh svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#f7f3ec;color:var(--pink)}
+.py-mode{padding:12px 0;border-top:1px solid var(--pl)}
+.py-mode>div span svg{width:30px;height:30px;padding:7px;border-radius:10px;background:#f4efe6;color:var(--pink)}
+.py-bar2{height:8px;background:#f4efe6}
+.py-pend{border:1.5px solid var(--pl);border-radius:18px;padding:12px 14px;background:#fff;box-shadow:none;transition:border-color .15s,background .15s}
+.py-pend.in{background:var(--pgbg);border-color:#bfe8cd}.py-pend.out{background:var(--prbg);border-color:#f6c4c8}
+.py-pend:hover{filter:brightness(.98)}.py-pend.in:hover{border-color:var(--pg)}.py-pend.out:hover{border-color:var(--pr)}
+.py-pend .py-ico.sm{width:38px;height:38px;border-radius:12px}.py-pend.in .py-ico{background:var(--pg);color:#fff}.py-pend.out .py-ico{background:var(--pr);color:#fff}
+.py-pend b{font-size:19px}
+.py-pend>svg{color:#9a9288;width:18px;height:18px}
+
+/* ---------- sticky action bar (phones) ---------- */
+.py-bar{border-radius:22px;padding:10px;background:rgba(255,255,255,.94)}
+.py-bar .b{min-height:52px;border-radius:16px;font-weight:800;border:0;color:#fff}
+.py-bar .b.grn{background:linear-gradient(180deg,#1a9448,#15803d);box-shadow:0 10px 22px -10px rgba(21,128,61,.7)}
+.py-bar .b.red{background:linear-gradient(180deg,#d6303b,#c8202b);box-shadow:0 10px 22px -10px rgba(200,32,43,.7)}
+.py-bar .b:disabled{opacity:.5;box-shadow:none}
+
+/* ---------- record-payment sheet + receipt ---------- */
+.py-dlg{border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(28,25,23,.5)}
+.py-dlg[data-dir=in]{--pa:#15803d;--pabg:#e7f7ed}.py-dlg[data-dir=out]{--pa:#c8202b;--pabg:#fdecee}
+.py-dlg[data-dir]::before{content:"";display:block;height:5px;background:var(--pa)}
+.py-fh{padding:16px 20px;border-bottom:1px solid var(--pl)}
+.py-fh h2{font-size:20px;font-weight:800;letter-spacing:-.025em}
+.py-hi{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--pabg,#f4efe6);color:var(--pa,#1c1917);flex:none}.py-hi svg{width:20px;height:20px}
+.py-body{padding:16px 20px 10px;gap:16px}
+.py-dir{background:#f4efe6;border:0;border-radius:16px;padding:4px;gap:4px}
+.py-dir button{min-height:46px;border-radius:12px;font-weight:800}
+.py-dir button[aria-checked=true][data-dir=in]{background:var(--pg);box-shadow:0 6px 14px -6px rgba(21,128,61,.7)}
+.py-dir button[aria-checked=true][data-dir=out]{background:var(--pr);box-shadow:0 6px 14px -6px rgba(200,32,43,.7)}
+.py-f>label,.py-f>.py-lb{font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--pmut)}
+.py-pick{min-height:62px;border:1.5px solid var(--pw);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.py-pick:hover{border-color:#b9b0a2;background:#fff}.py-pick:focus-visible{border-color:var(--pink);box-shadow:0 0 0 4px rgba(17,17,17,.08)}
+.py-av{width:42px;height:42px;font-size:17px;box-shadow:0 2px 6px rgba(60,40,20,.2)}
+.py-amtbox{border:2px solid var(--pw);border-radius:20px;min-height:76px;padding:6px 18px;background:#fff}
+.py-amtbox:focus-within{border-color:var(--pr);box-shadow:0 0 0 5px rgba(200,32,43,.12)}
+.py-amtbox[data-dir=in]:focus-within{border-color:var(--pg);box-shadow:0 0 0 5px rgba(21,128,61,.14)}
+.py-amtbox span{font-size:30px}.py-amtbox input{font-size:36px;font-weight:800}
+.py-words{font-size:13px;min-height:20px;color:var(--pmut)}
+.py-chip svg{width:14px;height:14px}
+.py-qa .py-chip{background:var(--pabg,#f4efe6);border-color:transparent;color:var(--pa,#1c1917);font-weight:800}
+.py-rcno{border:1.5px dashed var(--pw);border-radius:14px;min-height:46px;background:var(--pb);color:#4a443d}
+.py-two .inp{height:46px;border-radius:14px;border:1.5px solid var(--pw);font-weight:600}
+.py-mb{min-height:44px;border:1.5px solid var(--pw);border-radius:14px;background:#fff;font-weight:700;padding:0 15px}
+.py-mb:hover{border-color:#b9b0a2;background:var(--pb)}
+.py-mb[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.py-mb.add{background:transparent;border-style:dashed}
+.py-after{border-radius:16px;min-height:60px}
+.py-after>svg{border-radius:12px;width:38px;height:38px}
+.py-after.ok{background:var(--pgbg);border-color:#bfe8cd}.py-after.due{background:#fff1e2;border-color:#f3c9a1}.py-after.adv{background:#e8efff;border-color:#c3d3ff}
+.py-warn{border-radius:14px}
+.py-note{background:var(--pb);border-radius:12px;padding:10px 12px}
+.py-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--pl);background:#fff}
+.py-foot .b{min-height:52px;border-radius:16px;font-weight:800;border:1.5px solid var(--pw)}
+.py-foot .b.main{border:0;color:#fff}
+.py-foot .b.main.grn{background:linear-gradient(180deg,#1a9448,#15803d);box-shadow:0 12px 24px -10px rgba(21,128,61,.7)}
+.py-foot .b.main.red{background:linear-gradient(180deg,#d6303b,#c8202b);box-shadow:0 12px 24px -10px rgba(200,32,43,.7)}
+.py-foot .b.main.dk{background:linear-gradient(180deg,#2b2623,#1c1917)}
+.py-foot .b.main:disabled{opacity:.6}
+/* party picker */
+.py-pvs .py-search input{height:48px}
+.py-po{border-radius:16px;min-height:64px;padding:10px 12px}
+.py-po:hover,.py-po:focus-visible{background:var(--pb)}
+.py-po[aria-selected=true]{background:var(--pabg,#fdecee);box-shadow:inset 0 0 0 1.5px var(--pa,#c8202b)}
+.py-pb.recv b{color:var(--pg)}.py-pb.pay b{color:var(--pr)}
+/* receipt ticket */
+.py-rcd .py-rc{padding:0 20px 20px;gap:16px}
+.py-rch{background:var(--pabg);margin:0 -20px;padding:22px 20px 20px;border-bottom:2px dashed rgba(28,25,23,.12)}
+.py-rch .py-ico{width:60px;height:60px;border-radius:50%;background:var(--pa);color:#fff;box-shadow:0 10px 22px -8px var(--pa)}.py-rch .py-ico svg{width:28px;height:28px}
+.py-rch small{color:var(--pa);font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-size:12px}
+.py-rch .amt{font-size:clamp(34px,9vw,44px);letter-spacing:-.04em}
+.py-rch .amt.in{color:var(--pg)}.py-rch .amt.out{color:var(--pr)}
+.py-kv{background:var(--pb);border-radius:18px;padding:4px 16px}
+.py-kv>div{border-top:1px dashed var(--pw)}.py-kv>div:first-child{border-top:0}
+.py-kv dd{font-weight:800}
+.py-racts{gap:10px}
+.py-racts .b{min-height:48px;border-radius:14px;font-weight:800;border:1.5px solid var(--pw);background:#fff}
+.py-racts .b:hover{background:var(--pb);border-color:#b9b0a2}
+.py-racts .b.dk{background:linear-gradient(180deg,#2b2623,#1c1917);color:#fff;border:0}
+.py-racts .b[data-py=r-share]{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(prefers-reduced-motion:reduce){.py-row,.py-cv,.py-ib.spin svg{transition:none;animation:none}}
+
+/* ---------- responsive ---------- */
+@media(min-width:901px){
+ .py-row{grid-template-columns:48px minmax(0,1fr) 190px 160px 18px}
+ .py-md{display:block}.py-mt{display:none}
+}
+@media(max-width:900px){
+ .py-stats{display:flex;overflow-x:auto;gap:10px;margin:0 -16px 14px;padding:2px 16px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.py-stats::-webkit-scrollbar{display:none}
+ .py-s{flex:none;min-width:210px;scroll-snap-align:start;padding:14px 16px}
+ .py-row{grid-template-columns:44px minmax(0,1fr) auto 14px;gap:12px;padding:12px 14px}
+ .py-ico{width:44px;height:44px;border-radius:14px}
+}
+@media(max-width:560px){
+ .py-head{gap:10px}.py-tt h1{font-size:30px}.py-hsub{font-size:12px}
+ .py-back{width:44px;height:44px}.py-ib{width:44px;height:44px;border-radius:14px}
+ .py-filters{padding:14px 16px 16px;border-radius:22px}
+ .py-seg{width:100%}.py-seg button{flex:1;justify-content:center;padding:0 10px}
+ .py-a b{font-size:16px}.py-rows,.py-aside>.card{border-radius:22px}
+ .py-pill{display:none}
+}
+@media print{.py-head,.py-stats,.py-filters,.py-grid,.py-bar{display:none!important}}
+
+/* hover fix: the generic ".b:hover" (app.css) used to turn Take Payment / Make Payment white. Colours are now fixed on hover too. */
+.py-wrap .b.grn:hover:not(:disabled),.py-dlg .b.grn:hover:not(:disabled){background:linear-gradient(180deg,#17873f,#116a32);color:#fff;border-color:transparent;filter:none}
+.py-wrap .b.red:hover:not(:disabled),.py-dlg .b.red:hover:not(:disabled){background:linear-gradient(180deg,#c92631,#a3141d);color:#fff;border-color:transparent;filter:none}
+.py-dlg .b.dk:hover:not(:disabled),.py-wrap .b.dk:hover:not(:disabled){background:#2e2a27;color:#fff;border-color:transparent}
+.py-racts .b.dk:hover:not(:disabled){background:#2e2a27;color:#fff}.py-racts .b[data-py=r-share]:hover:not(:disabled){background:#2e2a27;color:#fff;border-color:#2e2a27}
+
+/* ---------- record-payment sheet: quick amounts + sharper hierarchy ---------- */
+.py-qa{gap:8px;align-items:center}
+.py-qa .py-chip{min-height:36px;padding:0 14px;font-size:13px}
+.py-qa .py-chip.q{background:#fff;border:1.5px solid var(--pw);color:#4a443d;font-weight:700}
+.py-qa .py-chip.q:hover{border-color:var(--pa,#1c1917);background:var(--pabg,#faf7f1);color:var(--pa,#1c1917)}
+.py-qa .py-chip.q.clr{border-style:dashed;color:var(--pmut)}
+.py-qa .py-chip.full{background:var(--pa,#15803d);border-color:var(--pa,#15803d);color:#fff}
+.py-qa .py-chip.full:hover{filter:brightness(1.08)}
+.py-dlg .py-pick .py-m small{font-weight:700}
+.py-dlg .py-amtbox{background:linear-gradient(180deg,#fff,var(--pb))}
+@media(max-width:640px){
+ .py-dlg{border-radius:28px 28px 0 0;margin:auto 0 0;width:100%;max-width:100%}
+ .py-body{padding:14px 16px 8px}.py-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+ .py-amtbox input{font-size:32px}
+}
+
+
+/* ======================================================================================================
+   Record-payment sheet v3 — tokens now live on the dialog too (it renders outside .py-wrap), tile-style payment
+   modes, quick date chips, clearer hierarchy. Works for Take Payment (green) and Make Payment (red).
+   ====================================================================================================== */
+.py-dlg{--pa:#1c1917;--pabg:#f4efe6;background:#fff;color:var(--pink)}
+.py-dlg .py-body{padding:18px 20px 12px;gap:18px}
+.py-dlg .py-f{gap:8px}
+.py-dlg .py-f>label,.py-dlg .py-f>.py-lb{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a8379}
+.py-dlg .req::after{color:var(--pr)}
+
+/* direction switch */
+.py-dir{background:#f4efe6;border:1px solid var(--pl);border-radius:18px;padding:4px}
+.py-dir button{background:transparent;color:#6b645d;min-height:48px;border-radius:14px;font-size:15px}
+.py-dir button:hover:not(:disabled){color:var(--pink)}
+.py-dir button[aria-checked=true][data-dir=in]{background:linear-gradient(180deg,#1a9448,#15803d);color:#fff}
+.py-dir button[aria-checked=true][data-dir=out]{background:linear-gradient(180deg,#d6303b,#c8202b);color:#fff}
+
+/* party picker */
+.py-pick{background:#fff;border:1.5px solid var(--pw);min-height:64px;padding:10px 16px}
+.py-pick .ph{color:#8a8379;font-weight:600;font-size:15px}
+.py-pick:hover{border-color:#b9b0a2}
+
+/* amount */
+.py-amtbox{background:#fff;border:2px solid var(--pw);border-radius:20px;min-height:72px;padding:4px 18px;gap:6px}
+.py-amtbox span{font-size:30px;color:#8a8379;line-height:1}
+.py-amtbox input{font-size:38px;line-height:1.1;height:auto;color:var(--pink);font-weight:800}
+.py-amtbox input::placeholder{color:#cfc6b8}
+.py-amtbox:focus-within{border-color:var(--pa)}
+.py-qa{display:flex;flex-wrap:wrap;gap:8px}
+.py-qa .py-chip{min-height:36px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:800}
+.py-qa .py-chip.q{background:#fff;border:1.5px solid var(--pw);color:#4a443d}
+.py-qa .py-chip.q:hover{border-color:var(--pa);color:var(--pa);background:var(--pabg)}
+.py-qa .py-chip.full{background:var(--pa);border:1.5px solid var(--pa);color:#fff}
+
+/* date + receipt */
+.py-two{gap:14px}
+.py-dlg .py-two .inp{background:#fff;border:1.5px solid var(--pw);border-radius:14px;height:48px;padding:0 14px;font-weight:600;width:100%}
+.py-dlg .py-two .inp:focus{border-color:var(--pa);box-shadow:0 0 0 4px var(--pabg);outline:0}
+.py-dq{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.py-dq .py-chip{min-height:30px;padding:0 12px;font-size:12px;font-weight:800;border:1.5px solid var(--pw);background:#fff;color:#4a443d;border-radius:99px}
+.py-dq .py-chip[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:#fff}
+.py-rcno{background:var(--pb);border:1.5px dashed var(--pw);border-radius:14px;min-height:48px;padding:0 14px;font-weight:800;color:var(--pink)}
+
+/* payment modes: icon tiles */
+.py-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.py-mbw{display:block;position:relative;min-width:0}
+.py-mb{width:100%;min-height:68px;flex-direction:column;justify-content:center;gap:6px;padding:8px 6px;border:1.5px solid var(--pw);border-radius:16px;background:#fff;color:#4a443d;font-size:13px;font-weight:800;text-align:center;transition:border-color .15s,background .15s,color .15s}
+.py-mb svg{width:20px;height:20px;color:#8a8379}
+.py-mb:hover{border-color:#b9b0a2;background:var(--pb)}
+.py-mb[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:#fff;box-shadow:0 8px 18px -10px var(--pa)}
+.py-mb[aria-pressed=true] svg{color:#fff}
+.py-mb.add{border-style:dashed;background:transparent;color:#6b645d}
+.py-mx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;background:#fff;border:1.5px solid var(--pw);z-index:1}
+.py-mx svg{width:12px;height:12px}
+
+/* balance after */
+.py-after{background:var(--pb);border:1.5px solid var(--pl);border-radius:18px;padding:12px 16px;min-height:62px}
+.py-after small{text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:#8a8379}
+.py-after b{font-size:19px}
+.py-note{background:transparent;padding:0;color:#8a8379}
+
+/* footer */
+.py-foot{background:#fff;border-top:1px solid var(--pl);padding:14px 20px calc(16px + env(safe-area-inset-bottom));gap:12px}
+.py-foot .b{border:1.5px solid var(--pw);background:#fff;color:var(--pink);min-height:54px;border-radius:16px;font-weight:800}
+.py-foot .b:hover:not(:disabled){background:var(--pb);border-color:#b9b0a2}
+.py-foot .b.main{border:0;color:#fff;flex:1.8;font-size:16px}
+.py-foot .b.main.grn{background:linear-gradient(180deg,#1a9448,#15803d)}.py-foot .b.main.red{background:linear-gradient(180deg,#d6303b,#c8202b)}
+.py-foot .b.main.dk{background:linear-gradient(180deg,#2b2623,#1c1917)}
+.py-foot .b.main.grn:hover:not(:disabled){background:linear-gradient(180deg,#17873f,#116a32)}.py-foot .b.main.red:hover:not(:disabled){background:linear-gradient(180deg,#c92631,#a3141d)}
+@media(max-width:420px){.py-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.py-two{grid-template-columns:1fr}.py-amtbox input{font-size:34px}}

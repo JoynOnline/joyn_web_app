@@ -1,0 +1,233 @@
+/* ============================================================================
+   JOYN — Black & White theme layer for the EXISTING marketing sections.
+   The older pages were built dark (#09090b) with a lime accent (#c8f23d). Rather than rewrite every page, this file
+   re-points those components to the new palette: white / #F5F5F5 surfaces, #111 type and buttons, #E5E5E5 borders, #777 secondary text.
+   Load order on every marketing page: styles.css → home.css → shared.css → pages.css → bw-theme.css → bw.css.
+   Layout, markup and behaviour of each section are unchanged. Not loaded by app.html (the signed-in app is untouched).
+   ========================================================================== */
+
+/* ---------- section surfaces ---------- */
+.j-dk{background:#F5F5F5!important;color:#111!important}
+.j-lt,.j-wh{background:#fff!important;color:#111}
+.j-sec+.j-sec{border-top:1px solid #E5E5E5}
+#contact{border-top:0!important;padding-bottom:clamp(64px,8vw,110px)}
+.j-show{background:#fff;background-image:radial-gradient(rgba(17,17,17,.06) 1px,transparent 1.2px);background-size:24px 24px}
+.j-badge,.j-dk .j-badge{border-color:#E5E5E5;background:#fff;color:#111;letter-spacing:.08em}
+.j-badge::before,.j-dk .j-badge::before{background:#111;box-shadow:0 0 0 3px rgba(17,17,17,.1)}
+.j-h{letter-spacing:-.04em}
+.j-h .mu,.j-dk .j-h .mu{color:#8a8a8a}
+.j-sub,.j-dk .j-sub{color:#555}
+
+/* ---------- cards ---------- */
+.j-card,.j-dk .j-card{background:#fff;border-color:#E5E5E5;box-shadow:0 1px 2px rgba(17,17,17,.04),0 20px 40px -32px rgba(17,17,17,.3)}
+.j-card:hover,.j-dk .j-card:hover{border-color:#CFCFCF}
+.j-card p,.j-dk .j-card p{color:#555}
+.sf::before{background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(17,17,17,.05),transparent 62%)}
+.j-tag span,.j-dk .j-tag span{border-color:#E5E5E5;color:#555;background:#fff}
+.j-fc .n,.j-sc .n{color:#777}
+
+/* ---------- mini illustrations (were dark canvases) ---------- */
+.j-vis{background:#F5F5F5;border-color:#E5E5E5}
+.j-vis::before{background-image:radial-gradient(rgba(17,17,17,.08) 1px,transparent 1.2px)}
+.j-sk{background:#E2E2E2}
+.j-nd,.j-li,.j-pills span,.j-inv,.j-pay div{background:#fff;border-color:#E5E5E5;color:#111}
+.j-ln{background:#DADADA}
+.j-li b{background:#F0F0F0;color:#111}
+@keyframes jpulse{0%,100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}40%{box-shadow:0 0 0 5px rgba(17,17,17,.14)}}
+.j-bars i{background:linear-gradient(#111,#4a4a4a)}
+.j-ih{color:#111}.j-ih em{background:#111;color:#fff}
+.j-tot{border-top-color:#E5E5E5;color:#777}.j-tot b{color:#111}
+.j-av::before{background:#DADADA}.j-av:nth-child(odd)::before{background:#111}
+.j-hb div{color:#777}.j-hb i{background:#E5E5E5}.j-hb i::after{background:#9A9A9A}.j-hb div:nth-child(3) i::after{background:#111}
+.j-pay div:first-child{color:#111}.j-pay div{color:#555}
+.j-barc{background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px 7px,transparent 7px 11px)}
+.j-qr{background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/14px 14px;border-color:#fff;outline:1px solid #E5E5E5}
+.j-svg .g{stroke:#E2E2E2}.j-svg .a{fill:rgba(17,17,17,.06)}.j-svg .l{stroke:#111}
+.j-form .j-sk{background:#fff;border-color:#E5E5E5}.j-form b{background:#111;color:#fff}
+
+/* ---------- challenges (chaos → clarity) ---------- */
+.j-bad{background:repeating-linear-gradient(135deg,#F2F2F2,#F2F2F2 12px,#F7F7F7 12px,#F7F7F7 24px);border-color:#D0D0D0}
+.j-scat span{border-color:#D6D6D6;color:#555}
+.j-good{background:#111;border-color:#111}
+.j-good .j-lab{color:#fff}
+.j-or{background:#1c1c1c;border-color:#2c2c2c}
+.j-or::after,.j-good .j-or::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
+.j-cap{color:#555}.j-good .j-cap{color:#E5E5E5}
+.j-mid span{background:#111;color:#fff}
+.j-tab:hover{border-color:#BDBDBD}
+
+/* ---------- feature rail controls ---------- */
+.j-prog{background:#E0E0E0}.j-prog i{background:#111}
+.j-nav button{border-color:#D6D6D6;color:#111;background:#fff}
+.j-nav button:hover:not(:disabled){background:#111;color:#fff;border-color:#111}
+
+/* ---------- product window (illustrative) ---------- */
+.win{box-shadow:0 40px 80px -40px rgba(17,17,17,.35),0 0 0 1px rgba(17,17,17,.08)}
+.win-top{background:#F5F5F5;border-bottom-color:#E5E5E5}
+.wside{background:#111}
+.wside img{filter:invert(1)}
+.wi.on{background:#262626}.wi.on::before{background:#fff}
+.wmain{background:#FAFAFA}
+.pl.a{background:#111}.pl{background:#E6E6E6}.pl.c{border-color:#D0D0D0}.sk{background:#E8E8E8}.sk.big{background:#DCDCDC}.th{background:#F5F5F5}.win-top i{background:#D6D6D6}.chart .ar{fill:rgba(17,17,17,.06)}.chart .ln{stroke:#111}
+.j-pt[aria-selected=true]::after{background:#111}
+.j-wind .win{box-shadow:0 50px 100px -50px rgba(17,17,17,.45),0 0 0 1px rgba(17,17,17,.08)}
+
+/* ---------- how it works (homepage) ---------- */
+.j-steps::before{background:#DADADA}
+.j-steps::after{background:linear-gradient(90deg,#111,#BDBDBD 50%,#111);background-size:200% 100%}
+@media(max-width:860px){.j-steps::after{background:linear-gradient(180deg,#111,#BDBDBD 50%,#111);background-size:100% 200%}}
+.j-dot{background:#111;border-color:#111;color:#fff}
+.j-dot::after{border-color:#111}
+
+/* ---------- who it's for ---------- */
+.j-pn{border-color:#E5E5E5}
+.j-pn.on{background:#111;border-color:#111}
+.j-pi{background:#F2F2F2;color:#111}
+.j-pn.on .j-pi{background:#fff;color:#111}
+.j-pd{color:#BDBDBD}
+.j-pn .j-tag span{background:transparent}
+
+/* ---------- in depth (stacked cards) ---------- */
+.j-pv{background:#F5F5F5;border:1px solid #E5E5E5}
+.j-pv::before{display:none}
+.hub::before{border-color:#C8C8C8}
+.hc{background:#fff;border-color:#E0E0E0;box-shadow:0 10px 30px -14px rgba(17,17,17,.25)}
+.hn{background:#111;color:#fff}
+.j-ck li::before,.joyn .j-rw::before{background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* ---------- why choose (Often vs With JOYN) ---------- */
+.j-col{background:#fff;border-color:#E5E5E5}
+.j-col h3{color:#777}
+.j-rw{border-top-color:#EDEDED}
+.j-rw::before{border-color:#D0D0D0;background:linear-gradient(45deg,transparent 46%,#9A9A9A 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#9A9A9A 46% 54%,transparent 54%);background-size:10px 10px;background-position:center;background-repeat:no-repeat}
+.j-rw b{color:#777}.j-rw span{color:#8a8a8a}
+.j-col.joyn{background:#111;border-color:#111;box-shadow:0 40px 80px -50px rgba(17,17,17,.6)}
+.j-col.joyn h3{color:#fff}
+.joyn .j-rw{border-top-color:#2a2a2a}
+.joyn .j-rw::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.joyn .j-rw b{color:#fff}.joyn .j-rw span{color:#BDBDBD}
+
+/* ---------- FAQ ---------- */
+.j-faq{border-color:#E5E5E5;box-shadow:0 1px 2px rgba(17,17,17,.04),0 24px 48px -36px rgba(17,17,17,.3)}
+.fq button[aria-expanded=true] .pm{background:#111;color:#fff;border-color:#111}
+.fa p a,.fa p .j-inl{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.j-inl{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+
+/* ---------- closing CTA (one deliberate black block) ---------- */
+.j-cta{background:#111;border-radius:28px}
+.j-beam{background:conic-gradient(from 0deg,transparent 0 72%,rgba(255,255,255,.35) 82%,transparent 92%)}
+.j-cin{background:#111;border-radius:27px}
+.j-cin .j-badge{background:transparent;color:#fff;border-color:#333}.j-cin .j-badge::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.j-cin .j-h .mu{color:#8a8a8a}
+.js .j-cin .j-h.in .w.mu>span{color:#fff}
+.j-cin .j-sub{color:#BDBDBD}
+.j-wm{filter:invert(1)}
+.j-cta .ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){.js .j-cin .j-h .w.mu>span{color:#fff}}
+/* ---------- legacy buttons / pills used inside the marketing pages ---------- */
+.btn{border-radius:12px}
+.b-acc{background:#111;color:#fff}
+.b-acc:hover{background:#2b2b2b;box-shadow:0 10px 24px -12px rgba(17,17,17,.55)}
+.b-ghost{color:#111;border-color:#111;background:#fff}
+.b-ghost:hover{background:#F5F5F5}
+.j-cin .b-ghost,.j-good .b-ghost{color:#fff;border-color:rgba(255,255,255,.4);background:transparent}
+.eye{color:#111;border:1px solid #E5E5E5;background:#fff;letter-spacing:.08em;border-radius:999px;padding:7px 14px;box-shadow:0 1px 2px rgba(17,17,17,.06)}
+.eye::before{background:#111;box-shadow:0 0 0 3px rgba(17,17,17,.1)}
+.x-skip{background:#111;color:#fff}
+
+/* ---------- marketing-page hero (features, solutions, how it works, about, contact, FAQ, legal) ---------- */
+.hero,.hero.x-hero{background:#fff;color:#111}
+.hero::before,.hero::after,.hero .aur,.hero .hero-bg{display:none!important}
+.hero.x-hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px);border-bottom:1px solid #E5E5E5}
+.hero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8a8a8a;-webkit-text-fill-color:currentColor}
+.lead,.hero .lead{color:#555}
+.x-ix,.x-jr a{background:#fff;border-color:#E5E5E5;color:#111}
+.x-ix [data-lucide]{color:#111}
+.x-ix:hover,.x-jr a:hover{background:#F5F5F5;border-color:#111}
+.x-jr b{background:#F0F0F0;color:#111}
+.x-ring{stroke:#D6D6D6}.x-spokes line{stroke:rgba(17,17,17,.25)}
+.x-hubc{background:#fff;border-color:#111;box-shadow:0 0 0 10px rgba(17,17,17,.04),0 20px 50px -20px rgba(17,17,17,.3)}
+.x-hubc img{filter:none!important}
+.x-hn{background:#fff;border-color:#E0E0E0;color:#111}
+.x-ind{background:#111}
+
+/* sticky section sub-navigation (features page) */
+.x-subnav{top:76px;background:rgba(255,255,255,.92);border-block:1px solid #E5E5E5}
+.x-snav a{color:#555}
+.x-snav a:hover{color:#111;background:#F5F5F5}
+.x-snav a.on{color:#fff;background:#111}
+html:has(.x-snav){scroll-padding-top:140px}
+@media(max-width:820px){.x-subnav{top:64px}}
+
+/* ---------- marketing-page components ---------- */
+.x-ico{background:#111;color:#fff}
+.j-lt .x-ico{background:#111;color:#fff}
+.j-lt .x-fq{color:#333}
+.j-dk .x-lead{color:#555}
+.x-val{border-color:#E5E5E5;background:#fff}.x-val b{color:#111}
+.x-vis{background:#F5F5F5;border-color:#E5E5E5}
+.x-vis::before{background:radial-gradient(closest-side,rgba(17,17,17,.05),transparent 72%)}
+.x-app{box-shadow:0 30px 60px -36px rgba(17,17,17,.35),0 0 0 1px rgba(17,17,17,.06)}
+.x-pill{background:#111;color:#fff}
+.x-tot--s{background:#111;color:#fff}.x-tot--s b{color:#fff}
+.x-save{background:#111;color:#fff}
+.x-flowbar{background:#fff;border-color:#E5E5E5}
+.x-chip--a{background:#111;border-color:#111;color:#fff}
+.x-pay--in .x-dir{background:#111}
+button.x-rep[aria-pressed=true] small{color:#BDBDBD}
+.x-chart i{background:linear-gradient(#111,#4a4a4a)}
+.x-log i{background:#111;border-color:#111}
+.x-vs-c{background:#fff;border-color:#E5E5E5}
+.x-vs-c li{color:#555}
+.x-vs-c--j{background:#111;border-color:#111;color:#fff}
+.x-vs-c--j li{color:#E5E5E5}
+.x-vs-c--j li::before{background:#fff}
+.x-vmc--d .x-ico{background:#fff;color:#111}
+.j-card.x-vmc--d p{color:#BDBDBD}
+.x-whyl button{color:#555}
+.x-whyl button:hover{color:#111;background:#F5F5F5}
+.x-whyl button[aria-selected=true]{background:#fff;border-color:#111;color:#111}
+.x-wi{background:#F0F0F0;color:#111}
+.x-whyl button[aria-selected=true] .x-wi{background:#111;color:#fff}
+.x-sel button{border-color:#E5E5E5;background:#fff;color:#555}
+.x-sel button:hover{background:#F5F5F5;color:#111}
+.x-sel button[aria-selected=true]{background:#111;color:#fff;border-color:#111}
+.x-sp{background:#fff;border-color:#E5E5E5}.x-sp h4{color:#777}
+.x-help{background:#fff;border-color:#E5E5E5}
+.x-help:hover{border-color:#111;background:#FAFAFA}
+.x-hi{background:#F0F0F0;color:#111}
+.x-ht span span,.x-ht>span{color:#555}
+.x-help:hover .x-ha{color:#111}
+.x-dot{background:#111;border-color:#111}
+.x-node::before{background:#DADADA}.x-node::after{background:#111}
+.x-node b{background:#fff;border-color:#D0D0D0;color:#777}
+.x-st.done .x-node b{border-color:#111;color:#111}
+.x-st.on .x-node b{background:#111;border-color:#111;color:#fff;box-shadow:0 0 0 8px rgba(17,17,17,.08)}
+.x-lab{color:#111;border-color:#D6D6D6}
+.x-tip{background:#fff;border-color:#E5E5E5}.x-tip [data-lucide]{color:#111}
+.x-search2 input:focus-visible,.x-f :is(input,select,textarea):focus-visible{outline:2px solid #111;box-shadow:0 0 0 5px rgba(17,17,17,.1)}
+.x-faqh .x-wi{background:#111;color:#fff}
+.x-status[data-t=ok]{color:#111}
+.x-page .act .b-ghost[aria-current=page]{border-color:#111;color:#111}
+.x-tl2--d{color:#111!important}
+
+/* ---------- leftovers found in visual QA ---------- */
+.x-fq{color:#111}.j-dk .x-fq,.j-lt .x-fq{color:#111}
+.j-dk .x-note{color:#777}
+.x-val b,.j-lt .x-val b{color:#111!important}
+.x-sk{background:#E6E6E6}
+.x-log .x-sk{background:#E2E2E2!important;height:7px}
+.x-log i{background:#111;border-color:#111}
+.x-pill.low{background:#fff;color:#111;border:1px solid #111}
+.x-status[data-t=ok]{background:#F5F5F5;border-color:#D6D6D6;color:#111}
+.x-whyl button:hover{color:#111}
+
+/* soft blue tint for the older sections (tokens live in css/bw.css) */
+.j-dk{background:var(--bw-tint-2,#EDF3FF)!important}
+.j-lt,.j-wh,.hero,.hero.x-hero{background:var(--bw-tint,#F6F9FF)!important}
+.j-show{background-color:var(--bw-tint,#F6F9FF);background-image:radial-gradient(rgba(40,80,170,.08) 1px,transparent 1.2px)}
+.j-sec+.j-sec,.hero.x-hero{border-color:var(--bw-tint-line,#DDE7F7)}
+.j-vis,.j-pv,.x-vis{background:#F1F6FF;border-color:var(--bw-tint-line,#DDE7F7)}
+.j-card,.j-dk .j-card,.j-col,.j-faq,.j-pn,.x-vs-c,.x-help,.x-sp{border-color:var(--bw-tint-line,#DDE7F7)}
+.j-col.joyn,.j-pn.on,.x-vs-c--j{border-color:#111}
+.x-subnav{background:rgba(246,249,255,.92);border-color:var(--bw-tint-line,#DDE7F7)}
