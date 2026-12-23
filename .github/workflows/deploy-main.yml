@@ -29,7 +29,7 @@ jobs:
           SERVER_USER: ${{ secrets.SERVER_USER }}
           SERVER_PORT: ${{ secrets.SERVER_PORT }}
           SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
-          DEPLOY_PATH: /var/www/569a273d-2a91-4b42-9e8e-3291f181463f/main.web
+          DEPLOY_PATH: /var/www/569a273d-2a91-4b42-9e8e-3291f181463f/joynonline.com
 
         run: |
           set -e
