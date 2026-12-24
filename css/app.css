@@ -4743,9 +4743,10 @@ table.t {
    }
 }
 
-.dlg input:focus,
-.dlg select:focus,
-.dlg textarea:focus {
+.dlg input:focus-visible,
+.dlg select:focus-visible,
+.dlg textarea:focus-visible {
   border-color: var(--bd);
   box-shadow: none;
+  border-width:2px
 }
