@@ -51,7 +51,7 @@ Follow the steps below to maintain a consistent development workflow across the 
 
 | Step | Stage | Command / Action (Purpose) | Expected Result |
 |---|---|---|---|
-| 1 | Clone Repository | `git clone <repository-url>` (Downloads the company repository to your computer) | A local project folder is created. |
+| 1 | Clone Repository | `git clone https://github.com/JoynOnline/joyn_web_app.git` (Downloads the company repository to your computer) | A local project folder is created. |
 | 2 | Open Project Folder | `cd <project-folder>` (Opens the cloned project folder in the terminal) | Terminal is inside the project folder. |
 | 3 | Open Code in VS Code | `code .` (Opens the current folder in VS Code) | Project opens in VS Code. |
 | 4 | Check Remote | `git remote -v` (Checks which GitHub repository is connected) | The company's original repository appears as `origin`. |
