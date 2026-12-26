@@ -52,6 +52,7 @@ dialog.ita-sheet{border:0;width:min(480px,100%);max-width:100%;margin:auto 0 0;b
 .ita-grab{width:40px;height:4px;border-radius:4px;background:#d6d6db;margin:0 auto 12px}
 .ita-shh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ita-shh h2{margin:0;font-size:18px;font-weight:800;flex:1}
 .ita-oi{width:36px;height:36px;border-radius:11px;background:#eeeef0;display:grid;place-items:center;flex:none}.ita-oi svg{width:17px;height:17px}.ita-oi.sm{width:32px;height:32px;border-radius:10px}
+.ita-close{width:36px;height:36px;border:0;border-radius:11px;background:#ffffff;color:#0d0d10;display:grid;place-items:center;cursor:pointer;flex:none}.ita-close svg{width:18px;height:18px}.ita-close:hover{background:#e5e5e8}
 .ita-pill{background:#eeeef0;border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}.ita-shs{margin:0 0 12px;color:var(--mut);font-size:14px}
 .ita-sopts{display:flex;flex-direction:column;gap:2px;max-height:min(70vh,560px);overflow:auto}
 .ita-so{display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;border-radius:14px;padding:12px 10px;font:inherit;font-size:15px;color:#0d0d10;cursor:pointer;text-align:left}.ita-so>svg{width:19px;height:19px;color:#555}.ita-so>span{flex:1}
