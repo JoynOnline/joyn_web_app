@@ -385,7 +385,15 @@
    width: 100%;
    height: 100%;
    object-fit: cover;
-   border-radius: 13px
+   border-radius: inherit;
+}
+
+.ita-av.big img{
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   border-radius: inherit;
+   transform: scale(1.5);
 }
 
 
@@ -4471,12 +4479,13 @@ dialog.ita-dlg {
 }
 
 .ita-detail .ita-av.big {
-   width: 64px;
-   height: 64px;
+   width: 100px;
+   height: 100px;
    background: #f4efe6;
    border: 3px solid #fff;
    box-shadow: 0 4px 14px rgba(60, 40, 20, .18);
-   color: var(--ink)
+   color: var(--ink);
+   overflow: hidden;
 }
 
 .ita-detail .ita-dn h2 {
