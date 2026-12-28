@@ -28,13 +28,14 @@
   <link rel="stylesheet" href="css/bw.css?v=20261206">
   <link rel="stylesheet" href="css/home-v3.css?v=20261207">
   <link rel="stylesheet" href="css/home-art.css?v=20261207">
+  <link rel="stylesheet" href="css/site-footer.css?v=20261222">
   <link rel="stylesheet" href="css/contact-modal.css?v=20261207b">
   <link rel="stylesheet" href="css/careers.css?v=20261208b">
   <script src="js/config.js?v=20261208d"></script>
+<script src="js/site-footer.js?v=20261222" defer></script>
   <script src="js/bw.js?v=20261206" defer></script>
   <script src="js/download-popup.js?v=20261206" defer></script>
   <script src="js/home-v3.js?v=20261207" defer></script>
-  <script src="js/contact-modal.js?v=20261208" defer></script>
   <script src="js/careers.js?v=20261208" defer></script>
 </head>
 
@@ -56,12 +57,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="faq.html" data-help>Help</a>
         <a href="careers.html" aria-current="page">Careers</a>
       </nav>
-      <button class="nv3-contact" type="button" data-contact-open aria-haspopup="dialog" aria-controls="cm"><svg class="nv3-ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>Contact</button>
+            <a class="nv3-contact" href="contact.html"><svg class="nv3-ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>Contact</a>
       <a class="nv3-signin" href="login.html" data-login>Login</a>
     </div>
     <nav class="nv3-menu" id="mn" aria-label="Mobile">
       <a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="faq.html" data-help>Help</a>
-      <a class="sec" href="solutions.html">Solutions</a><a class="sec" href="about.html">About</a><a class="sec" href="careers.html" aria-current="page">Careers</a><button class="sec nv3-mc" type="button" data-contact-open aria-haspopup="dialog" aria-controls="cm">Contact us</button>
+<a class="sec" href="solutions.html">Solutions</a><a class="sec" href="about.html">About</a><a class="sec" href="careers.html" aria-current="page">Careers</a><a class="sec nv3-mc" href="contact.html">Contact us</a>
       <a class="b3 b3-dark" href="signup.html" data-signup>Start Free on Web <svg class="b3-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
   </header>
@@ -202,17 +203,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
   </main>
 
-  <footer class="f3">
+  <div data-site-footer></div><footer class="f3" hidden>
     <div class="w3">
       <div class="ft4">
         <div class="ft4-brand">
           <a href="index.html" aria-label="JOYN home"><img class="f3-logo" data-logo src="assets/logo.png" alt="JOYN" width="81" height="34"></a>
           <p>JOYN brings sales, purchases, inventory, payments and reports into one place for Indian businesses.</p>
           <ul class="ft4-list"><li class="ft4-info" data-info="phone" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 4.7 4.7l1.4-2.2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><a data-v></a></li><li class="ft4-info" data-info="email" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><a data-v></a></li><li class="ft4-info" data-info="address" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a data-v></a></li><li class="ft4-info" data-info="hours" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-v></span></li></ul>
-          <button class="b3 b3-out ft4-cta" type="button" data-contact-open aria-haspopup="dialog" aria-controls="cm"><svg class="b3-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>Contact us</button>
+          <a class="b3 b3-out ft4-cta" href="contact.html"><svg class="b3-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>Contact us</a>
         </div>
         <nav class="ft4-col" aria-label="Product"><h4>Product</h4><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="solutions.html">Solutions</a><button type="button" data-dl-open aria-haspopup="dialog" aria-controls="dl">Download the App</button><a href="signup.html" data-signup>Start Free on Web</a></nav>
-        <nav class="ft4-col" aria-label="Company"><h4>Company</h4><a href="about.html">About JOYN</a><a href="careers.html">Careers</a><button type="button" data-contact-open aria-haspopup="dialog" aria-controls="cm">Contact us</button><a href="faq.html" data-help>Help &amp; FAQ</a><a href="login.html" data-login>Sign in</a></nav>
+        <nav class="ft4-col" aria-label="Company"><h4>Company</h4><a href="about.html">About JOYN</a><a href="careers.html">Careers</a><a href="contact.html">Contact us</a><a href="faq.html" data-help>Help &amp; FAQ</a><a href="login.html" data-login>Sign in</a></nav>
         <nav class="ft4-col" aria-label="Legal"><h4>Legal</h4><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="deleteaccount.html">Delete account</a></nav>
       </div>
       <div class="f3-bot"><span>© <span id="yr"></span> JOYN. All rights reserved.</span><div class="f3-soc"><a class="soc" data-social="youtube" hidden aria-label="JOYN on Youtube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3L10 15Z"/></svg></a><a class="soc" data-social="linkedin" hidden aria-label="JOYN on Linkedin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3v12H3V9Zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.3 0 4 2.2 4 5V21h-3v-6.4c0-1.5 0-3.5-2.2-3.5s-2.5 1.7-2.5 3.4V21H9V9Z"/></svg></a><a class="soc" data-social="x" hidden aria-label="JOYN on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5Z"/></svg></a><a class="soc" data-social="facebook" hidden aria-label="JOYN on Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.4V21h3.1Z"/></svg></a></div><span>Made with <svg class="f3-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.2-7.5 10.2Z" fill="currentColor" stroke="none"/></svg> for Indian Businesses</span></div>
@@ -249,7 +250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <!-- ===== Contact us form. Logic: js/contact-modal.js · Endpoint: JOYN.CONTACT_ENDPOINT (js/config.js) · API: deploy-tools/CONTACT-API.md ===== -->
-  <div class="cm" id="cm" hidden>
+<div hidden aria-hidden="true">
     <div class="cm-bd" data-cm-close></div>
     <div class="cm-dlg" role="dialog" aria-modal="true" aria-labelledby="cm-h" tabindex="-1">
       <button class="cm-x" type="button" data-cm-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
