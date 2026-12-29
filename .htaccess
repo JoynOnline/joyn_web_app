@@ -1,3 +1,18 @@
+# BEGIN JOYN Canonical Redirects
+
+RewriteEngine On
+
+# 1. Redirect index.html to homepage
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]) [NC]
+RewriteRule ^index\.html$ https://joynonline.com/ [R=301,L]
+
+# 2. Redirect www to non-www
+RewriteCond %{HTTP_HOST} ^www\.joynonline\.com$ [NC]
+RewriteRule ^ https://joynonline.com%{REQUEST_URI} [R=301,L]
+
+# END JOYN Canonical Redirects
+
+
 # BEGIN MilesWeb-ErrorPages
 ErrorDocument 503 /error_pages/503.html
 # END MilesWeb-ErrorPages
