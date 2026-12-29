@@ -749,27 +749,41 @@
     const sv = $("#pt-sv");
     if (sv) sv.disabled = FM.busy;
   }
-  function validate() {
-    const v = FM.v,
-      e = [];
-    if (!v.name.trim()) e.push("Party Name is required");
-    if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))
-      e.push("Enter a valid email address");
-    const d = v.phone.replace(/\D/g, "");
-    if (v.phone.trim() && (d.length < 7 || d.length > 15))
-      e.push("Enter a valid contact number");
-    if (
-      v.open !== "" &&
-      !(Number(v.open) >= 0 && Number.isFinite(Number(v.open)))
-    )
-      e.push("Opening balance must be 0 or more");
-    if (
-      v.credit !== "" &&
-      !(Number(v.credit) >= 0 && Number.isFinite(Number(v.credit)))
-    )
-      e.push("Credit limit must be 0 or more");
-    return e;
+
+
+
+function validate() {
+  const v = FM.v,
+    e = [];
+  if (!v.name.trim()) e.push("Party Name is required");
+  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))
+    e.push("Enter a valid email address");
+
+  if (v.phone.trim()) {
+    let d = v.phone.replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) {
+      d = d.slice(2);
+    } else if (d.length === 11 && d.startsWith("0")) {
+      d = d.slice(1);
+    }
+    if (!/^[6-9]\d{9}$/.test(d)) {
+      e.push("Enter a valid 10-digit mobile number");
+    }
   }
+
+  if (
+    v.open !== "" &&
+    !(Number(v.open) >= 0 && Number.isFinite(Number(v.open)))
+  )
+    e.push("Opening balance must be 0 or more");
+  if (
+    v.credit !== "" &&
+    !(Number(v.credit) >= 0 && Number.isFinite(Number(v.credit)))
+  )
+    e.push("Credit limit must be 0 or more");
+  return e;
+}
+
   /* ---- read-back verification: after the server answers, compare what we SENT with what the server now RETURNS for that id.
    Nothing is assumed from the shape of the POST response; a field the backend ignores is named in the message. ---- */
   const lc = (s) =>
