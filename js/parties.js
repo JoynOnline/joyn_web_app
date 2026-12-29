@@ -663,7 +663,7 @@
   <button type="button" class="pt-cl ${+v.credit > 0 ? "set" : ""}" data-pt="credit"><span class="pt-ico">${ic(+v.credit > 0 ? "badge-check" : "credit-card")}</span><span class="tx">${+v.credit > 0 ? "Credit Limit: ₹" + (+v.credit).toFixed(2) : "Set Credit Limit"}</span>${ic("chevron-right").replace("<i ", '<i class="cv" ')}</button></div>`;
     const s3 = `${secH(3, "tag", "Category")}<div class="pt-card"><div class="pt-cats" id="pt-cats">${cats.map((c) => `<span class="pt-cat pt-press ${v.cat === c ? "on pt-g" : ""}" style="--c:#111111" role="button" tabindex="0" data-pt="cat:${esc(c)}" data-cat="${esc(c)}">${v.cat === c ? ic("check") : ""}${esc(c)}</span>`).join("")}<button type="button" class="pt-cat add pt-press" data-pt="catnew">${ic("plus")}Add New</button></div><div class="pt-hint">${ic("info")}Right-click or long press a category to delete it</div></div>`;
     const s4 = `${secH(4, "map-pin", "Address & GST")}<div class="pt-card"><div class="pt-tabs" role="tablist"><button type="button" role="tab" aria-selected="${FM.tab === "addr"}" class="${FM.tab === "addr" ? "on pt-g" : ""}" style="--c:#111111" data-pt="tab:addr">Addresses</button><button type="button" role="tab" aria-selected="${FM.tab === "gst"}" class="${FM.tab === "gst" ? "on pt-g" : ""}" style="--c:#111111" data-pt="tab:gst">GST Details</button></div>
-  ${FM.tab === "addr" ? `${fbox("addr", "Billing Address", "map-pin", { ph: "Enter billing address", ta: 1, max: 500 })}${pick("state", "State", "map", v.state, "Select State")}` : `<div class="pt-g2">${pick("gstT", "GST Type", "clipboard-check", v.gstT, "Select GST Type")}${fbox("gstin", "GSTIN", "receipt", { ph: "Enter GST number", max: 15 })}</div>${fbox("pos", "Place of Supply", "map", { ph: "Enter place of supply", max: 60 })}`}</div>`;
+  ${FM.tab === "addr" ? `${fbox("addr", "Billing Address", "map-pin", { ph: "Enter billing address", ta: 1, max: 500 })}${pick("state", "State", "map", v.state, "Select State")}` : `<div class="pt-g2">${pick("gstT", "GST Type", "clipboard-check", v.gstT, "Select GST Type")}${fbox("gstin", "GSTIN", "receipt", { ph: "Enter 15-character GSTIN" })}</div>${fbox("pos", "Place of Supply", "map", { ph: "Enter place of supply", max: 60 })}`}</div>`;
     const W = (n, h) => `<div class="pt-sec" style="order:${n}">${h}</div>`;
     return `<div class="pt-fgrid"><div class="pt-col">${W(1, s1)}${W(3, s3)}</div><div class="pt-col">${W(2, s2)}${W(4, s4)}</div></div>
  <div class="pt-info"><span class="ci pt-g" style="--c:#111111;color:#fff">${ic("info")}</span><p>Parties are people you do business with. Use them for invoices and to keep track of your payables & receivables.</p></div>
@@ -752,6 +752,8 @@
 
 
 
+const GSTIN_ERROR = "Enter a valid 15-character GSTIN (e.g. 07AABCU9603R1ZX).";
+
 function validate() {
   const v = FM.v,
     e = [];
@@ -781,6 +783,9 @@ function validate() {
     !(Number(v.credit) >= 0 && Number.isFinite(Number(v.credit)))
   )
     e.push("Credit limit must be 0 or more");
+  const gstin = v.gstin.trim().toUpperCase();
+  if (gstin && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin))
+    e.push(GSTIN_ERROR);
   return e;
 }
 
@@ -835,6 +840,13 @@ function validate() {
     if (e.length) {
       const f = $('[data-f="name"]');
       if (!FM.v.name.trim() && f) f.focus();
+      if (FM.err === GSTIN_ERROR) {
+        if (FM.tab !== "gst") {
+          FM.tab = "gst";
+          paintForm();
+        }
+        $("#pf_gstin")?.focus();
+      }
       snack(e[0], 1);
       return;
     }
