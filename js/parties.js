@@ -1209,6 +1209,21 @@ function validate() {
     const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : s;
   };
+  let detailLedger = null;
+  function ledgerForDetails(p) {
+    const epoch = Api.epoch(), parties = K.ST.parties.rows;
+    if (detailLedger?.id === p.id && detailLedger.epoch === epoch && detailLedger.parties === parties)
+      return detailLedger;
+    const entry = { id: p.id, epoch, parties, ledger: null, error: null };
+    detailLedger = entry;
+    loadLedger(p).then((ledger) => { entry.ledger = ledger; }, (error) => { entry.error = error; })
+      .finally(() => {
+        if (detailLedger === entry && Api.epoch() === epoch) K.rerender();
+      });
+    return entry;
+  }
+  const detailBalance = (p) => detailLedger?.id === p.id && detailLedger.ledger
+    ? detailLedger.ledger.close : p.bal;
   function detailPage(id) {
     K.ensure("parties");
     K.ensure("sales");
@@ -1222,13 +1237,19 @@ function validate() {
     const p = byId(id);
     if (!p)
       return `<div class="pt-app">${bar("Party Details", "/parties")}<div class="pt-empty"><span class="e">${ic("users")}</span><h3>Party not found</h3><p>This party may have been deleted.</p><button type="button" class="pt-g" style="--c:#111111" data-pt="home2">Back to parties</button></div></div>`;
-    const A_ = acts(p),
-      tot = A_.filter((x) => x.k === "sale").reduce((t, x) => t + x.total, 0),
-      paid = A_.filter((x) => x.k === "sale").reduce(
-        (t, x) => t + Math.min(x.paid, x.total),
-        0,
-      ),
-      due = A_.filter((x) => x.k === "sale").reduce((t, x) => t + x.due, 0);
+    const entry = K.Live.has("accessReports") ? ledgerForDetails(p) : null;
+    const ledger = entry?.ledger;
+    const A_ = acts(p);
+    const { total: tot, paid, due } = ledger?.sales || A_.reduce((sales, x) => {
+      if (x.k === "sale") {
+        sales.total += x.total;
+        sales.paid += Math.min(x.paid, x.total);
+        sales.due += x.due;
+      }
+      return sales;
+    }, { total: 0, paid: 0, due: 0 });
+    const balance = ledger?.close ?? p.bal;
+    const balanceLabel = ledger ? null : entry?.error || !entry ? "Balance unavailable" : "Loading balance…";
     const f = DT.f,
       vis = A_.filter(
         (x) =>
@@ -1238,8 +1259,8 @@ function validate() {
           (f === "paid" && x.due <= 0.005) ||
           (f === "due" && x.due > 0.005),
       );
-    const rec = p.bal >= 0,
-      bal = Math.abs(p.bal),
+    const rec = balance >= 0,
+      bal = Math.abs(balance),
       pri = PRI[p.pri] || PRI.medium;
     const tile = (i, l, v) =>
       `<div class="pt-tile"><div class="h">${ic(i)}${l}</div><b>${money(v)}</b></div>`;
@@ -1252,14 +1273,15 @@ function validate() {
         ? `<div class="pt-ir"><span class="pt-ico">${ic(i)}</span><span class="k">${l}</span><span class="v">${esc(v)}</span></div>`
         : "";
     const info = `<div class="pt-card pt-icard"><h3>Contact & Tax details</h3>${row("users", "Party type", TYPES.find((t) => t[0] === p.type)[1])}${row("phone", "Phone", p.phone)}${row("mail", "Email", p.email)}${row("map-pin", "Address", p.addr)}${row("map", "State", p.state)}${row("clipboard-check", "GST type", p.gstT)}${row("receipt", "GSTIN", p.gstin)}${row("map", "Place of supply", p.pos)}${row("credit-card", "Credit limit", p.credit > 0 ? money(p.credit) : "")}${row("wallet", "Opening balance", p.open > 0 ? money(p.open) + (p.bt === "toPay" ? " (To Pay)" : " (To Receive)") : "")}</div>`;
-    const stc = Math.abs(p.bal) < 0.005 ? "set" : rec ? "get" : "give",
+    const stc = bal < 0.005 ? "set" : rec ? "get" : "give",
       stl = stc === "set" ? "Settled" : rec ? "You get" : "You give";
     const dt = (c, i, l, v, sub) => ptTile(c, i, l, v, sub);
-    return `<div class="pt-app ptd"><div class="pt-head ptl-head"><button type="button" class="pt-round ptl-back pt-press" data-pt="home" aria-label="Back to parties">${ic("arrow-left")}</button><div><h1>${esc(p.name)} <span class="ptl-chip ${stc}">${stl}</span></h1><small>Party Details${p.code ? " • " + esc(p.code) : ""}</small></div><span class="sp"></span><div class="pt-acts ptd-acts">${btn("Add Sale", "dark", "receipt", 'data-pt="go:/sales/new"')}${p.bal >= 0 ? btn("Take Payment", "grn", "arrow-down-left", `data-pt="payp:in:${esc(p.id)}"`) : btn("Make Payment", "red", "arrow-up-right", `data-pt="payp:out:${esc(p.id)}"`)}<button type="button" class="ptl-ib pt-press" data-pt="edit:${esc(p.id)}" aria-label="Edit party" title="Edit">${ic("pencil")}</button><button type="button" class="ptl-ib pt-press" data-pt="more:${esc(p.id)}" aria-label="More options" title="More">${ic("more-horizontal")}</button></div></div>
-  <div class="ptl-stats ptd-tiles">${dt("dk", "wallet", stc === "set" ? "Balance" : rec ? "Receivable" : "Payable", money(bal), stc === "set" ? "all settled" : A_.length + " transaction" + (A_.length === 1 ? "" : "s"))}${dt("", "receipt", "Total sales", money(tot), "billed to this party")}${dt("gr", "check-circle-2", "Paid", money(paid), "received so far")}${dt(due > 0.005 ? "rd2" : "", "alert-circle", "Due", money(due), due > 0.005 ? "pending on sales" : "nothing pending")}</div>
+    return `<div class="pt-app ptd"><div class="pt-head ptl-head"><button type="button" class="pt-round ptl-back pt-press" data-pt="home" aria-label="Back to parties">${ic("arrow-left")}</button><div><h1>${esc(p.name)} <span class="ptl-chip ${balanceLabel ? "set" : stc}">${balanceLabel || stl}</span></h1><small>Party Details${p.code ? " • " + esc(p.code) : ""}</small></div><span class="sp"></span><div class="pt-acts ptd-acts">${btn("Add Sale", "dark", "receipt", 'data-pt="go:/sales/new"')}${balanceLabel ? "" : rec ? btn("Take Payment", "grn", "arrow-down-left", `data-pt="payp:in:${esc(p.id)}"`) : btn("Make Payment", "red", "arrow-up-right", `data-pt="payp:out:${esc(p.id)}"`)}<button type="button" class="ptl-ib pt-press" data-pt="edit:${esc(p.id)}" aria-label="Edit party" title="Edit">${ic("pencil")}</button><button type="button" class="ptl-ib pt-press" data-pt="more:${esc(p.id)}" aria-label="More options" title="More">${ic("more-horizontal")}</button></div></div>
+  <div class="ptl-stats ptd-tiles">${dt("dk", "wallet", balanceLabel || (stc === "set" ? "Balance" : rec ? "Receivable" : "Payable"), balanceLabel ? "—" : money(bal), balanceLabel ? "" : stc === "set" ? "all settled" : A_.length + " transaction" + (A_.length === 1 ? "" : "s"))}${dt("", "receipt", "Total sales", money(tot), "billed to this party")}${dt("gr", "check-circle-2", "Paid", money(paid), "received so far")}${dt(due > 0.005 ? "rd2" : "", "alert-circle", "Due", money(due), due > 0.005 ? "pending on sales" : "no unpaid sales")}</div>
+  ${entry?.error ? `<div class="pt-err" role="alert">Couldn’t load the party balance. <button type="button" class="pt-btn" data-pt="retry-balance">Try again</button></div>` : ""}
   <div class="pt-dgrid"><div class="pt-side"><div class="pt-dh"><div class="top">${avHtml(p, "lg")}<div style="min-width:0"><h2>${esc(p.name)}</h2><div class="pri"><span style="width:7px;height:7px;border-radius:50%;background:${pri.c};display:inline-block"></span>${pri.l}</div></div></div>
    <div class="pt-pills">${p.code ? `<span class="pt-pill">${ic("badge-check")}${esc(p.code)}</span>` : ""}<span class="pt-pill">${ic("tag")}${esc(p.cat)}</span>${p.phone ? `<span class="pt-pill">${ic("phone")}${esc(p.phone)}</span>` : ""}</div>
-   <div class="pt-bal ${stc}"><div class="k">${rec ? "RECEIVABLE" : "PAYABLE"}</div><div class="v">${money(bal)}</div><div class="m">${ic("receipt")}${A_.length} transaction${A_.length === 1 ? "" : "s"}</div></div>
+   <div class="pt-bal ${balanceLabel ? "set" : stc}"><div class="k">${balanceLabel || (stc === "set" ? "BALANCE" : rec ? "RECEIVABLE" : "PAYABLE")}</div><div class="v">${balanceLabel ? "—" : money(bal)}</div><div class="m">${ic("receipt")}${A_.length} transaction${A_.length === 1 ? "" : "s"}</div></div>
    <div class="pt-ha"><button type="button" class="pt-press" data-pt="remind:${esc(p.id)}">${ic("bell")}Reminder</button><button type="button" class="pt-press" data-pt="stmt:${esc(p.id)}">${ic("file-text")}Statement</button></div></div>${info}</div>
   <div class="pt-main">
    <div class="pt-sh"><span class="ib">${ic("clock")}</span><h2>Recent Activity</h2></div>
@@ -1270,10 +1292,12 @@ function validate() {
   function moreSheet(id) {
     const p = byId(id);
     if (!p) return;
+    const balance = detailBalance(p);
+    const balancePending = detailLedger?.id === p.id && !detailLedger.ledger;
     const o = (i, t, s, a, c) =>
       `<button type="button" class="pt-opt" ${a} ${c ? `style="color:${c}"` : ""}><span class="oi" ${c ? `style="color:${c};background:${c}18"` : ""}>${ic(i)}</span><span class="tt"><b>${t}</b><small>${s}</small></span>${ic("chevron-right").replace("<i ", '<i class="cv" ')}</button>`;
     const d = sheet(
-      `<h3>${esc(p.name)}</h3><div class="bd">${o("receipt", "Add Sale", "Create a new invoice", 'data-x="go:/sales/new"')}${p.bal >= 0 ? o("arrow-down-left", "Take Payment", "Receive against balance", 'data-x="pay"', "#16a34a") : o("arrow-up-right", "Make Payment", "Pay against balance", 'data-x="pay"', "#c8202b")}${o("bell", "Send Reminder", "Nudge via SMS / WhatsApp", 'data-x="remind"', "#f59e0b")}${o("file-text", "Send Statement", "Export ledger as PDF", 'data-x="stmt"')}${o("trash-2", "Delete Party", "Remove this party", 'data-x="del"', "#dc2626")}</div>`,
+      `<h3>${esc(p.name)}</h3><div class="bd">${o("receipt", "Add Sale", "Create a new invoice", 'data-x="go:/sales/new"')}${balancePending ? "" : balance >= 0 ? o("arrow-down-left", "Take Payment", "Receive against balance", 'data-x="pay"', "#16a34a") : o("arrow-up-right", "Make Payment", "Pay against balance", 'data-x="pay"', "#c8202b")}${o("bell", "Send Reminder", "Nudge via SMS / WhatsApp", 'data-x="remind"', "#f59e0b")}${o("file-text", "Send Statement", "Export ledger as PDF", 'data-x="stmt"')}${o("trash-2", "Delete Party", "Remove this party", 'data-x="del"', "#dc2626")}</div>`,
     );
     d.onclick = (e) => {
       if (e.target === d) {
@@ -1285,7 +1309,7 @@ function validate() {
       const x = b.dataset.x;
       d.close();
       if (x.startsWith("go:")) A.go(x.slice(3));
-      else if (x === "pay") openPay(p.bal >= 0 ? "in" : "out", id);
+      else if (x === "pay") openPay(balance >= 0 ? "in" : "out", id);
       else if (x === "remind") remind(id);
       else if (x === "stmt") stmt(id);
       else if (x === "del") del(id);
@@ -1311,11 +1335,16 @@ function validate() {
       snack("Add a phone number for this party first.", 1);
       return;
     }
-    if (p.bal <= 0.005) {
+    if (detailLedger?.id === p.id && !detailLedger.ledger) {
+      snack("The current party balance is unavailable.", 1);
+      return;
+    }
+    const balance = detailBalance(p);
+    if (balance <= 0.005) {
       snack("Nothing is pending for this party.");
       return;
     }
-    const msg = `Hi ${p.name}, a gentle reminder: ${money(p.bal)} is pending with us. Kindly clear it at your earliest convenience. Thank you.`,
+    const msg = `Hi ${p.name}, a gentle reminder: ${money(balance)} is pending with us. Kindly clear it at your earliest convenience. Thank you.`,
       num = ph.length === 10 ? "91" + ph : ph;
     window.open(
       "https://wa.me/" + num + "?text=" + encodeURIComponent(msg),
@@ -1340,18 +1369,61 @@ function validate() {
     "Payment In": ["arrow-down-left", "#16a34a"],
     "Payment Out": ["arrow-up-right", "#dc2626"],
     "Opening Balance": ["wallet", "#6b7280"],
+    "Sale Receipt": ["arrow-down-left", "#16a34a"],
+    "Purchase Payment": ["arrow-up-right", "#dc2626"],
   };
-  function buildLedger(p, r) {
-    const raw = (r && (r.ledger || r.transactions || r.entries)) || [];
-    const rowsIn = raw
+  const ledgerRows = (r) => r?.ledger || r?.transactions || r?.entries;
+  const invoiceSources = {
+    Sale: { collection: "sales", paid: ["receivedAmount", "paidAmount", "amountPaid"], type: "Sale Receipt" },
+    Purchase: { collection: "purchases", paid: ["paidAmount", "amountPaid"], type: "Purchase Payment" },
+  };
+  async function loadLedger(p) {
+    const r = await Api.request("/parties/" + encodeURIComponent(p.id) + "/statement");
+    const rows = ledgerRows(r);
+    if (!Array.isArray(rows)) throw new Error("The server did not return a party statement.");
+    const invoices = Object.fromEntries(Object.entries(invoiceSources).map(([type, { collection }]) =>
+      [type, new Map(K.rows(collection).map((order) => [String(order.id), order]))]));
+    const missing = rows.filter((row) => invoiceSources[row?.type] && !invoices[row.type].has(String(row.id)));
+    // The list APIs return recent invoices only. Resolve older statement entries by ID.
+    for (let i = 0; i < missing.length; i += 6) {
+      await Promise.all(missing.slice(i, i + 6).map(async ({ type, id }) => {
+        if (!id) throw new Error("An invoice in the statement has no ID.");
+        const { collection } = invoiceSources[type];
+        const response = await Api.request("/" + collection + "/orders/" + encodeURIComponent(id));
+        const order = response?.order || response?.data || response;
+        if (String(order?.id) !== String(id)) throw new Error("The server did not return a statement invoice.");
+        invoices[type].set(String(id), order);
+      }));
+    }
+    return buildLedger(p, rows, invoices);
+  }
+  function buildLedger(p, rows, invoices) {
+    const sales = { total: 0, paid: 0, due: 0 };
+    const rowsIn = rows
       .filter((x) => x && x.id !== "opening" && x.type !== "Opening Balance")
-      .map((x) => ({
-        date: x.date,
-        type: String(x.type || "Entry"),
-        no: String(x.voucherNo || x.number || x.invoiceNo || x.receiptNo || ""),
-        debit: +x.debit || 0,
-        credit: +x.credit || 0,
-      }))
+      .flatMap((x) => {
+        const row = {
+          date: x.date,
+          type: String(x.type || "Entry"),
+          no: String(x.voucherNo || x.number || x.invoiceNo || x.receiptNo || ""),
+          debit: +x.debit || 0,
+          credit: +x.credit || 0,
+        };
+        const source = invoiceSources[x.type];
+        if (!source) return [row];
+        const order = invoices[x.type].get(String(x.id));
+        const sale = x.type === "Sale", total = sale ? row.debit : row.credit;
+        const paid = Math.min(total, Math.max(0, +pk(order, source.paid) || 0));
+        if (sale) {
+          sales.total += total;
+          sales.paid += paid;
+          sales.due += total - paid;
+        }
+        // The statement contains standalone payments. The invoice receipt is stored on the order.
+        return paid > 0 ? [row, {
+          ...row, type: source.type, debit: sale ? 0 : paid, credit: sale ? paid : 0,
+        }] : [row];
+      })
       .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
     const open = (p.bt === "toPay" ? -1 : 1) * p.open;
     let bal = open,
@@ -1373,7 +1445,7 @@ function validate() {
       cr += x.credit;
       out.push({ ...x, bal });
     });
-    return { rows: out, dr, cr, close: bal, open };
+    return { rows: out, dr, cr, close: bal, open, sales };
   }
   function stmtHtml(p, L) {
     const bc = (v) => {
@@ -1462,10 +1534,7 @@ function validate() {
       }
     };
     try {
-      const r = await Api.request(
-        "/parties/" + encodeURIComponent(id) + "/statement",
-      );
-      L = buildLedger(p, r);
+      L = detailLedger?.id === p.id && detailLedger.ledger ? detailLedger.ledger : await loadLedger(p);
       $(".sb", d).innerHTML = stmtHtml(p, L);
       $$("[data-s=print],[data-s=csv]", d).forEach((x) => (x.hidden = false));
       A.icons();
@@ -1506,10 +1575,14 @@ function validate() {
     A = window.JoynApp;
     Api = window.JoynApi;
     window.JoynLiveModules.register("parties", route);
+    A.after.push((path) => {
+      if (detailLedger && path !== "/parties/" + detailLedger.id) detailLedger = null;
+    });
     K.Live.onReset(() => {
       UI = dUI();
       FM = null;
       DT = { f: "all" };
+      detailLedger = null;
     });
     let lp = null;
     document.addEventListener("pointerdown", (e) => {
@@ -1628,6 +1701,10 @@ function validate() {
             i.focus();
           }
           paintList();
+        },
+        "retry-balance": () => {
+          detailLedger = null;
+          K.rerender();
         },
         df: () => {
           DT.f = v;
