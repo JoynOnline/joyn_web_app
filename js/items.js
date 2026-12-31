@@ -5,140 +5,548 @@
    Backend-pending pieces are marked PENDING and described in docs/ITEMS-BACKEND-REQUIREMENTS.md.
    ========================================================================== */
 (() => {
-  'use strict';
-  const C = window.JOYN || {}, V11 = () => !!C.BACKEND_V11;
-  let K = null, A = null, Api = null;
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const GSTS = ['0', '0.25', '3', '5', '12', '18', '28', '40'];
-  const TAXL = ['None', 'Exempted', ...GSTS.map(x => 'GST@' + x + '%'), ...GSTS.map(x => 'IGST@' + x + '%')];
-  const taxPct = l => { const m = /@([\d.]+)%/.exec(l || ''); return m ? parseFloat(m[1]) : 0 };
-  const UNITS = ['Pcs', 'Kg', 'Gm', 'Ltr', 'Ml', 'Box', 'Dozen', 'Pack', 'Meter', 'Set', 'Bag', 'Bottle', 'Carton', 'Pair', 'Sq.ft'];
-  const SORTS = [['name', 'Name (A-Z)', 'arrow-down-a-z'], ['nameDesc', 'Name (Z-A)', 'arrow-up-z-a'], ['stockLow', 'Stock (Low to High)', 'archive'], ['stockHigh', 'Stock (High to Low)', 'archive'], ['priceLow', 'Price (Low to High)', 'indian-rupee'], ['priceHigh', 'Price (High to Low)', 'indian-rupee'], ['newest', 'Recently Added', 'clock']];
-  const FSK = [['category', 'Category', 'shapes', ['cat']], ['stock', 'Stock Status', 'archive', ['stock']], ['hsn', 'HSN / SAC', 'qr-code', ['hsn']], ['location', 'Location', 'map-pin', ['loc']], ['sku', 'SKU', 'archive', ['sku']], ['unit', 'Unit', 'ruler', ['unit']], ['price', 'Price Range', 'indian-rupee', ['min', 'max']]];
-  const dIT = () => ({ q: '', cat: '', stock: '', hsn: '', loc: '', sku: '', unit: '', min: '', max: '', sort: 'name', shown: 60 });
-  let IT = dIT(), FM = null, ONE = {};
-  let FS = (() => { try { return JSON.parse(localStorage.getItem('joyn.items.filters') || '{}') || {} } catch (e) { return {} } })();
-  const saveFS = () => { try { localStorage.setItem('joyn.items.filters', JSON.stringify(FS)) } catch (e) { } };
-  const CAT = { categories: { rows: null, ok: null, busy: false }, locations: { rows: null, ok: null, busy: false } };
-  const resetCat = () => { CAT.categories = { rows: null, ok: null, busy: false }; CAT.locations = { rows: null, ok: null, busy: false } };
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const n0 = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0 };
-  const ic = n => A.ic(n), ico = n => `<span class="ita-ico">${ic(n)}</span>`;
+  "use strict";
+  const C = window.JOYN || {},
+    V11 = () => !!C.BACKEND_V11;
+  let K = null,
+    A = null,
+    Api = null;
+  const $ = (s, r = document) => r.querySelector(s),
+    $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const GSTS = ["0", "0.25", "3", "5", "12", "18", "28", "40"];
+  const TAXL = [
+    "None",
+    "Exempted",
+    ...GSTS.map((x) => "GST@" + x + "%"),
+    ...GSTS.map((x) => "IGST@" + x + "%"),
+  ];
+  const taxPct = (l) => {
+    const m = /@([\d.]+)%/.exec(l || "");
+    return m ? parseFloat(m[1]) : 0;
+  };
+  const UNITS = [
+    "Pcs",
+    "Kg",
+    "Gm",
+    "Ltr",
+    "Ml",
+    "Box",
+    "Dozen",
+    "Pack",
+    "Meter",
+    "Set",
+    "Bag",
+    "Bottle",
+    "Carton",
+    "Pair",
+    "Sq.ft",
+  ];
+  const SORTS = [
+    ["name", "Name (A-Z)", "arrow-down-a-z"],
+    ["nameDesc", "Name (Z-A)", "arrow-up-z-a"],
+    ["stockLow", "Stock (Low to High)", "archive"],
+    ["stockHigh", "Stock (High to Low)", "archive"],
+    ["priceLow", "Price (Low to High)", "indian-rupee"],
+    ["priceHigh", "Price (High to Low)", "indian-rupee"],
+    ["newest", "Recently Added", "clock"],
+  ];
+  const FSK = [
+    ["category", "Category", "shapes", ["cat"]],
+    ["stock", "Stock Status", "archive", ["stock"]],
+    ["hsn", "HSN / SAC", "qr-code", ["hsn"]],
+    ["location", "Location", "map-pin", ["loc"]],
+    ["sku", "SKU", "archive", ["sku"]],
+    ["unit", "Unit", "ruler", ["unit"]],
+    ["price", "Price Range", "indian-rupee", ["min", "max"]],
+  ];
+  const dIT = () => ({
+    q: "",
+    cat: "",
+    stock: "",
+    hsn: "",
+    loc: "",
+    sku: "",
+    unit: "",
+    min: "",
+    max: "",
+    sort: "name",
+    shown: 60,
+  });
+  let IT = dIT(),
+    FM = null,
+    ONE = {};
+  let FS = (() => {
+    try {
+      return (
+        JSON.parse(localStorage.getItem("joyn.items.filters") || "{}") || {}
+      );
+    } catch (e) {
+      return {};
+    }
+  })();
+  const saveFS = () => {
+    try {
+      localStorage.setItem("joyn.items.filters", JSON.stringify(FS));
+    } catch (e) {}
+  };
+  const CAT = {
+    categories: { rows: null, ok: null, busy: false },
+    locations: { rows: null, ok: null, busy: false },
+  };
+  const resetCat = () => {
+    CAT.categories = { rows: null, ok: null, busy: false };
+    CAT.locations = { rows: null, ok: null, busy: false };
+  };
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const n0 = (v) => {
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : 0;
+  };
+  const ic = (n) => A.ic(n),
+    ico = (n) => `<span class="ita-ico">${ic(n)}</span>`;
   /* ---- number formats used by the app: ₹15000 / ₹-3000 / ₹3.6L ---- */
-  const tr = n => String(Math.round(n * 100) / 100), m1 = n => '₹' + tr(n), m2 = n => '₹' + (Math.round(n * 100) / 100).toFixed(2);
-  const compact = n => n >= 1e7 ? '₹' + (Math.round(n / 1e6) / 10) + 'Cr' : n >= 1e5 ? '₹' + (Math.round(n / 1e4) / 10) + 'L' : '₹' + tr(n);
-  const stockOf = i => parseInt(i.stock != null ? i.stock : i.stockQuantity, 10) || 0, minOf = i => (i.minStockAlert == null ? 5 : parseInt(i.minStockAlert, 10) || 0);
-  const isOut = i => stockOf(i) <= 0, isLow = i => !isOut(i) && minOf(i) > 0 && stockOf(i) <= minOf(i);
-  const rateOf = i => n0(i.taxRatePercent), catOf = i => i.category || 'General', unitOf = i => String(i.unit || 'Pcs').toUpperCase();
-  const codeOf = i => i.itemNo || i.itemCode || (i.itemNumber ? 'ITM-' + i.itemNumber : '');
-  const stClass = i => isOut(i) ? 'r' : isLow(i) ? 'o' : 'g';
-  const margin = i => n0(i.sellingPrice) - n0(i.purchasePrice), marginPct = i => n0(i.purchasePrice) > 0 ? margin(i) / n0(i.purchasePrice) * 100 : 0;
+  const tr = (n) => String(Math.round(n * 100) / 100),
+    m1 = (n) => "₹" + tr(n),
+    m2 = (n) => "₹" + (Math.round(n * 100) / 100).toFixed(2);
+  const compact = (n) =>
+    n >= 1e7
+      ? "₹" + Math.round(n / 1e6) / 10 + "Cr"
+      : n >= 1e5
+        ? "₹" + Math.round(n / 1e4) / 10 + "L"
+        : "₹" + tr(n);
+  const stockOf = (i) =>
+      parseInt(i.stock != null ? i.stock : i.stockQuantity, 10) || 0,
+    minOf = (i) =>
+      i.minStockAlert == null ? 5 : parseInt(i.minStockAlert, 10) || 0;
+  const isOut = (i) => stockOf(i) <= 0,
+    isLow = (i) => !isOut(i) && minOf(i) > 0 && stockOf(i) <= minOf(i);
+  const rateOf = (i) => n0(i.taxRatePercent),
+    catOf = (i) => i.category || "General",
+    unitOf = (i) => String(i.unit || "Pcs").toUpperCase();
+  const codeOf = (i) =>
+    i.itemNo || i.itemCode || (i.itemNumber ? "ITM-" + i.itemNumber : "");
+  const stClass = (i) => (isOut(i) ? "r" : isLow(i) ? "o" : "g");
+  const margin = (i) => n0(i.sellingPrice) - n0(i.purchasePrice),
+    marginPct = (i) =>
+      n0(i.purchasePrice) > 0 ? (margin(i) / n0(i.purchasePrice)) * 100 : 0;
   /* tax / discount maths (same as the app): With Tax = price already includes GST */
   function calc(price, mode, rate, disc, dtype) {
-    price = n0(price); rate = n0(rate); const d = dtype === 'amount' ? Math.min(n0(disc), price) : price * Math.min(n0(disc), 100) / 100, after = Math.max(0, price - d);
-    const base = mode === 'withTax' ? after / (1 + rate / 100) : after, tax = mode === 'withTax' ? after - base : after * rate / 100; return { discount: K.r2(d), after: K.r2(after), base: K.r2(base), tax: K.r2(tax), total: K.r2(base + tax) }
+    price = n0(price);
+    rate = n0(rate);
+    const d =
+        dtype === "amount"
+          ? Math.min(n0(disc), price)
+          : (price * Math.min(n0(disc), 100)) / 100,
+      after = Math.max(0, price - d);
+    const base = mode === "withTax" ? after / (1 + rate / 100) : after,
+      tax = mode === "withTax" ? after - base : (after * rate) / 100;
+    return {
+      discount: K.r2(d),
+      after: K.r2(after),
+      base: K.r2(base),
+      tax: K.r2(tax),
+      total: K.r2(base + tax),
+    };
   }
   function unitPrice(it, kind) {
-    if (kind === 'purchase') return calc(it.purchasePrice, it.purchasePriceTaxMode, rateOf(it), 0, 'percentage').base;
-    return calc(it.sellingPrice != null ? it.sellingPrice : it.salePrice, it.salePriceTaxMode, rateOf(it), it.discountOnSalePrice, it.discountType).base
+    if (kind === "purchase")
+      return calc(
+        it.purchasePrice,
+        it.purchasePriceTaxMode,
+        rateOf(it),
+        0,
+        "percentage",
+      ).base;
+    return calc(
+      it.sellingPrice != null ? it.sellingPrice : it.salePrice,
+      it.salePriceTaxMode,
+      rateOf(it),
+      it.discountOnSalePrice,
+      it.discountType,
+    ).base;
   }
   /* ---- data ---- */
-  const items = () => K.rows('items');
-  const uniq = f => [...new Set(items().map(f).map(x => String(x || '').trim()).filter(Boolean))];
-  const names = k => (CAT[k].rows || []).map(r => r.name);
-  const merge = (a, b) => { const m = new Map();[...a, ...b].forEach(x => { x = String(x || '').trim(); if (x && !m.has(x.toLowerCase())) m.set(x.toLowerCase(), x) }); return [...m.values()].sort((x, y) => x.localeCompare(y)) };
-  const cats = () => merge(names('categories'), uniq(catOf)), locs = () => merge(names('locations'), uniq(i => i.location)), units = () => merge(UNITS, uniq(i => i.unit));
-  const byId = id => items().find(i => String(i.id) === String(id)) || ONE[id];
-  async function loadOne(id) { if (byId(id) || ONE['!' + id]) return; try { const d = await Api.request('/items/' + encodeURIComponent(id)); if (d && d.item) ONE[id] = window.JoynContract.normalize.item(d.item); else ONE['!' + id] = 1 } catch (e) { if (e.kind === 'stale') return; ONE['!' + id] = 1 } K.rerender() }
-  const sync = () => K.refreshAfterWrite(['items', 'summary']);
-  /* ---- shared pieces ---- */
-  const thumbLetter = i => esc((i.name || '?').trim()[0] || '?').toUpperCase();
-  function codeInto(el, val, type) {
-    if (!el) return; try {
-      if (type === 'qr') { if (!window.qrcode) throw 0; const q = qrcode(0, 'M'); q.addData(val); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); return }
-      if (!window.JsBarcode) throw 0; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.innerHTML = ''; el.append(svg); JsBarcode(svg, val, { format: /^\d{13}$/.test(val) ? 'EAN13' : 'CODE128', displayValue: true, fontSize: 12, height: 50, margin: 4 })
-    } catch (e) { el.innerHTML = `<span class="mut">${esc(val)}</span>` }
+  const items = () => K.rows("items");
+  const uniq = (f) => [
+    ...new Set(
+      items()
+        .map(f)
+        .map((x) => String(x || "").trim())
+        .filter(Boolean),
+    ),
+  ];
+  const names = (k) => (CAT[k].rows || []).map((r) => r.name);
+  const merge = (a, b) => {
+    const m = new Map();
+    [...a, ...b].forEach((x) => {
+      x = String(x || "").trim();
+      if (x && !m.has(x.toLowerCase())) m.set(x.toLowerCase(), x);
+    });
+    return [...m.values()].sort((x, y) => x.localeCompare(y));
+  };
+  const cats = () => merge(names("categories"), uniq(catOf)),
+    locs = () =>
+      merge(
+        names("locations"),
+        uniq((i) => i.location),
+      ),
+    units = () =>
+      merge(
+        UNITS,
+        uniq((i) => i.unit),
+      );
+  const byId = (id) =>
+    items().find((i) => String(i.id) === String(id)) || ONE[id];
+  async function loadOne(id) {
+    if (byId(id) || ONE["!" + id]) return;
+    try {
+      const d = await Api.request("/items/" + encodeURIComponent(id));
+      if (d && d.item) ONE[id] = window.JoynContract.normalize.item(d.item);
+      else ONE["!" + id] = 1;
+    } catch (e) {
+      if (e.kind === "stale") return;
+      ONE["!" + id] = 1;
+    }
+    K.rerender();
   }
-  const sel = (opts, val, attr) => `<select class="inp" ${attr}>${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>` }).join('')}</select>`;
-  function sheet(html) { const d = A.dlg(html); d.classList.add('ita-sheet'); return d }
+  const sync = () => K.refreshAfterWrite(["items", "summary"]);
+  /* ---- shared pieces ---- */
+  const thumbLetter = (i) =>
+    esc((i.name || "?").trim()[0] || "?").toUpperCase();
+  function codeInto(el, val, type) {
+    if (!el) return;
+    try {
+      if (type === "qr") {
+        if (!window.qrcode) throw 0;
+        const q = qrcode(0, "M");
+        q.addData(val);
+        q.make();
+        el.innerHTML = q.createSvgTag({
+          cellSize: 4,
+          margin: 2,
+          scalable: true,
+        });
+        return;
+      }
+      if (!window.JsBarcode) throw 0;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      el.innerHTML = "";
+      el.append(svg);
+      JsBarcode(svg, val, {
+        format: /^\d{13}$/.test(val) ? "EAN13" : "CODE128",
+        displayValue: true,
+        fontSize: 12,
+        height: 50,
+        margin: 4,
+      });
+    } catch (e) {
+      el.innerHTML = `<span class="mut">${esc(val)}</span>`;
+    }
+  }
+  const sel = (opts, val, attr) =>
+    `<select class="inp" ${attr}>${opts
+      .map((o) => {
+        const [v, l] = Array.isArray(o) ? o : [o, o];
+        return `<option value="${esc(v)}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`;
+      })
+      .join("")}</select>`;
+  function sheet(html) {
+    const d = A.dlg(html);
+    d.classList.add("ita-sheet");
+    return d;
+  }
   function confirmBox(title, msg, okLabel) {
-    return new Promise(res => {
-      let ok = false; const d = A.dlg(`<form method="dialog" novalidate><div class="ita-cf"><span class="ita-cfi">${ic('trash-2')}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button><button type="button" class="ita-b red" id="cf-ok">${esc(okLabel || 'Delete')}</button></footer></form>`); d.classList.add('ita-dlg');
-      $('#cf-ok', d).onclick = () => { ok = true; d.close(); res(true) }; d.addEventListener('close', () => { if (!ok) res(false) })
-    })
+    return new Promise((res) => {
+      let ok = false;
+      const d = A.dlg(
+        `<form method="dialog" novalidate><div class="ita-cf"><span class="ita-cfi">${ic("trash-2")}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button><button type="button" class="ita-b red" id="cf-ok">${esc(okLabel || "Delete")}</button></footer></form>`,
+      );
+      d.classList.add("ita-dlg");
+      $("#cf-ok", d).onclick = () => {
+        ok = true;
+        d.close();
+        res(true);
+      };
+      d.addEventListener("close", () => {
+        if (!ok) res(false);
+      });
+    });
   }
   function askName(title, ph, max) {
-    return new Promise(res => {
-      let ok = false; const d = A.dlg(`<form method="dialog" novalidate><div class="ita-cf"><h3>${esc(title)}</h3><input class="inp" id="an-i" maxlength="${max}" placeholder="${esc(ph)}" autocomplete="off"><div class="er" id="an-e" role="alert"></div></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button><button type="button" class="ita-b dark" id="an-ok">Add</button></footer></form>`); d.classList.add('ita-dlg');
-      const go = () => { const v = $('#an-i', d).value.trim(); if (!v) { $('#an-e', d).textContent = 'Enter a name first.'; return } ok = true; d.close(); res(v) }; $('#an-ok', d).onclick = go; $('#an-i', d).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go() } }); d.addEventListener('close', () => { if (!ok) res(null) }); setTimeout(() => $('#an-i', d).focus(), 30)
-    })
+    return new Promise((res) => {
+      let ok = false;
+      const d = A.dlg(
+        `<form method="dialog" novalidate><div class="ita-cf"><h3>${esc(title)}</h3><input class="inp" id="an-i" maxlength="${max}" placeholder="${esc(ph)}" autocomplete="off"><div class="er" id="an-e" role="alert"></div></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button><button type="button" class="ita-b dark" id="an-ok">Add</button></footer></form>`,
+      );
+      d.classList.add("ita-dlg");
+      const go = () => {
+        const v = $("#an-i", d).value.trim();
+        if (!v) {
+          $("#an-e", d).textContent = "Enter a name first.";
+          return;
+        }
+        ok = true;
+        d.close();
+        res(v);
+      };
+      $("#an-ok", d).onclick = go;
+      $("#an-i", d).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          go();
+        }
+      });
+      d.addEventListener("close", () => {
+        if (!ok) res(null);
+      });
+      setTimeout(() => $("#an-i", d).focus(), 30);
+    });
   }
   /* ---- standalone category / location lists (the app keeps them as their own lists) ---- */
   async function loadMeta(k, force) {
-    const m = CAT[k]; if (m.busy || (!force && m.rows !== null)) return; m.busy = true;
-    try { const d = await Api.request('/' + k); m.rows = ((d && d[k]) || []).map(r => ({ id: r.id, name: String(r.name || '') })); m.ok = true }
-    catch (e) { if (e && e.kind === 'stale') { m.busy = false; return } if (e && (e.status === 404 || e.status === 405 || e.status === 501)) { m.rows = []; m.ok = false } else { m.rows = null; m.ok = null } }
-    m.busy = false; onMeta()
+    const m = CAT[k];
+    if (m.busy || (!force && m.rows !== null)) return;
+    m.busy = true;
+    try {
+      const d = await Api.request("/" + k);
+      m.rows = ((d && d[k]) || []).map((r) => ({
+        id: r.id,
+        name: String(r.name || ""),
+      }));
+      m.ok = true;
+    } catch (e) {
+      if (e && e.kind === "stale") {
+        m.busy = false;
+        return;
+      }
+      if (e && (e.status === 404 || e.status === 405 || e.status === 501)) {
+        m.rows = [];
+        m.ok = false;
+      } else {
+        m.rows = null;
+        m.ok = null;
+      }
+    }
+    m.busy = false;
+    onMeta();
   }
   let NOTED = false;
   async function createMeta(k, name) {
-    const kind = k === 'category' ? 'categories' : 'locations', m = CAT[kind];
+    const kind = k === "category" ? "categories" : "locations",
+      m = CAT[kind];
     if (m.rows === null) await loadMeta(kind, true);
-    if (m.ok) { try { const d = await Api.request('/' + kind, { method: 'POST', body: { name } }); await loadMeta(kind, true); return (d && d.item && d.item.name) || name } catch (e) { A.toast(K.apiMsg(e), 1); return null } }
-    if (!NOTED) { NOTED = true; A.toast(`Added for this item. A separate ${k} list needs the backend update (see docs).`) } return name
+    if (m.ok) {
+      try {
+        const d = await Api.request("/" + kind, {
+          method: "POST",
+          body: { name },
+        });
+        await loadMeta(kind, true);
+        return (d && d.item && d.item.name) || name;
+      } catch (e) {
+        A.toast(K.apiMsg(e), 1);
+        return null;
+      }
+    }
+    if (!NOTED) {
+      NOTED = true;
+      A.toast(
+        `Added for this item. A separate ${k} list needs the backend update (see docs).`,
+      );
+    }
+    return name;
   }
-  function onMeta() { if (FM) { paintPick('category'); paintPick('location') } repaintVF() }
+  function onMeta() {
+    if (FM) {
+      paintPick("category");
+      paintPick("location");
+    }
+    repaintVF();
+  }
   /* =========================== LIST =========================== */
   function filtered() {
-    let a = items().slice(); const U = IT, q = U.q.trim().toLowerCase(), has = (v, t) => String(v || '').toLowerCase().includes(String(t).trim().toLowerCase());
-    if (q) a = a.filter(i => `${i.name} ${catOf(i)} ${i.barcode || ''} ${i.sku || ''} ${i.hsnSac || ''} ${codeOf(i)}`.toLowerCase().includes(q));
-    if (U.cat) a = a.filter(i => catOf(i) === U.cat); if (U.unit) a = a.filter(i => (i.unit || '') === U.unit); if (U.loc) a = a.filter(i => (i.location || '') === U.loc);
-    if (U.hsn.trim()) a = a.filter(i => has(i.hsnSac, U.hsn)); if (U.sku.trim()) a = a.filter(i => has(i.sku, U.sku));
-    if (U.stock === 'in') a = a.filter(i => !isOut(i) && !isLow(i)); if (U.stock === 'low') a = a.filter(isLow); if (U.stock === 'out') a = a.filter(isOut);
-    if (U.min !== '') a = a.filter(i => n0(i.sellingPrice) >= n0(U.min)); if (U.max !== '') a = a.filter(i => n0(i.sellingPrice) <= n0(U.max));
-    const cmp = { name: (x, y) => String(x.name).localeCompare(String(y.name)), nameDesc: (x, y) => String(y.name).localeCompare(String(x.name)), priceHigh: (x, y) => n0(y.sellingPrice) - n0(x.sellingPrice), priceLow: (x, y) => n0(x.sellingPrice) - n0(y.sellingPrice), stockHigh: (x, y) => stockOf(y) - stockOf(x), stockLow: (x, y) => stockOf(x) - stockOf(y), newest: (x, y) => String(y.createdAt || '').localeCompare(String(x.createdAt || '')) }[U.sort] || 0;
-    return a.sort(cmp)
+    let a = items().slice();
+    const U = IT,
+      q = U.q.trim().toLowerCase(),
+      has = (v, t) =>
+        String(v || "")
+          .toLowerCase()
+          .includes(String(t).trim().toLowerCase());
+    if (q)
+      a = a.filter((i) =>
+        `${i.name} ${catOf(i)} ${i.barcode || ""} ${i.sku || ""} ${i.hsnSac || ""} ${codeOf(i)}`
+          .toLowerCase()
+          .includes(q),
+      );
+    if (U.cat) a = a.filter((i) => catOf(i) === U.cat);
+    if (U.unit) a = a.filter((i) => (i.unit || "") === U.unit);
+    if (U.loc) a = a.filter((i) => (i.location || "") === U.loc);
+    if (U.hsn.trim()) a = a.filter((i) => has(i.hsnSac, U.hsn));
+    if (U.sku.trim()) a = a.filter((i) => has(i.sku, U.sku));
+    if (U.stock === "in") a = a.filter((i) => !isOut(i) && !isLow(i));
+    if (U.stock === "low") a = a.filter(isLow);
+    if (U.stock === "out") a = a.filter(isOut);
+    if (U.min !== "") a = a.filter((i) => n0(i.sellingPrice) >= n0(U.min));
+    if (U.max !== "") a = a.filter((i) => n0(i.sellingPrice) <= n0(U.max));
+    const cmp =
+      {
+        name: (x, y) => String(x.name).localeCompare(String(y.name)),
+        nameDesc: (x, y) => String(y.name).localeCompare(String(x.name)),
+        priceHigh: (x, y) => n0(y.sellingPrice) - n0(x.sellingPrice),
+        priceLow: (x, y) => n0(x.sellingPrice) - n0(y.sellingPrice),
+        stockHigh: (x, y) => stockOf(y) - stockOf(x),
+        stockLow: (x, y) => stockOf(x) - stockOf(y),
+        newest: (x, y) =>
+          String(y.createdAt || "").localeCompare(String(x.createdAt || "")),
+      }[U.sort] || 0;
+    return a.sort(cmp);
   }
-  const filtersOn = () => { const d = dIT(); return Object.keys(d).some(k => !['sort', 'shown'].includes(k) && IT[k] !== d[k]) };
-  const stockValue = a => a.reduce((s, i) => s + Math.max(0, stockOf(i)) * n0(i.purchasePrice), 0);
-  const stT = { g: 'In stock', o: 'Low stock', r: 'Out of stock' };
+  const filtersOn = () => {
+    const d = dIT();
+    return Object.keys(d).some(
+      (k) => !["sort", "shown"].includes(k) && IT[k] !== d[k],
+    );
+  };
+  const stockValue = (a) =>
+    a.reduce((s, i) => s + Math.max(0, stockOf(i)) * n0(i.purchasePrice), 0);
+  const stT = { g: "In stock", o: "Low stock", r: "Out of stock" };
   function card(i) {
-    const m = margin(i), c = stClass(i);
+    const m = margin(i),
+      c = stClass(i);
     return `<div class="ita-card ita-row ${c}" data-go="/items/${esc(i.id)}" tabindex="0" role="link" aria-label="${esc(i.name)}, ${stT[c]}"><span class="ita-st ${c}">${stT[c]}</span>
- <div class="ita-nm"><span class="ita-av">${i.photoPath ? `<img src="${esc(i.photoPath)}" alt="">` : thumbLetter(i)}</span><div class="ita-cm"><div class="ita-cn"><b>${esc(i.name)}</b>${codeOf(i) ? `<span class="ita-tag">${esc(codeOf(i))}</span>` : ''}</div><span class="ita-pillc">${esc(catOf(i))}</span></div></div>
- <div class="ita-nums"><div class="ita-c ita-cs ${c}"><small>STOCK</small><b>${stockOf(i)} <em>${esc(unitOf(i))}</em></b></div><div class="ita-c"><small>PURCHASE</small><b>${m1(n0(i.purchasePrice))}</b></div><div class="ita-c"><small>SELLING</small><b>${m1(n0(i.sellingPrice))}</b></div><div class="ita-c"><small>MARGIN</small><b class="${m < 0 ? 'neg' : 'pos'}">${m1(m)}</b></div></div>
- <button type="button" class="ita-sh" data-it="share:${esc(i.id)}" aria-label="Share ${esc(i.name)}">${ic('share-2')}</button></div>`
+ <div class="ita-nm"><span class="ita-av">${thumbLetter(i)}</span><div class="ita-cm"><div class="ita-cn"><b>${esc(i.name)}</b>${codeOf(i) ? `<span class="ita-tag">${esc(codeOf(i))}</span>` : ""}</div><span class="ita-pillc">${esc(catOf(i))}</span></div></div>
+ <div class="ita-nums"><div class="ita-c ita-cs ${c}"><small>STOCK</small><b>${stockOf(i)} <em>${esc(unitOf(i))}</em></b></div><div class="ita-c"><small>PURCHASE</small><b>${m1(n0(i.purchasePrice))}</b></div><div class="ita-c"><small>SELLING</small><b>${m1(n0(i.sellingPrice))}</b></div><div class="ita-c"><small>MARGIN</small><b class="${m < 0 ? "neg" : "pos"}">${m1(m)}</b></div></div>
+ <button type="button" class="ita-sh" data-it="share:${esc(i.id)}" aria-label="Share ${esc(i.name)}">${ic("share-2")}</button></div>`;
   }
   function listBody() {
-    const s = K.ST.items; if (s.err) return K.errBox('items'); if (!s.rows) return K.loadingBox;
-    const all = s.rows, a = filtered(), vis = a.slice(0, IT.shown);
-    return (vis.length ? `<div class="ita-cards ita-tbl"><div class="ita-th" aria-hidden="true"><span>Status</span><span>Item</span><span>Stock</span><span>Purchase</span><span>Selling</span><span>Margin</span><span></span></div>${vis.map(card).join('')}</div>` : `<div class="ita-empty"><span>${ic('archive')}</span><b>${all.length ? 'No Items Found' : 'No items yet'}</b><p>${all.length ? 'Try searching with a different keyword' : 'Tap Add Item to create your first item'}</p></div>`) + (a.length > vis.length ? `<p class="ita-more"><button type="button" class="ita-b ghost" data-it="more">Show more (${a.length - vis.length})</button></p>` : '')
+    const s = K.ST.items;
+    if (s.err) return K.errBox("items");
+    if (!s.rows) return K.loadingBox;
+    const all = s.rows,
+      a = filtered(),
+      vis = a.slice(0, IT.shown);
+    return (
+      (vis.length
+        ? `<div class="ita-cards ita-tbl"><div class="ita-th" aria-hidden="true"><span>Status</span><span>Item</span><span>Stock</span><span>Purchase</span><span>Selling</span><span>Margin</span><span></span></div>${vis.map(card).join("")}</div>`
+        : `<div class="ita-empty"><span>${ic("archive")}</span><b>${all.length ? "No Items Found" : "No items yet"}</b><p>${all.length ? "Try searching with a different keyword" : "Tap Add Item to create your first item"}</p></div>`) +
+      (a.length > vis.length
+        ? `<p class="ita-more"><button type="button" class="ita-b ghost" data-it="more">Show more (${a.length - vis.length})</button></p>`
+        : "")
+    );
   }
-  const countHtml = () => { const s = K.ST.items; if (!s || !s.rows) return ''; const a = filtered(); return `<span>${a.length} items</span><b>Stock Value: ${m1(stockValue(a))}</b>` };
-  const subText = () => { const s = K.ST.items; if (!s || !s.rows) return 'Loading…'; const a = filtered(); return `${a.length} item${a.length === 1 ? '' : 's'} • Stock value ${compact(stockValue(a))}` };
-  const heroHtml = () => {
-    const s = K.ST.items; if (!s || !s.rows) return ''; const a = filtered(), low = a.filter(isLow).length, out = a.filter(isOut).length, inn = a.length - low - out, tile = (c, i, l, v, sub) => `<div class="ita-s ${c}"><span class="ita-si">${ic(i)}</span><div class="ita-sb2"><small>${l}</small><b>${v}</b><i>${sub}</i></div></div>`;
-    return tile('dk', 'package', 'Total items', a.length, `${inn} in stock`) + tile('gr', 'indian-rupee', 'Stock value', m1(stockValue(a)), 'at purchase price') + tile(low ? 'or' : '', 'triangle-alert', 'Low stock', low, low ? 'need restocking' : 'all well stocked') + tile(out ? 'rd' : '', 'package-x', 'Out of stock', out, out ? 'unavailable to sell' : 'nothing out of stock')
+  const countHtml = () => {
+    const s = K.ST.items;
+    if (!s || !s.rows) return "";
+    const a = filtered();
+    return `<span>${a.length} items</span><b>Stock Value: ${m1(stockValue(a))}</b>`;
   };
-  const vsel = (k, label, first, opts) => `<div class="ita-vfc"><label>${label}</label>${sel([['', first], ...opts.map(x => [x, x])], IT[k], `data-itf="${k}" aria-label="${label}"`)}</div>`;
-  const vtxt = (k, label, ph) => `<div class="ita-vfc"><label>${label}</label><input class="inp" data-itf="${k}" placeholder="${ph}" value="${esc(IT[k])}" aria-label="${label}"></div>`;
+  const subText = () => {
+    const s = K.ST.items;
+    if (!s || !s.rows) return "Loading…";
+    const a = filtered();
+    return `${a.length} item${a.length === 1 ? "" : "s"} • Stock value ${compact(stockValue(a))}`;
+  };
+  const heroHtml = () => {
+    const s = K.ST.items;
+    if (!s || !s.rows) return "";
+    const a = filtered(),
+      low = a.filter(isLow).length,
+      out = a.filter(isOut).length,
+      inn = a.length - low - out,
+      tile = (c, i, l, v, sub) =>
+        `<div class="ita-s ${c}"><span class="ita-si">${ic(i)}</span><div class="ita-sb2"><small>${l}</small><b>${v}</b><i>${sub}</i></div></div>`;
+    return (
+      tile("dk", "package", "Total items", a.length, `${inn} in stock`) +
+      tile(
+        "gr",
+        "indian-rupee",
+        "Stock value",
+        m1(stockValue(a)),
+        "at purchase price",
+      ) +
+      tile(
+        low ? "or" : "",
+        "triangle-alert",
+        "Low stock",
+        low,
+        low ? "need restocking" : "all well stocked",
+      ) +
+      tile(
+        out ? "rd" : "",
+        "package-x",
+        "Out of stock",
+        out,
+        out ? "unavailable to sell" : "nothing out of stock",
+      )
+    );
+  };
+  const vsel = (k, label, first, opts) =>
+    `<div class="ita-vfc"><label>${label}</label>${sel([["", first], ...opts.map((x) => [x, x])], IT[k], `data-itf="${k}" aria-label="${label}"`)}</div>`;
+  const vtxt = (k, label, ph) =>
+    `<div class="ita-vfc"><label>${label}</label><input class="inp" data-itf="${k}" placeholder="${ph}" value="${esc(IT[k])}" aria-label="${label}"></div>`;
   function vfHtml() {
-    const on = k => FS[k], out = [];
-    if (on('category')) out.push(vsel('cat', 'Category', 'All Categories', cats()));
-    if (on('stock')) out.push(`<div class="ita-vfc"><label>Stock Status</label>${sel([['', 'All'], ['in', 'In Stock'], ['low', 'Low Stock'], ['out', 'Out of Stock']], IT.stock, 'data-itf="stock" aria-label="Stock Status"')}</div>`);
-    if (on('hsn')) out.push(vtxt('hsn', 'HSN / SAC', 'Enter HSN or SAC code'));
-    if (on('location')) out.push(vsel('loc', 'Location', 'All Locations', locs()));
-    if (on('sku')) out.push(vtxt('sku', 'SKU', 'Enter SKU'));
-    if (on('unit')) out.push(vsel('unit', 'Unit', 'All Units', units()));
-    if (on('price')) out.push(`<div class="ita-vfc"><label>Price Range</label><div class="ita-pr2"><input class="inp" type="number" min="0" placeholder="Min" data-itf="min" value="${esc(IT.min)}" aria-label="Minimum price"><input class="inp" type="number" min="0" placeholder="Max" data-itf="max" value="${esc(IT.max)}" aria-label="Maximum price"></div></div>`);
-    const nF = ['cat', 'stock', 'hsn', 'loc', 'sku', 'unit', 'min', 'max'].filter(k => String(IT[k]).trim() !== '').length;
-    return out.length ? `<div class="ita-fh"><span class="ita-fi">${ic('filter')}</span><b>Filters</b>${nF ? `<button type="button" class="ita-clr" data-it="clear">Clear filters${ic('x')}</button>` : ''}</div><div class="ita-vfg">${out.join('')}</div>` : ''
+    const on = (k) => FS[k],
+      out = [];
+    if (on("category"))
+      out.push(vsel("cat", "Category", "All Categories", cats()));
+    if (on("stock"))
+      out.push(
+        `<div class="ita-vfc"><label>Stock Status</label>${sel(
+          [
+            ["", "All"],
+            ["in", "In Stock"],
+            ["low", "Low Stock"],
+            ["out", "Out of Stock"],
+          ],
+          IT.stock,
+          'data-itf="stock" aria-label="Stock Status"',
+        )}</div>`,
+      );
+    if (on("hsn")) out.push(vtxt("hsn", "HSN / SAC", "Enter HSN or SAC code"));
+    if (on("location"))
+      out.push(vsel("loc", "Location", "All Locations", locs()));
+    if (on("sku")) out.push(vtxt("sku", "SKU", "Enter SKU"));
+    if (on("unit")) out.push(vsel("unit", "Unit", "All Units", units()));
+    if (on("price"))
+      out.push(
+        `<div class="ita-vfc"><label>Price Range</label><div class="ita-pr2"><input class="inp" type="number" min="0" placeholder="Min" data-itf="min" value="${esc(IT.min)}" aria-label="Minimum price"><input class="inp" type="number" min="0" placeholder="Max" data-itf="max" value="${esc(IT.max)}" aria-label="Maximum price"></div></div>`,
+      );
+    const nF = [
+      "cat",
+      "stock",
+      "hsn",
+      "loc",
+      "sku",
+      "unit",
+      "min",
+      "max",
+    ].filter((k) => String(IT[k]).trim() !== "").length;
+    return out.length
+      ? `<div class="ita-fh"><span class="ita-fi">${ic("filter")}</span><b>Filters</b>${nF ? `<button type="button" class="ita-clr" data-it="clear">Clear filters${ic("x")}</button>` : ""}</div><div class="ita-vfg">${out.join("")}</div>`
+      : "";
   }
   function listPage() {
-    K.ensure('items'); K.setCurk(['items']); loadMeta('categories'); loadMeta('locations');
-    return K.page('', '', `<div class="ita ita-list"><div class="ita-top ita-top2"><button type="button" class="ita-rb" data-it="homeback" aria-label="Back">${ic('arrow-left')}</button><div class="ita-tt2"><h1>Items</h1><p id="ita-sub">${esc(subText())}</p></div><div class="ita-hb"><button type="button" class="ita-rb dark ita-newtop" data-it="new" aria-label="Add item">${ic('plus')}<span class="ita-l">Add Item</span></button><button type="button" class="ita-sq" data-it="sort" aria-label="Sort items" title="Sort">${ic('arrow-up-down')}</button><button type="button" class="ita-sq" data-it="fsettings" aria-label="Filter settings" title="Filters">${ic('sliders-horizontal')}</button></div></div>
+    K.ensure("items");
+    K.setCurk(["items"]);
+    loadMeta("categories");
+    loadMeta("locations");
+    return K.page(
+      "",
+      "",
+      `<div class="ita ita-list"><div class="ita-top ita-top2"><button type="button" class="ita-rb" data-it="homeback" aria-label="Back">${ic("arrow-left")}</button><div class="ita-tt2"><h1>Items</h1><p id="ita-sub">${esc(subText())}</p></div><div class="ita-hb"><button type="button" class="ita-rb dark ita-newtop" data-it="new" aria-label="Add item">${ic("plus")}<span class="ita-l">Add Item</span></button><button type="button" class="ita-sq" data-it="sort" aria-label="Sort items" title="Sort">${ic("arrow-up-down")}</button><button type="button" class="ita-sq" data-it="fsettings" aria-label="Filter settings" title="Filters">${ic("sliders-horizontal")}</button></div></div>
  <div class="ita-stats" id="ita-hero">${heroHtml()}</div>
- <div class="ita-sr"><label class="ita-search"><span class="ita-sti">${ic('search')}</span><input type="search" data-itf="q" placeholder="Search by name, category, barcode..." aria-label="Search items" value="${esc(IT.q)}"></label></div>
+ <div class="ita-sr"><label class="ita-search"><span class="ita-sti">${ic("search")}</span><input type="search" data-itf="q" placeholder="Search by name, category, barcode..." aria-label="Search items" value="${esc(IT.q)}"></label></div>
  <div class="ita-vf" id="ita-vf">${vfHtml()}</div>
  <div class="ita-cnt" id="ita-cnt">${countHtml()}</div><div id="llist">${listBody()}</div></div>
  <div class="ita-bar nb"><button type="button" class="ita-save" data-it="new">${ico('plus')}<span>Add Item</span></button></div>`)
@@ -302,99 +710,430 @@
     return K.page('', '', `<form id="itf" class="ita ita-form" novalidate onsubmit="return false"><div class="ita-top ita-top2"><button type="button" class="ita-rb" data-it="cancel" aria-label="Back">${ic('arrow-left')}</button><div class="ita-tt2"><h1>${T}</h1><p>${edit ? esc((byId(id) || {}).name || 'Update this item’s details') : 'Add a product to your inventory'}</p></div><div class="ita-hb"><button type="button" class="ita-rb dark ita-newtop" data-it="save" ${FM.busy ? 'disabled' : ''}>${ic('check')}<span class="ita-l">${edit ? 'Update Item' : 'Save Item'}</span></button></div></div>
  ${L ? `<div class="ita-note" role="note"><b>Backend update pending:</b> this server currently saves only name, prices and quantity when an item is edited. The other fields are shown but locked until the backend is upgraded.</div>` : ''}
  <div class="er" id="it-er" role="alert">${esc(FM.err)}</div><div class="ita-pv" id="ita-pv">${previewHtml()}</div>
- <div class="ita-fgrid"><div class="ita-fcol"><section>${secH(1, 'archive', 'Item Details')}<div class="ita-fc">${s1}</div></section>
- <section>${secH(2, 'tag', 'Pricing')}<div class="ita-fc" id="ita-price">${priceHtml()}</div></section>
- </div><div class="ita-fcol"><section>${secH(3, 'qr-code', 'Barcode')}<div class="ita-fc" id="ita-bcs">${bcHtml()}</div></section>
- <section>${secH(4, 'image', 'Photo')}<div class="ita-fc" id="ita-phw">${photoHtml()}</div></section></div></div></form>
- <div class="ita-bar"><button type="button" class="ita-save" data-it="save" ${FM.busy ? 'disabled' : ''}>${ico('save')}<span>${edit ? 'Update Item' : 'Save Item'}</span></button></div>`)
+ <div class="ita-fgrid"><div class="ita-fcol"><section>${secH(1, "archive", "Item Details")}<div class="ita-fc">${s1}</div></section>
+ <section>${secH(2, "tag", "Pricing")}<div class="ita-fc" id="ita-price">${priceHtml()}</div></section>
+ </div><div class="ita-fcol"><section>${secH(3, "qr-code", "Barcode")}<div class="ita-fc" id="ita-bcs">${bcHtml()}</div></section>
+ <section>${secH(4, "image", "Photo")}<div class="ita-fc" id="ita-phw">${photoHtml()}</div></section></div></div></form>
+ <div class="ita-bar"><button type="button" class="ita-save" data-it="save" ${FM.busy ? "disabled" : ""}>${ico("save")}<span>${edit ? "Update Item" : "Save Item"}</span></button></div>`,
+    );
   }
-  function afterForm() { if (!FM) return; paintBcp(); A.icons() }
-  function collect() { if (!FM) return; $$('#itf [data-f]').forEach(e => { if (e.type === 'file') return; FM.v[e.dataset.f] = e.value }) }
+  function afterForm() {
+    if (!FM) return;
+    paintBcp();
+    A.icons();
+  }
+  function collect() {
+    if (!FM) return;
+    $$("#itf [data-f]").forEach((e) => {
+      if (e.type === "file") return;
+      FM.v[e.dataset.f] = e.value;
+    });
+  }
   function validate() {
-    const v = FM.v, e = []; const num = (k, l, int) => { if (v[k] === '' || v[k] == null) return; const n = Number(v[k]); if (!Number.isFinite(n) || n < 0) e.push(l + ' must be a number, 0 or more.'); else if (int && !Number.isInteger(n)) e.push(l + ' must be a whole number.') };
-    if (!v.name.trim()) e.push('Enter item name'); if (v.name.length > 200) e.push('Item name is too long (200 max).');
-    if ((v.saleTaxOn || v.purTaxOn) && v.taxRateLabel === 'None') e.push('Select a tax rate (or switch the tax toggle off).'); num('sellingPrice', 'Selling price'); num('purchasePrice', 'Buying price'); num('stock', 'Qty', 1);
-    if (v.hsnSac && !/^[0-9A-Za-z]{2,20}$/.test(v.hsnSac)) e.push('Enter a valid HSN or SAC code.');
-    if (v.secOn && (!v.secUnit || !(n0(v.secConv) > 0))) e.push('Choose the secondary unit and enter a conversion greater than 0, or switch Secondary Unit off.'); return e
+    const v = FM.v,
+      e = [];
+    const num = (k, l, int) => {
+      if (v[k] === "" || v[k] == null) return;
+      const n = Number(v[k]);
+      if (!Number.isFinite(n) || n < 0)
+        e.push(l + " must be a number, 0 or more.");
+      else if (int && !Number.isInteger(n))
+        e.push(l + " must be a whole number.");
+    };
+    if (!v.name.trim()) e.push("Enter item name");
+    if (v.name.length > 200) e.push("Item name is too long (200 max).");
+    if ((v.saleTaxOn || v.purTaxOn) && v.taxRateLabel === "None")
+      e.push("Select a tax rate (or switch the tax toggle off).");
+    num("sellingPrice", "Selling price");
+    num("purchasePrice", "Buying price");
+    num("stock", "Qty", 1);
+    if (v.hsnSac && !/^[0-9A-Za-z]{2,20}$/.test(v.hsnSac))
+      e.push("Enter a valid HSN or SAC code.");
+    if (v.secOn && (!v.secUnit || !(n0(v.secConv) > 0)))
+      e.push(
+        "Choose the secondary unit and enter a conversion greater than 0, or switch Secondary Unit off.",
+      );
+    return e;
   }
-  const bodyOf = () => { const v = FM.v, k = FM.keep || {}, anyTax = v.saleTaxOn || v.purTaxOn, lab = anyTax ? v.taxRateLabel : 'None'; return { __native: 1, name: v.name.trim(), sku: v.sku.trim(), barcode: (v.barcode || '').trim(), barcodeMode: v.barcodeMode, unit: v.unit || 'Pcs', category: v.category || 'General', hsnSac: v.hsnSac.trim(), location: v.location || '', sellingPrice: n0(v.sellingPrice), purchasePrice: n0(v.purchasePrice), salePriceTaxMode: v.saleTaxOn && v.saleTaxType === 'inclusive' ? 'withTax' : 'withoutTax', purchasePriceTaxMode: v.purTaxOn && v.purTaxType === 'inclusive' ? 'withTax' : 'withoutTax', salePriceTaxType: v.saleTaxOn ? v.saleTaxType : '', purchasePriceTaxType: v.purTaxOn ? v.purTaxType : '', taxRateLabel: lab, taxRatePercent: taxPct(lab), stock: Math.trunc(n0(v.stock)), ...(FM.id ? { discountOnSalePrice: k.discountOnSalePrice || 0, discountType: k.discountType || 'percentage', minStockAlert: k.minStockAlert == null ? 5 : k.minStockAlert } : {}), ...(V11() && v.photoPath ? { photoPath: v.photoPath } : {}) } };
+  const bodyOf = () => {
+    const v = FM.v,
+      k = FM.keep || {},
+      anyTax = v.saleTaxOn || v.purTaxOn,
+      lab = anyTax ? v.taxRateLabel : "None";
+    return {
+      __native: 1,
+      name: v.name.trim(),
+      sku: v.sku.trim(),
+      barcode: (v.barcode || "").trim(),
+      barcodeMode: v.barcodeMode,
+      unit: v.unit || "Pcs",
+      category: v.category || "General",
+      hsnSac: v.hsnSac.trim(),
+      location: v.location || "",
+      sellingPrice: n0(v.sellingPrice),
+      purchasePrice: n0(v.purchasePrice),
+      salePriceTaxMode:
+        v.saleTaxOn && v.saleTaxType === "inclusive" ? "withTax" : "withoutTax",
+      purchasePriceTaxMode:
+        v.purTaxOn && v.purTaxType === "inclusive" ? "withTax" : "withoutTax",
+      salePriceTaxType: v.saleTaxOn ? v.saleTaxType : "",
+      purchasePriceTaxType: v.purTaxOn ? v.purTaxType : "",
+      taxRateLabel: lab,
+      taxRatePercent: taxPct(lab),
+      stock: Math.trunc(n0(v.stock)),
+      ...(FM.id
+        ? {
+            discountOnSalePrice: k.discountOnSalePrice || 0,
+            discountType: k.discountType || "percentage",
+            minStockAlert: k.minStockAlert == null ? 5 : k.minStockAlert,
+          }
+        : {}),
+      ...(V11() && v.photoPath ? { photoPath: v.photoPath } : {}),
+    };
+  };
   async function save() {
-    collect(); const e = validate(), er = $('#it-er'); FM.err = e[0] || ''; if (er) er.textContent = FM.err; if (e.length) { if (er) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); return }
-    if (FM.busy) return; FM.busy = true; $$('[data-it=save]').forEach(b => b.disabled = true); const body = bodyOf(), edit = !!FM.id, photoLost = !V11() && !!FM.v.photoPath;
-    try {
-      if (edit) { await Api.request('/items/' + encodeURIComponent(FM.id), { method: 'PUT', body }); delete ONE[FM.id]; A.toast('Item updated successfully'); await sync() }
-      else { await K.writeCreate('items', async () => { await Api.request('/items', { method: 'POST', body }) }, 'Item added successfully!', ['summary']) }
-      if (photoLost) setTimeout(() => A.toast('Photo was not saved: photo upload needs the backend update.', 1), 600);
-      const back = edit ? '/items/' + FM.id : '/items'; FM = null; A.go(back)
+    collect();
+    const e = validate(),
+      er = $("#it-er");
+    FM.err = e[0] || "";
+    if (er) er.textContent = FM.err;
+    if (e.length) {
+      if (er) er.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
     }
-    catch (x) { FM.busy = false; FM.err = K.apiMsg(x); $$('[data-it=save]').forEach(b => b.disabled = false); const er2 = $('#it-er'); if (er2) er2.textContent = FM.err }
+    if (FM.busy) return;
+    FM.busy = true;
+    $$("[data-it=save]").forEach((b) => (b.disabled = true));
+    const body = bodyOf(),
+      edit = !!FM.id,
+      photoLost = !V11() && !!FM.v.photoPath;
+    try {
+      if (edit) {
+        await Api.request("/items/" + encodeURIComponent(FM.id), {
+          method: "PUT",
+          body,
+        });
+        delete ONE[FM.id];
+        A.toast("Item updated successfully");
+        await sync();
+      } else {
+        await K.writeCreate(
+          "items",
+          async () => {
+            await Api.request("/items", { method: "POST", body });
+          },
+          "Item added successfully!",
+          ["summary"],
+        );
+      }
+      if (photoLost)
+        setTimeout(
+          () =>
+            A.toast(
+              "Photo was not saved: photo upload needs the backend update.",
+              1,
+            ),
+          600,
+        );
+      const back = edit ? "/items/" + FM.id : "/items";
+      FM = null;
+      A.go(back);
+    } catch (x) {
+      FM.busy = false;
+      FM.err = K.apiMsg(x);
+      $$("[data-it=save]").forEach((b) => (b.disabled = false));
+      const er2 = $("#it-er");
+      if (er2) er2.textContent = FM.err;
+    }
   }
   /* =========================== SCAN (fills the Barcode field) =========================== */
   let SCAN = null;
-  function stopCam() { if (SCAN) { SCAN.stop = true; try { SCAN.stream && SCAN.stream.getTracks().forEach(t => t.stop()) } catch (e) { } SCAN = null } }
-  function scanDialog(onCode) {
-    const d = A.dlg(`<form method="dialog" novalidate><div class="ita-cf"><h3>Scan Code</h3><video id="sc-v" class="ita-vid" playsinline muted hidden></video><p class="ita-hint" id="sc-m">Enter barcode/QR code, or use the camera if your browser supports it.</p><div class="ita-bcrow"><input class="inp" id="sc-i" maxlength="100" placeholder="Enter barcode/QR code" autocomplete="off"><button type="button" class="ita-b dark" id="sc-go">Done</button></div><button type="button" class="ita-b ghost" id="sc-cam" ${'BarcodeDetector' in window && navigator.mediaDevices ? '' : 'disabled title="Camera scanning is not supported in this browser"'}>${ic('camera')}Use camera</button><div class="er" id="sc-e" role="alert"></div></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button></footer></form>`); d.classList.add('ita-dlg');
-    const fin = c => { c = (c || '').trim(); if (!c) { $('#sc-e', d).textContent = 'Enter a code first.'; return } stopCam(); d.close(); onCode(c) }; d.addEventListener('close', stopCam);
-    $('#sc-go', d).onclick = () => fin($('#sc-i', d).value); $('#sc-i', d).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fin(e.target.value) } }); setTimeout(() => $('#sc-i', d).focus(), 30);
-    $('#sc-cam', d).onclick = async () => {
+  function stopCam() {
+    if (SCAN) {
+      SCAN.stop = true;
       try {
-        const v = $('#sc-v', d), det = new BarcodeDetector(); const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); SCAN = { stream, stop: false }; v.hidden = false; v.srcObject = stream; await v.play(); $('#sc-m', d).textContent = 'Point the camera at the code…';
-        const loop = async () => { if (!SCAN || SCAN.stop) return; try { const r = await det.detect(v); if (r && r[0] && r[0].rawValue) { fin(r[0].rawValue); return } } catch (e) { } setTimeout(loop, 250) }; loop()
-      } catch (e) { $('#sc-e', d).textContent = 'Camera error: ' + (e && e.name === 'NotAllowedError' ? 'permission denied.' : 'could not start the camera.') }
+        SCAN.stream && SCAN.stream.getTracks().forEach((t) => t.stop());
+      } catch (e) {}
+      SCAN = null;
     }
+  }
+  function scanDialog(onCode) {
+    const d = A.dlg(
+      `<form method="dialog" novalidate><div class="ita-cf"><h3>Scan Code</h3><video id="sc-v" class="ita-vid" playsinline muted hidden></video><p class="ita-hint" id="sc-m">Enter barcode/QR code, or use the camera if your browser supports it.</p><div class="ita-bcrow"><input class="inp" id="sc-i" maxlength="100" placeholder="Enter barcode/QR code" autocomplete="off"><button type="button" class="ita-b dark" id="sc-go">Done</button></div><button type="button" class="ita-b ghost" id="sc-cam" ${"BarcodeDetector" in window && navigator.mediaDevices ? "" : 'disabled title="Camera scanning is not supported in this browser"'}>${ic("camera")}Use camera</button><div class="er" id="sc-e" role="alert"></div></div><footer class="ita-cff"><button type="button" class="ita-b ghost" data-x>Cancel</button></footer></form>`,
+    );
+    d.classList.add("ita-dlg");
+    const fin = (c) => {
+      c = (c || "").trim();
+      if (!c) {
+        $("#sc-e", d).textContent = "Enter a code first.";
+        return;
+      }
+      stopCam();
+      d.close();
+      onCode(c);
+    };
+    d.addEventListener("close", stopCam);
+    $("#sc-go", d).onclick = () => fin($("#sc-i", d).value);
+    $("#sc-i", d).addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        fin(e.target.value);
+      }
+    });
+    setTimeout(() => $("#sc-i", d).focus(), 30);
+    $("#sc-cam", d).onclick = async () => {
+      try {
+        const v = $("#sc-v", d),
+          det = new BarcodeDetector();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+        });
+        SCAN = { stream, stop: false };
+        v.hidden = false;
+        v.srcObject = stream;
+        await v.play();
+        $("#sc-m", d).textContent = "Point the camera at the code…";
+        const loop = async () => {
+          if (!SCAN || SCAN.stop) return;
+          try {
+            const r = await det.detect(v);
+            if (r && r[0] && r[0].rawValue) {
+              fin(r[0].rawValue);
+              return;
+            }
+          } catch (e) {}
+          setTimeout(loop, 250);
+        };
+        loop();
+      } catch (e) {
+        $("#sc-e", d).textContent =
+          "Camera error: " +
+          (e && e.name === "NotAllowedError"
+            ? "permission denied."
+            : "could not start the camera.");
+      }
+    };
   }
   /* =========================== ROUTER + EVENTS =========================== */
   function route(path) {
-    const p = path.split('?')[0].replace(/\/+$/, '').split('/'), a = p[2], b = p[3];
-    if (!a) return listPage(); if (a === 'new') return formPage(null); if (b === 'edit') return formPage(a); return detailPage(a)
+    const p = path.split("?")[0].replace(/\/+$/, "").split("/"),
+      a = p[2],
+      b = p[3];
+    if (!a) return listPage();
+    if (a === "new") return formPage(null);
+    if (b === "edit") return formPage(a);
+    return detailPage(a);
   }
   function boot() {
-    K = window.JoynLiveModules.core; A = window.JoynApp; Api = window.JoynApi;
-    window.JoynLiveModules.register('items', route);
-    K.Live.onReset(() => { IT = dIT(); FM = null; ONE = {}; resetCat(); stopCam() });
-    A.after && A.after.push(path => { if (path === '/items/new' || /^\/items\/[^/]+\/edit$/.test(path)) afterForm() });
-    const inForm = t => !!(FM && t && t.closest && t.closest('#itf'));
-    /* share button sits inside a clickable card: stop the card's navigation first (capture phase) */
-    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-it^="share:"]'); if (!b || !K) return; e.stopPropagation(); e.preventDefault(); shareItem(b.dataset.it.slice(6)) }, true);
-    document.addEventListener('click', e => {
-      if (!K) return;
-      const sg = e.target.closest('[data-seg]'); if (sg && inForm(sg)) { e.preventDefault(); if (sg.disabled) return; collect(); const [k, val] = sg.dataset.seg.split(':'); FM.v[k] = val; $$('button', sg.parentElement).forEach(x => x.classList.toggle('on', x === sg)); if (k === 'codeType') paintBc(); else if (/TaxType$/.test(k)) paintPrice(); return }
-      const tx = e.target.closest('[data-taxl]'); if (tx && inForm(tx)) { e.preventDefault(); if (tx.disabled) return; collect(); FM.v.taxRateLabel = tx.dataset.taxl; paintPrice(); return }
-      const pt = e.target.closest('[data-ptab]'); if (pt && inForm(pt)) { e.preventDefault(); collect(); FM.pt = pt.dataset.ptab === 'buying' ? 'buying' : 'selling'; paintPrice(); return }
-      const b = e.target.closest('[data-it]'); if (!b) return; const [a, ...r] = b.dataset.it.split(':'), v = r.join(':'), id = location.hash.split('/')[2]; e.preventDefault();
-      if (b.disabled) return;
-      ({
-        homeback: () => A.go('/'), clear: () => { const d = dIT();['cat', 'stock', 'hsn', 'loc', 'sku', 'unit', 'min', 'max'].forEach(k => { IT[k] = d[k] }); IT.shown = 60; const v = $('#ita-vf'); if (v) { v.innerHTML = vfHtml(); A.icons() } paintList() }, sort: sortSheet, fsettings: filterSheet, new: () => { FM = null; openForm(); A.go('/items/new') }, more: () => { IT.shown += 60; paintList() },
-        cancel: () => { const back = FM && FM.id ? '/items/' + FM.id : '/items'; FM = null; A.go(back) }, save, gen: genBarcode, add: () => addOpt(v), pick: () => pickSheet(v),
-        regen: () => { collect(); FM.codes[+v] = newCode(); FM.v.barcode = FM.codes[0] || ''; paintBc(); paintPv() },
-        'photo-pick': pickPhotoSheet, 'photo-rm': () => { collect(); FM.v.photoPath = ''; paintPh(); paintPv() },
-        scanfill: () => scanDialog(c => { collect(); FM.v.barcode = c; paintBc(); paintPv() }), back: () => A.go('/items'), edit: () => { FM = null; A.go('/items/' + id + '/edit') }, del: () => del(id)
-      }[a] || (() => { }))()
+    K = window.JoynLiveModules.core;
+    A = window.JoynApp;
+    Api = window.JoynApi;
+    window.JoynLiveModules.register("items", route);
+    K.Live.onReset(() => {
+      IT = dIT();
+      FM = null;
+      ONE = {};
+      resetCat();
+      stopCam();
     });
-    document.addEventListener('input', e => {
-      const t = e.target; if (!K) return;
-      if (t.dataset && t.dataset.itf && ['q', 'min', 'max', 'hsn', 'sku'].includes(t.dataset.itf)) { IT[t.dataset.itf] = t.value; IT.shown = 60; paintList(); return }
-      if (inForm(t) && t.dataset.f && t.tagName !== 'SELECT') {
-        const k = t.dataset.f; FM.v[k] = t.value;
-        if (k === 'stock' && FM.v.barcodeMode === 'different') { syncCodes(); paintBc() }
-        if (k === 'barcode') paintBcp();
-        paintPv()
+    A.after &&
+      A.after.push((path) => {
+        if (path === "/items/new" || /^\/items\/[^/]+\/edit$/.test(path))
+          afterForm();
+      });
+    const inForm = (t) => !!(FM && t && t.closest && t.closest("#itf"));
+    /* share button sits inside a clickable card: stop the card's navigation first (capture phase) */
+    document.addEventListener(
+      "click",
+      (e) => {
+        const b = e.target.closest && e.target.closest('[data-it^="share:"]');
+        if (!b || !K) return;
+        e.stopPropagation();
+        e.preventDefault();
+        shareItem(b.dataset.it.slice(6));
+      },
+      true,
+    );
+    document.addEventListener("click", (e) => {
+      if (!K) return;
+      const sg = e.target.closest("[data-seg]");
+      if (sg && inForm(sg)) {
+        e.preventDefault();
+        if (sg.disabled) return;
+        collect();
+        const [k, val] = sg.dataset.seg.split(":");
+        FM.v[k] = val;
+        $$("button", sg.parentElement).forEach((x) =>
+          x.classList.toggle("on", x === sg),
+        );
+        if (k === "codeType") paintBc();
+        else if (/TaxType$/.test(k)) paintPrice();
+        return;
+      }
+      const tx = e.target.closest("[data-taxl]");
+      if (tx && inForm(tx)) {
+        e.preventDefault();
+        if (tx.disabled) return;
+        collect();
+        FM.v.taxRateLabel = tx.dataset.taxl;
+        paintPrice();
+        return;
+      }
+      const pt = e.target.closest("[data-ptab]");
+      if (pt && inForm(pt)) {
+        e.preventDefault();
+        collect();
+        FM.pt = pt.dataset.ptab === "buying" ? "buying" : "selling";
+        paintPrice();
+        return;
+      }
+      const b = e.target.closest("[data-it]");
+      if (!b) return;
+      const [a, ...r] = b.dataset.it.split(":"),
+        v = r.join(":"),
+        id = location.hash.split("/")[2];
+      e.preventDefault();
+      if (b.disabled) return;
+      (
+        ({
+          homeback: () => A.go("/"),
+          clear: () => {
+            const d = dIT();
+            ["cat", "stock", "hsn", "loc", "sku", "unit", "min", "max"].forEach(
+              (k) => {
+                IT[k] = d[k];
+              },
+            );
+            IT.shown = 60;
+            const v = $("#ita-vf");
+            if (v) {
+              v.innerHTML = vfHtml();
+              A.icons();
+            }
+            paintList();
+          },
+          sort: sortSheet,
+          fsettings: filterSheet,
+          new: () => {
+            FM = null;
+            openForm();
+            A.go("/items/new");
+          },
+          more: () => {
+            IT.shown += 60;
+            paintList();
+          },
+          cancel: () => {
+            const back = FM && FM.id ? "/items/" + FM.id : "/items";
+            FM = null;
+            A.go(back);
+          },
+          save,
+          gen: genBarcode,
+          add: () => addOpt(v),
+          pick: () => pickSheet(v),
+          regen: () => {
+            collect();
+            FM.codes[+v] = newCode();
+            FM.v.barcode = FM.codes[0] || "";
+            paintBc();
+            paintPv();
+          },
+          "photo-pick": pickPhotoSheet,
+          "photo-rm": () => {
+            collect();
+            FM.v.photoPath = "";
+            paintPh();
+            paintPv();
+          },
+          scanfill: () =>
+            scanDialog((c) => {
+              collect();
+              FM.v.barcode = c;
+              paintBc();
+              paintPv();
+            }),
+          back: () => A.go("/items"),
+          edit: () => {
+            FM = null;
+            A.go("/items/" + id + "/edit");
+          },
+          del: () => del(id),
+        })[a] || (() => {})
+      )();
+    });
+    document.addEventListener("input", (e) => {
+      const t = e.target;
+      if (!K) return;
+      if (
+        t.dataset &&
+        t.dataset.itf &&
+        ["q", "min", "max", "hsn", "sku"].includes(t.dataset.itf)
+      ) {
+        IT[t.dataset.itf] = t.value;
+        IT.shown = 60;
+        paintList();
+        return;
+      }
+      if (inForm(t) && t.dataset.f && t.tagName !== "SELECT") {
+        const k = t.dataset.f;
+        FM.v[k] = t.value;
+        if (k === "stock" && FM.v.barcodeMode === "different") {
+          syncCodes();
+          paintBc();
+        }
+        if (k === "barcode") paintBcp();
+        paintPv();
       }
     });
-    document.addEventListener('change', e => {
-      const t = e.target; if (!K || !t.isConnected) return;
-      if (t.dataset && t.dataset.itf) { IT[t.dataset.itf] = t.value; IT.shown = 60; paintList(); return }
-      if (t.id === 'ita-gal' || t.id === 'ita-cam') { const f = t.files && t.files[0]; t.value = ''; takePhoto(f); return }
+    document.addEventListener("change", (e) => {
+      const t = e.target;
+      if (!K || !t.isConnected) return;
+      if (t.dataset && t.dataset.itf) {
+        IT[t.dataset.itf] = t.value;
+        IT.shown = 60;
+        paintList();
+        return;
+      }
+      if (t.id === "ita-gal" || t.id === "ita-cam") {
+        const f = t.files && t.files[0];
+        t.value = "";
+        takePhoto(f);
+        return;
+      }
       if (!inForm(t)) return;
       if (t.dataset.tg) {
-        const k = t.dataset.tg; collect(); updTg(t);
-        if (k === 'secOn') { const sb = $('#ita-secb'), sc = $('#ita-scard'); if (sb) sb.hidden = !FM.v.secOn; if (sc) sc.classList.toggle('on', !!FM.v.secOn); if (FM.v.secOn) paintConv() }
-        else if (k === 'barcodeMode') { syncCodes(); paintBc(); paintPv() } else { if (!FM.v.saleTaxOn && !FM.v.purTaxOn) FM.v.taxRateLabel = FM.v.taxRateLabel; paintPrice() } return
+        const k = t.dataset.tg;
+        collect();
+        updTg(t);
+        if (k === "secOn") {
+          const sb = $("#ita-secb"),
+            sc = $("#ita-scard");
+          if (sb) sb.hidden = !FM.v.secOn;
+          if (sc) sc.classList.toggle("on", !!FM.v.secOn);
+          if (FM.v.secOn) paintConv();
+        } else if (k === "barcodeMode") {
+          syncCodes();
+          paintBc();
+          paintPv();
+        } else {
+          if (!FM.v.saleTaxOn && !FM.v.purTaxOn)
+            FM.v.taxRateLabel = FM.v.taxRateLabel;
+          paintPrice();
+        }
+        return;
       }
-      if (t.dataset.f && t.tagName === 'SELECT') {
-        const k = t.dataset.f; collect();
-        if (k === 'unit' && t.value === '__new__') { FM.v.unit = ''; t.value = ''; addOpt('unit'); return }
-        if (k === 'unit' || k === 'secUnit') paintConv(); paintPv()
+      if (t.dataset.f && t.tagName === "SELECT") {
+        const k = t.dataset.f;
+        collect();
+        if (k === "unit" && t.value === "__new__") {
+          FM.v.unit = "";
+          t.value = "";
+          addOpt("unit");
+          return;
+        }
+        if (k === "unit" || k === "secUnit") paintConv();
+        paintPv();
       }
     });
   }

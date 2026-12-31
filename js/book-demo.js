@@ -1,7 +1,9 @@
+
 (function () {
+  const C= window.JOYN||{}
   // SETTINGS
-  const FORM_URL = "https://api.joynonline.in/api/v1/forms/demo";
-  const DELAY_MS = 5000;          // 5000 = 5 seconds
+  const FORM_URL = `${C.API_BASE_URL}/forms/demo `;
+  const DELAY_MS = 3000;          // 5000 = 5 seconds
   const SHOW_EVERY_VISIT = true;  // false = stop showing it once the visitor has closed it
 
   const popup = document.getElementById("joynPopup");
