@@ -15,7 +15,7 @@
   const submitText = submit.textContent;
   let oldOverflow = "";
 
-  // Browser storage can be blocked, so failures are ignored
+  
   function remember(key) {
     try { localStorage.setItem(key, "yes"); } catch (e) {}
   }

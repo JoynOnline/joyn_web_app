@@ -24,8 +24,8 @@ function apiMsg(e){if(!e||!e.kind)return'Something went wrong. Please try again.
  if(e.status===405||e.status===501||(e.status===404&&/route/i.test(e.message||'')))return'This server does not support this action yet. Deploy the updated API (sales edit / invoice number).';return(e.message&&e.message.length<160)?e.message:'The server rejected this request. Please check the details.'}
 
 /* ---------------- data (per business, cleared on switch) ---------------- */
-const D={orders:null,norm:null,items:null,parties:null,next:null,err:{},busy:{}};let FORM=null;
-const reset=()=>{D.orders=D.norm=D.items=D.parties=D.next=null;D.err={};D.busy={};FORM=null};Live.onReset(reset);
+const D={orders:null,norm:null,items:null,parties:null,next:null,err:{},busy:{}};let FORM = null, resumeAddItem = false;
+const reset=()=>{D.orders=D.norm=D.items=D.parties=D.next=null;D.err={};D.busy={};FORM=null,resumeAddItem = false;};Live.onReset(reset);
 const SRC={orders:()=>Api.request('/sales/orders'),items:()=>Api.request('/items'),parties:()=>Api.request('/parties')};
 const KEY={orders:['orders','sales','invoices'],items:['items'],parties:['parties']};
 const rowsOf=(d,ks)=>{if(!d)return[];for(const k of ks)if(Array.isArray(d[k]))return d[k];if(Array.isArray(d.data))return d.data;if(d.data&&typeof d.data==='object')for(const k of ks)if(Array.isArray(d.data[k]))return d.data[k];return[]};
@@ -96,8 +96,11 @@ const brk=t=>`<div class="tot"><span>Subtotal</span><b>${R(t.sub)}</b></div><div
 function lineHtml(l,i,x){const d=num(l.disc)||0,dt=d>0?(l.discType==='pct'?` · Disc ${d}%`:` · Disc ${R(d)}`):'',st=stockOf(l),over=st!=null&&(num(l.qty)||0)>st;
  return`<div class="lin pu-lin"><button type="button" class="pu-lmain" data-sa="item-edit:${i}" aria-label="Edit ${esc(l.name)}"><span class="r1"><span><b>${esc(l.name)}</b>${l.oneTime?'<em class="pu-ot">One-time</em>':''}<br><small class="mut">${esc(l.qty)} ${esc(l.unit||'')} × ${R(l.price)}${dt}${+l.rate?` · GST ${esc(l.rate)}%`:''}${st!=null?` · in stock ${esc(st)}`:''}${over?' · <b style="color:var(--red)">exceeds stock</b>':''}</small></span><span id="pu-la${i}">${R(x.total)}</span></span>
  <small class="mut" id="pu-lt${i}">Taxable ${R(x.taxable)} · GST ${R(x.tax)}</small></button><button type="button" class="ib sm pu-rm" data-sa="rm:${i}" aria-label="Remove ${esc(l.name)}">${ic('trash-2')}</button></div>`}
-function quickItems(){const seen=new Map();(D.norm||[]).forEach(o=>o.lines.forEach(l=>{if(l.itemId&&!l.oneTime)seen.set(l.itemId,(seen.get(l.itemId)||0)+1)}));
- return[...seen.entries()].sort((a,b)=>b[1]-a[1]).map(([id])=>(D.items||[]).find(i=>String(i.id)===String(id))).filter(Boolean).slice(0,6)}
+   function quickItems(){
+  return [...(D.items || [])].sort((a, b) =>
+    (a.name || '').localeCompare(b.name || '')
+  );
+}
 const set=(id,v)=>{const e=$id(id);if(e)e.textContent=v};
 function paintNums(){if(!FORM)return;const t=T(),rec=recVal(t),bal=r2(t.total-rec);
  t.rows.forEach((x,i)=>{set('pu-la'+i,R(x.total));set('pu-lt'+i,`Taxable ${R(x.taxable)} · GST ${R(x.tax)}`)});
@@ -165,7 +168,7 @@ function aiDlg(idx){const edit=idx>=0,src=edit?FORM.lines[idx]:null,items=D.item
  const units=[...new Set([...UNITS,...items.map(i=>i.unit).filter(Boolean),S.unit].filter(Boolean))],rates=TAXR.includes(S.rate)?TAXR:[...TAXR,S.rate].sort((a,b)=>a-b);
  const d=dlg(`<form novalidate class="pu-ai"><header class="pu-aih"><span class="pu-oi dk">${ic('package-plus')}</span><div><h3>${edit?'Edit Item':'Add Item'}</h3><small class="mut">Fill in the item details</small></div><button type="button" class="ib sm" data-x aria-label="Close">${ic('x')}</button></header>
  <div class="fb pu-aib">
- <div class="pu-aisw"><span class="pu-oi sm">${ic('zap')}</span><div><b>One Time Item</b><small class="mut" id="ai-ots">Quick one-off entry</small></div><button type="button" class="pu-sw2" id="ai-ot" role="switch" aria-checked="false" aria-label="One time item"><i></i></button></div>
+ <div class="pu-aisw-row"><div class="pu-aisw"><span class="pu-oi sm">${ic('zap')}</span><div><b>One Time Item</b><small class="mut" id="ai-ots">Quick one-off entry</small></div><button type="button" class="pu-sw2" id="ai-ot" role="switch" aria-checked="false" aria-label="One time item"><i></i></button></div>${edit ? '' : `<button type="button" class="pu-new-item" data-sa="newitem">New Item</button>`}</div>
  <label class="lab req" for="ai-n">Item Name</label><div class="pu-ainw"><div class="pu-ain"><span class="pu-aiic">${ic('archive')}</span><input id="ai-n" autocomplete="off" maxlength="150" placeholder="Type to search or scan…"></div><button type="button" class="ib" id="ai-scan" aria-label="Scan item barcode">${ic('scan-barcode')}</button></div><div class="pu-sug" id="ai-sug" hidden></div>
  <div id="ai-oo" hidden><label class="lab req" for="ai-op">Price</label><div class="pu-ain"><span class="pu-aiic">${CUR}</span><input id="ai-op" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00"></div></div>
  <div id="ai-full">
@@ -186,8 +189,9 @@ function aiDlg(idx){const edit=idx>=0,src=edit?FORM.lines[idx]:null,items=D.item
  const paintSw=()=>{sw(g('ai-ot'),S.ot);sw(g('ai-tx'),S.tax);g('ai-txl').textContent=S.tax?'With Tax':'Without Tax';sw(g('ai-tx'),S.tax);g('ai-txc').classList.toggle('on',S.tax);n.placeholder=S.ot?'Enter item name':'Type to search or scan…';g('ai-full').hidden=S.ot;g('ai-oo').hidden=!S.ot;g('ai-scan').hidden=S.ot;g('ai-ots').textContent=S.ot?'Name + Price only':'Quick one-off entry';if(S.ot)sug.hidden=true;calc()};
  const fillFrom=it=>{S.itemId=it.id;n.value=it.name;S.name=it.name;if(it.unit){if(![...u.options].some(o=>o.value===it.unit))u.add(new Option(it.unit,it.unit));u.value=it.unit}
   pr.value=num(it.salePrice)?String(it.salePrice):pr.value;if(!/amount|fixed|rupee/i.test(it.discountType||'')&&num(it.discountOnSalePrice))dp.value=String(it.discountOnSalePrice);const r=gstOf(it);S.tax=r>0;S.rate=r;if(r>0)S.mode=it.salePriceTaxMode==='withTax'?'incl':FORM.taxMode;if(![...gs.options].some(o=>+o.value===r))gs.add(new Option(r?r+'%':'None',r));gs.value=String(r);sug.hidden=true;paintSw()};
- const showSug=()=>{if(S.ot){sug.hidden=true;return}const v=n.value.trim().toLowerCase();if(!v){sug.hidden=true;return}
-  const a=items.filter(i=>(i.name+' '+(i.itemCode||'')+' '+(i.barcode||'')).toLowerCase().includes(v)).slice(0,6);
+  const showSug = () => {
+    if (S.ot) { sug.hidden = true; return } const v = n.value.trim().toLowerCase();
+  const a=items.filter(i=>(i.name+' '+(i.itemCode||'')+' '+(i.barcode||'')).toLowerCase().includes(v));
   sug.innerHTML=a.length?a.map(i=>`<button type="button" class="pu-opt" data-aiid="${esc(i.id)}"><span><b>${esc(i.name)}</b><br><small class="mut">stock ${esc(i.stockQuantity??i.stock??'?')} ${esc(i.unit||'')} · ${R(i.salePrice)} · GST ${esc(gstOf(i))}%</small></span></button>`).join(''):`<p class="mut pu-hint">No matching item in your inventory.${''} Turn on “One Time Item” for a one-off entry.</p>`;sug.hidden=false;A.icons()};
  n.value=S.name;q.value=S.qty;pr.value=S.price;op.value=S.price;dp.value=S.pct;gs.value=String(S.rate);paintSw();
  g('ai-ot').addEventListener('click',()=>{S.ot=!S.ot;if(S.ot){S.itemId='';if(pr.value&&!op.value)op.value=pr.value}else if(op.value&&!pr.value)pr.value=op.value;paintSw();setTimeout(()=>n.focus(),0)});
@@ -195,6 +199,7 @@ function aiDlg(idx){const edit=idx>=0,src=edit?FORM.lines[idx]:null,items=D.item
  g('ai-tx').addEventListener('click',()=>{S.tax=!S.tax;paintSw()});g('ai-mt').addEventListener('click',()=>{S.mode=S.mode==='incl'?'excl':'incl';calc()});
  gs.addEventListener('change',()=>{S.rate=+gs.value;calc()});
  n.addEventListener('input',()=>{S.name=n.value;if(S.itemId){const it=items.find(i=>i.id===S.itemId);if(!it||it.name!==n.value)S.itemId=''}showSug();er.textContent=''});
+ n.addEventListener('focus',showSug);
  sug.addEventListener('click',e=>{const b=e.target.closest("[data-aiid]");if(b){const it=items.find(i=>i.id===b.dataset.aiid);if(it)fillFrom(it)}});
  [q,pr,op].forEach(e=>e.addEventListener('input',()=>{er.textContent='';calc()}));
  dp.addEventListener('input',()=>{er.textContent='';calc()});
@@ -256,6 +261,12 @@ const ACT={
  party:()=>{const d=picker('Select customer',`<input class="inp" data-sqd="party" placeholder="Search customers" aria-label="Search customers" autocomplete="off"><div class="pu-olist" id="pu-plist">${partyList('')}</div>`);setTimeout(()=>$('input',d).focus(),30)},
  'party-set':id=>{FORM.partyId=id;FORM.oneTime=false;FORM.dirty=true;closeDlgs();paint('party','top')},'party-add':()=>{closeDlgs();go('/parties')},
  items:()=>aiDlg(-1),'item-edit':i=>aiDlg(+i),
+ newitem:()=>{
+  resumeAddItem = true;
+  window.JoynItemReturnPath='/sales/new';
+  closeDlgs();
+  go('/items/new');
+},
  'item-add':id=>{if(addItem(id,1))toast('Item added')},
  rm:i=>{FORM.lines.splice(+i,1);FORM.dirty=true;paint('items','top','pay')},
  paytype:()=>{const bk=bankAcct(),opts=[['Cash','indian-rupee','g'],['Cheque','receipt','o'],['Card','credit-card','n'],['Bank Transfer','landmark','n'],...(bk?[[bk,'landmark','n']]:[]),...(FORM.payType&&![...PAYT,bk].includes(FORM.payType)?[[FORM.payType,'wallet','n']]:[])];
@@ -283,5 +294,24 @@ const onAny=e=>{const t=e.target;if(!t||!t.dataset)return;
  if(t.dataset.sqd){const v=t.value,id={party:'pu-plist',state:'pu-slist'}[t.dataset.sqd],l=$id(id);if(l){l.innerHTML=t.dataset.sqd==='party'?partyList(v):stateList(v);A.icons()}}};
 document.addEventListener('input',onAny);document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')onAny(e);
  if(t.id==='sa-fimg'||t.id==='sa-fdoc'){const f=t.files&&t.files[0];t.value='';if(!f||!FORM)return;if(f.size>5*1024*1024){toast('Files must be 5 MB or smaller.',1);return}if(FORM.files.length>=5){toast('You can attach up to 5 files.',1);return}FORM.files.push(f);FORM.dirty=true;paint('more')}});
-window.JoynSaleForm={render:(mode,id)=>formPage(mode,id),calc:{line:calcLine,all:calcAll}};
+A.after.push(path => {
+  if (path !== '/sales/new' || !resumeAddItem) return;
+
+  resumeAddItem = false;
+  window.JoynItemReturnPath = '';
+
+  const epoch = Api.epoch();
+  SRC.items().then(data => {
+    if (epoch !== Api.epoch()) return;
+
+    D.items = rowsOf(data, KEY.items);
+
+    if (FORM && location.hash === '#/sales/new') {
+      aiDlg(-1);
+    }
+  }).catch(error => {
+    if (error.kind !== 'stale') toast(apiMsg(error), 1);
+  });
+});
+ window.JoynSaleForm={render:(mode,id)=>formPage(mode,id),calc:{line:calcLine,all:calcAll}};
 })();

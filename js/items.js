@@ -325,7 +325,14 @@
       if (edit) { await Api.request('/items/' + encodeURIComponent(FM.id), { method: 'PUT', body }); delete ONE[FM.id]; A.toast('Item updated successfully'); await sync() }
       else { await K.writeCreate('items', async () => { await Api.request('/items', { method: 'POST', body }) }, 'Item added successfully!', ['summary']) }
       if (photoLost) setTimeout(() => A.toast('Photo was not saved: photo upload needs the backend update.', 1), 600);
-      const back = edit ? '/items/' + FM.id : '/items'; FM = null; A.go(back)
+    
+    const returnPath = !edit ? (window.JoynItemReturnPath || '') : '';
+    if (!edit) window.JoynItemReturnPath = '';
+
+    const back = edit ? '/items/' + FM.id : returnPath || '/items';
+    FM = null;
+    A.go(back);
+
     }
     catch (x) { FM.busy = false; FM.err = K.apiMsg(x); $$('[data-it=save]').forEach(b => b.disabled = false); const er2 = $('#it-er'); if (er2) er2.textContent = FM.err }
   }
@@ -365,7 +372,15 @@
       if (b.disabled) return;
       ({
         homeback: () => A.go('/'), clear: () => { const d = dIT();['cat', 'stock', 'hsn', 'loc', 'sku', 'unit', 'min', 'max'].forEach(k => { IT[k] = d[k] }); IT.shown = 60; const v = $('#ita-vf'); if (v) { v.innerHTML = vfHtml(); A.icons() } paintList() }, sort: sortSheet, fsettings: filterSheet, new: () => { FM = null; openForm(); A.go('/items/new') }, more: () => { IT.shown += 60; paintList() },
-        cancel: () => { const back = FM && FM.id ? '/items/' + FM.id : '/items'; FM = null; A.go(back) }, save, gen: genBarcode, add: () => addOpt(v), pick: () => pickSheet(v),
+        cancel: () => {
+          const isEdit = !!(FM && FM.id);
+          const returnPath = !isEdit ? (window.JoynItemReturnPath || '') : '';
+          if (!isEdit) window.JoynItemReturnPath = '';
+
+          const back = isEdit ? '/items/' + FM.id : returnPath || '/items';
+          FM = null;
+          A.go(back);
+}, save, gen: genBarcode, add: () => addOpt(v), pick: () => pickSheet(v),
         regen: () => { collect(); FM.codes[+v] = newCode(); FM.v.barcode = FM.codes[0] || ''; paintBc(); paintPv() },
         'photo-pick': pickPhotoSheet, 'photo-rm': () => { collect(); FM.v.photoPath = ''; paintPh(); paintPv() },
         scanfill: () => scanDialog(c => { collect(); FM.v.barcode = c; paintBc(); paintPv() }), back: () => A.go('/items'), edit: () => { FM = null; A.go('/items/' + id + '/edit') }, del: () => del(id)

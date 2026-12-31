@@ -1715,6 +1715,32 @@
    display: block
 }
 
+.pu-aisw-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pu-aisw-row .pu-aisw {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.pu-new-item {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  flex: none;
+}
+
 .pu-sw2 {
    width: 52px;
    height: 30px;
