@@ -361,7 +361,7 @@ function hub(entering){ensure('profile',entering);const p=val('profile')||{},cur
  ${grp('Data & alerts',row('/settings/notifications','bell','Notifications','Alerts, stock warnings & system messages',true)+row('/settings/backup','cloud','Cloud Backup & Sync','Manage automatic sync and cloud database backups',adm)+row('/barcodes','qr-code','Barcodes & QR','Generate new barcodes / QR codes',has('accessInventory')))}
  ${grp('Support',row('/settings/help','circle-help','Help & Legal','FAQ, contact us, privacy policy and terms',true))}
  <h2 class="st-gh">Account</h2><div class="card st-menu"><div class="kvs st-kv"><div class="kv"><span>Signed in as</span><b>${esc(U.name||'')}</b></div>${U.phone&&Auth.normalizePhone(U.phone)?`<div class="kv"><span>Mobile</span><b>${esc(Auth.mask(Auth.normalizePhone(U.phone)))}</b></div>`:''}<div class="kv"><span>Your role</span><b>${esc(roleLabel())}</b></div></div>
- <button class="st-row st-out" data-st="logout"><span class="st-oi">${ic('log-out')}</span><span class="st-rt"><b>Log Out</b><small>Sign out of your account on this device</small></span></button></div>
+ <button type="button" class="st-row st-out" data-act="out"><span class="st-oi">${ic('log-out')}</span><span class="st-rt"><b>Log Out</b><small>Sign out of your account on this device</small></span></button></div>
  <p class="mut st-fine">Bluetooth label-printer pairing and offline phone storage are features of the Joyn mobile app and are not available in a web browser.</p>`,null,{lead:avatar(name,p.logoUrl,'lg'),sub:`${esc(name)} · ${esc(roleLabel())}`,tiles,tcls:'st-first'})}
 
 /* ================================================================== ROUTER */
@@ -386,8 +386,7 @@ const ACT={
  nf:f=>{UI.nf=f;rerender()},nread:id=>notifOp(()=>Api.request('/notifications/'+encodeURIComponent(id)+'/read',{method:'PUT',body:{}})),ndel:id=>notifOp(()=>Api.request('/notifications/'+encodeURIComponent(id),{method:'DELETE'}),'Notification deleted'),
  nreadall:()=>notifOp(()=>Api.request('/notifications/read-all',{method:'PUT',body:{}}),'All notifications marked as read'),
  nstock:async()=>{try{const d=await Api.request('/notifications/check-low-stock',{method:'POST',body:{}});toast((d&&d.message)||'Low stock scan complete');await reload(['notifs'])}catch(e){toast(apiMsg(e),1)}},
- locked:t=>toast(`Access Restricted: your role (${roleLabel()}) cannot open ${t}.`,1),
- logout:async()=>{if(await A.ask('Are you sure you want to log out of your account?','Log Out'))A.ACT.out()}};
+ locked:t=>toast(`Access Restricted: your role (${roleLabel()}) cannot open ${t}.`,1)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;const[n,...r]=b.dataset.st.split(':');if(ACT[n]){e.preventDefault();ACT[n](r.join(':'),b)}});
 /* profile form: keep the draft in sync without re-rendering (so typing never loses focus) */
 function paintDirty(){const d=dirty(),l=$('#pf_dirty'),s=$('#pf_save'),x=$('#pf_disc');if(l)l.textContent=d?'You have unsaved changes':'All changes saved';if(s)s.disabled=!d||SAVING;if(x)x.disabled=!d}
