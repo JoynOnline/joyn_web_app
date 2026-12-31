@@ -29,12 +29,14 @@
   <link rel="stylesheet" href="css/home-v3.css?v=20261207">
   <link rel="stylesheet" href="css/home-art.css?v=20261207">
   <link rel="stylesheet" href="css/contact-modal.css?v=20261207b">
+  <link rel="stylesheet" href="css/book-demo.css?v=1">
   <script src="js/config.js?v=20261208d"></script>
   <script src="js/bw.js?v=20261206" defer></script>
   <script src="js/download-popup.js?v=20261206" defer></script>
   <script src="js/home-v3.js?v=20261207" defer></script>
   <script src="js/contact-modal.js?v=20261208" defer></script>
-  <script src="js/wa-chat.js?v=20261207d" defer></script>
+  <script src="js/book-demo.js?v=1" defer></script>
+  <script src="js/wa-chat.js?v=20261207" defer></script>
 </head>
 
 <body class="home3">
@@ -339,6 +341,102 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+
+  <!-- JOYN popup start -->
+<dialog class="joyn-popup" id="joynPopup" aria-labelledby="joynPopupTitle">
+  <div class="joyn-popup__header">
+    <img class="joyn-popup__logo" src="https://joynonline.com/assets/logo.png" alt="JOYN">
+    <button type="button" class="joyn-popup__header-button" id="joynHeaderButton">Book FREE Demo</button>
+    <button type="button" class="joyn-popup__close" id="joynClose" aria-label="Close popup">&times;</button>
+  </div>
+
+  <div class="joyn-popup__body">
+    <div class="joyn-popup__intro">
+      <h2 class="joyn-popup__title" id="joynPopupTitle" tabindex="-1" autofocus>Digitize Your<br>Business <span class="joyn-popup__blue">Now.</span></h2>
+      <p class="joyn-popup__tagline">Billing, stock aur barcode — sab ek app mein.</p>
+      <div class="joyn-popup__offer">
+        <div class="joyn-popup__offer-text">
+          <p class="joyn-popup__offer-title"><span class="joyn-popup__blue">FREE</span> Barcode Printer</p>
+          <p class="joyn-popup__offer-line">Print. Scan. Sell.</p>
+          <p class="joyn-popup__offer-note">Selected businesses only.</p>
+        </div>
+        <img class="joyn-popup__printer" src="https://res.cloudinary.com/dzbfzovvx/image/upload/v1798629877/barcode-printer_fylkw0.png" alt="Barcode printer with printed labels">
+      </div>
+    </div>
+
+    <div class="joyn-popup__card">
+      <form id="joynForm" method="post">
+        <h3 class="joyn-popup__form-title">Book Your <span class="joyn-popup__blue">FREE Demo</span></h3>
+        <p class="joyn-popup__form-subtitle">Shop par ya online — aapki choice.</p>
+
+        <div class="joyn-popup__grid">
+          <div class="joyn-popup__field">
+            <label for="joynMobile">Mobile / WhatsApp <span class="joyn-popup__blue">*</span></label>
+            <div class="joyn-popup__phone">
+              <span>+91</span>
+              <input id="joynMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" pattern="[6-9][0-9]{9}" title="Enter a 10-digit mobile number" required>
+            </div>
+          </div>
+
+          <div class="joyn-popup__field">
+            <label for="joynCity">City <span class="joyn-popup__blue">*</span></label>
+            <input id="joynCity" name="city" type="text" autocomplete="address-level2" placeholder="Enter city" maxlength="80" required>
+          </div>
+
+          <!-- Dropdown choices: edit these to match your own ranges -->
+          <div class="joyn-popup__field joyn-popup__field--wide">
+            <label for="joynTurnover">Size of Your Business <span class="joyn-popup__blue">*</span> <small>(Annual turnover)</small></label>
+            <select id="joynTurnover" name="annual_turnover" required>
+              <option value="">Select annual turnover</option>
+              <option>Below ₹10 lakh</option>
+              <option>₹10 lakh – ₹50 lakh</option>
+              <option>₹50 lakh – ₹1 crore</option>
+              <option>₹1 crore – ₹5 crore</option>
+              <option>Above ₹5 crore</option>
+            </select>
+          </div>
+
+          <div class="joyn-popup__field">
+            <label for="joynEmployees">No. of Employees <span class="joyn-popup__blue">*</span></label>
+            <select id="joynEmployees" name="employees" required>
+              <option value="">Select team size</option>
+              <option>1 – 5</option>
+              <option>6 – 10</option>
+              <option>11 – 25</option>
+              <option>26 – 50</option>
+              <option>More than 50</option>
+            </select>
+          </div>
+
+          <div class="joyn-popup__field">
+            <label for="joynTransactions">Daily Transactions <span class="joyn-popup__blue">*</span></label>
+            <select id="joynTransactions" name="daily_transactions" required>
+              <option value="">Select volume</option>
+              <option>Below 25</option>
+              <option>25 – 50</option>
+              <option>51 – 100</option>
+              <option>101 – 500</option>
+              <option>More than 500</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="joyn-popup__submit" id="joynSubmit">Book My FREE Demo</button>
+        <p class="joyn-popup__error" id="joynError" role="alert" hidden></p>
+        <p class="joyn-popup__form-note">Demo ke liye JOYN team aapse contact karegi.</p>
+      </form>
+
+      <div class="joyn-popup__success" id="joynSuccess" tabindex="-1" hidden>
+        <h3 class="joyn-popup__form-title">Thank you!</h3>
+        <p>Your request has been sent. JOYN team aapse jaldi contact karegi.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="book-demo.js"></script>
+<!-- JOYN popup end -->
+
+
 </body>
 
 </html>
