@@ -52,5 +52,11 @@ btns.forEach(b=>b.addEventListener('click',()=>{if(busy)return;alertBox('');
  setBusy(true);load().then(()=>{setBusy(false);alertBox('Google is ready — tap "Continue with Google" again.')})
   .catch(()=>{setBusy(false);alertBox('Couldn\'t reach Google. Check your connection, or use your mobile number.')})}));
 
-if(ID)load().catch(()=>{});
+if (ID && document.currentScript?.hasAttribute('data-load-on-intent')) {
+  const warmUp = () => load().catch(() => {});
+  btns.forEach(button => {
+    button.addEventListener('pointerenter', warmUp, { once: true });
+    button.addEventListener('focus', warmUp, { once: true });
+  });
+} else if (ID) load().catch(() => {});
 })();

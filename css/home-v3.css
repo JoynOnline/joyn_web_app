@@ -217,26 +217,12 @@ footer.f3{background:transparent!important;color:var(--ink)!important;border-top
 .f3-bot a{color:var(--mut)!important}
 .f3-heart{width:14px;height:14px;color:#E11D48;vertical-align:-2px}
 
-/* ---------- preloader (once per session) ---------- */
-.pre3{display:none}
-.pre-on .pre3{position:fixed;inset:0;z-index:500;display:grid;place-items:center;
-  background:radial-gradient(50% 50% at 50% 45%,#E8EFFF 0%,rgba(232,239,255,0) 70%),#FAFBFF;transition:opacity .6s ease,visibility .6s}
-.pre3-in{display:grid;justify-items:center;gap:22px}
-.pre3 img{height:44px;width:auto;opacity:0;transform:translateY(8px) scale(.96);animation:pre3In .7s var(--ease) .05s forwards}
-.pre3-bar{position:relative;width:140px;height:3px;border-radius:3px;background:#E1E8F5;overflow:hidden}
-.pre3-bar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),#7EA2FF);animation:pre3Bar 1.4s var(--ease) .15s forwards}
-@keyframes pre3In{to{opacity:1;transform:none}}
-@keyframes pre3Bar{0%{transform:scaleX(0)}70%{transform:scaleX(.85)}100%{transform:scaleX(.92)}}
-.pre-done .pre3{opacity:0;visibility:hidden}
-.pre-done .pre3-bar i{animation:none;transform:scaleX(1);transition:transform .3s}
-.pre-on body{overflow:hidden}
-
 /* ---------- motion ---------- */
-.js .hz{opacity:0;transform:translateY(16px);filter:blur(6px)}
-.js.ready .hz{animation:rv3 .9s var(--ease) forwards;animation-delay:var(--d,0s)}
-.js .swoosh path{stroke-dashoffset:1}
-.js.ready .swoosh path{animation:draw3 1s var(--ease) .75s forwards}.js.ready .swoosh .s2{animation-delay:.95s}
+.js .cr .hz{opacity:0;transform:translateY(16px);filter:blur(6px)}
+.js.ready .cr .hz{animation:rv3 .9s var(--ease) var(--d,0s) forwards}
 @keyframes rv3{to{opacity:1;transform:none;filter:blur(0)}}
+.js .swoosh path{stroke-dashoffset:1}
+.js .swoosh path{animation:draw3 1s var(--ease) forwards}
 @keyframes draw3{to{stroke-dashoffset:0}}
 .js [data-rv]{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease);transition-delay:var(--d,0s)}
 .js [data-rv].in{opacity:1;transform:none;filter:none}
@@ -289,7 +275,7 @@ footer.f3{background:transparent!important;color:var(--ink)!important;border-top
 
 /* ---------- reduced motion: everything visible and still ---------- */
 @media(prefers-reduced-motion:reduce){
-  .js .hz,.js [data-rv],.js .sg3 .st3-ar,.js .st3-n{opacity:1!important;transform:none;filter:none!important;animation:none!important;transition:none!important}
+  .js .cr .hz,.js [data-rv],.js .sg3 .st3-ar,.js .st3-n{opacity:1!important;transform:none;filter:none!important;animation:none!important;transition:none!important}
   .js .st3-n{transform:translateX(-50%)!important}
   .js .swoosh path,.js [data-rv] .spk-l,.js .doodle path{stroke-dashoffset:0!important;animation:none!important}
   .js .dev--hero .dev-ph,.js .wc3.in .hand{animation:none}

@@ -1,13 +1,18 @@
-/* JOYN homepage v3 motion — quiet and premium.
-   - Preloader: first visit per browser session only (skipped for reduced motion); hides on load, min ~0.9 s, max 3 s.
-   - Hero enters after the preloader (html.ready); scroll reveals for [data-rv]; children of [data-stagger] get staggered delays.
-   - Numbers in the illustrative cards count up once when they appear.
-   - Light parallax on the lower device mockups; social icons appear only for URLs set in JOYN.SOCIAL (js/config.js). */
+/* Homepage navigation and below-the-fold motion. */
 (()=>{
- const root=document.documentElement,$$=s=>[...document.querySelectorAll(s)];
- const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,C=window.JOYN||{};
-
- /* ---- preloader ---- */
+ const $$=s=>[...document.querySelectorAll(s)];
+ const loadChat = () => setTimeout(() => {
+   const widget = document.createElement('script');
+   if (window.JOYN && !window.JOYN.WHATSAPP_CHAT_AVATAR)
+     window.JOYN.WHATSAPP_CHAT_AVATAR = 'assets/fav-64.webp';
+   widget.src = 'js/wa-chat.js?v=20261207d';
+   document.head.append(widget);
+ }, 1500);
+ if (document.querySelector('.h3-art')) {
+   if (document.readyState === 'complete') loadChat();
+   else addEventListener('load', loadChat, { once: true });
+ }
+ const root=document.documentElement;
  const start=performance.now();let readyDone=false;
  const ready=()=>{if(readyDone)return;readyDone=true;
   if(root.classList.contains('pre-on')){root.classList.add('pre-done');try{sessionStorage.setItem('joyn-pre','1')}catch(e){}
@@ -18,6 +23,7 @@
   document.readyState==='complete'?go():addEventListener('load',go,{once:true});
   setTimeout(ready,3000);
  }else ready();
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,C=window.JOYN||{};
 
  /* ---- stagger + reveal ---- */
  $$('[data-stagger]').forEach(g=>[...g.querySelectorAll(':scope > [data-rv], :scope > li[data-rv]')].forEach((c,i)=>c.style.setProperty('--d',(i*0.09).toFixed(2)+'s')));
@@ -52,10 +58,6 @@
   addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){set(false);bg.focus()}});
   document.addEventListener('click',e=>{if(mn.classList.contains('open')&&!e.target.closest('#hd'))set(false)});
   matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches)set(false)})}
-
- /* ---- dashboard screenshots: real <img> in the HTML; js/config.js can point them elsewhere ---- */
- const shots={desktop:C.DASHBOARD_PREVIEW_DESKTOP,mobile:C.DASHBOARD_PREVIEW_MOBILE};
- $$('img[data-shot]').forEach(i=>{const u=shots[i.dataset.shot];if(u&&i.getAttribute('src')!==u)i.src=u});
 
  /* ---- year ---- */
  const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
