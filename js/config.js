@@ -9,9 +9,11 @@ window.JOYN={
 
   /* PRODUCTION API (JOYN Web Developer Guide). Phone OTP login + business selection + dashboard data. See docs/PHASE1-REPORT.md.
      Never put database or server credentials, keys or secrets in this file — it is public. */
-  API_BASE_URL:"https://api.joynonline.in/api/v1",
-//   API_BASE_URL:"http://localhost:3000/api/v1",
-  TOKEN_STORAGE:"session",         // "session" (tab lifetime, safer) | "local" (survives closing the browser; readable by any script on the page)
+  API_BASE_URL: location.hostname === "uat.joynonline.in"
+    ? "https://uat.server.joynonline.in/api/v1"
+    : "https://api.joynonline.in/api/v1",
+  //   API_BASE_URL:"http://localhost:3002/api/v1",
+  TOKEN_STORAGE:"local",           // Persist the web login across browser restarts. Use "session" for tab-only storage.
   API_TIMEOUT_MS:15000,
   BACKEND_V11:false,               // set true ONLY after backend-v11 is deployed: full item edit, idempotent item/party creates, tenant-scoped writes
   ENDPOINTS:{                      // verified in backend source: lists/creates live under /orders
@@ -59,8 +61,8 @@ window.JOYN={
   BUSINESS_HOURS:"",              // OPTIONAL – e.g. "Mon–Sat, 10:00 AM – 6:00 PM IST". Leave "" to hide.
   /* ---- Download popup (homepage hero button). Leave "" until the official listing exists: the button then shows as "Coming soon". ---- */
   APP_STORE_URL:"",               // PLACEHOLDER – ADD OFFICIAL JOYN iOS LISTING (https://apps.apple.com/…)
-  PLAY_STORE_URL:"",              // PLACEHOLDER – ADD OFFICIAL JOYN ANDROID LISTING (https://play.google.com/store/apps/details?id=…)
-  APP_DOWNLOAD_QR_URL:"",         // PLACEHOLDER – where the QR code in the "Download the App" popup points (e.g. a smart link that sends Android to Play and iPhone to the App Store).
+  PLAY_STORE_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dchannel_link%26utm_campaign%3Dyoutube_channel",              // PLACEHOLDER – ADD OFFICIAL JOYN ANDROID LISTING (https://play.google.com/store/apps/details?id=…)
+  APP_DOWNLOAD_QR_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dchannel_link%26utm_campaign%3Dyoutube_channel",         // PLACEHOLDER – where the QR code in the "Download the App" popup points (e.g. a smart link that sends Android to Play and iPhone to the App Store).
                                   //   Leave "" and the popup shows a neutral "QR code coming soon" box instead of a code. Must be an https:// URL.
 
   /* ---- Black & white redesign (Dec 2026): brand assets + hero device previews ----
