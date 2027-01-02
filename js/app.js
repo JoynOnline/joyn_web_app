@@ -41,6 +41,9 @@
     KEY = "";
   /* ---------- AUTH: uses the real session endpoint (config.js). Never trusts a click. ---------- */
   async function logout() {
+    const { message, confirm } = window.JoynStrings.logout;
+    const confirmed = await ask(message, confirm);
+    if (!confirmed) return;
     try {
       await JoynAuth.logout();
     } catch (e) {}

@@ -21,14 +21,14 @@
   <meta property="og:title" content="Contact JOYN — Questions, Help &amp; Feedback">
   <meta property="og:description" content="Contact the JOYN team with a question about the platform, help getting started or signing in, or feedback. Send a message using the contact form.">
   <meta property="og:url" content="https://joynonline.com/contact.html">
-  <meta property="og:image" content="https://joynonline.com/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Joyn business management platform">
+  <meta property="og:image" content="https://joynonline.com/assets/hero-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="JOYN business management app in a retail store">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact JOYN — Questions, Help &amp; Feedback">
   <meta name="twitter:description" content="Contact the JOYN team with a question about the platform, help getting started or signing in, or feedback. Send a message using the contact form.">
-  <meta name="twitter:image" content="https://joynonline.com/assets/og-image.png">
+  <meta name="twitter:image" content="https://joynonline.com/assets/hero-poster.jpg">
   <script>document.documentElement.className += ' js'</script>
   <link rel="icon" href="assets/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,16 +40,19 @@
   <link rel="stylesheet" href="css/pages.css?v=20261103">
   <link rel="stylesheet" href="css/bw-theme.css?v=20261206">
   <link rel="stylesheet" href="css/bw.css?v=20261206">
+  <link rel="stylesheet" href="css/site-footer.css?v=20261222">
+  <link rel="stylesheet" href="css/contact-modal.css?v=20261222">
   <link rel="stylesheet" href="css/bw-exact.css?v=20261206">
   <noscript><style>.rv{opacity:1!important;transform:none!important}.hi{animation:none!important}.x-panel[hidden]{display:block!important}</style></noscript>
   <script src="js/config.js?v=20261103"></script>
+  <script src="js/site-footer.js?v=20261222" defer></script>
   <script src="js/bw.js?v=20261206" defer></script>
   <script src="js/download-popup.js?v=20261206" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script src="js/navigation.js?v=20261103" defer></script>
   <script src="js/animations.js?v=20261103" defer></script>
   <script src="js/contact.js?v=20261103" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://joynonline.com/index.html"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://joynonline.com/contact.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://joynonline.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://joynonline.com/contact.html"}]}</script>
 </head>
 
 <body class="x-page " data-page="contact.html">
@@ -61,7 +64,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="nv" id="hd">
     <div class="nv-in">
       <button class="nv-burger" id="bg" type="button" aria-expanded="false" aria-controls="mn" aria-label="Menu"><span></span><span></span><span></span></button>
-      <a class="nv-logo" href="index.html" aria-label="JOYN home"><img data-logo src="assets/logo.png" alt="JOYN" width="81" height="34"></a>
+      <a class="nv-logo" href="/" aria-label="JOYN home"><img data-logo src="assets/logo.png" alt="JOYN" width="81" height="34"></a>
       <nav class="nv-links" aria-label="Primary"><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="faq.html" data-help>Help</a></nav>
       <a class="bw-btn bw-btn--dark bw-btn--sm nv-signin" href="signup.html" data-login>Sign in</a>
     </div>
@@ -82,19 +85,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
     <section class="j-sec j-lt x-contact" id="contact-form" aria-label="Contact form">
       <div class="j-wrap x-cg"><div class="rv">
-        <form class="x-formc j-card" id="cf" novalidate aria-labelledby="cf-title">
-          <h2 class="x-fh x-fh--s" id="cf-title">Send us a message</h2>
-          <div class="x-fgrid">
-            <div class="x-f" data-f="name"><label for="cf-name">Your name <em>required</em></label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-e"><p class="x-err" id="cf-name-e" role="alert"></p></div>
-            <div class="x-f" data-f="email"><label for="cf-email">Email address <em>required</em></label><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="cf-email-e"><p class="x-err" id="cf-email-e" role="alert"></p></div>
-            <div class="x-f" data-f="phone"><label for="cf-phone">Phone number <em>optional</em></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="cf-phone-h cf-phone-e"><p class="x-hint" id="cf-phone-h">Include the country code if you are outside India.</p><p class="x-err" id="cf-phone-e" role="alert"></p></div>
-            <div class="x-f" data-f="subject"><label for="cf-subject">Subject <em>required</em></label><select id="cf-subject" name="subject" required aria-describedby="cf-subject-e"><option value="">Choose a subject</option><option>General question</option><option>Getting started</option><option>Signing in or my account</option><option>Using a feature</option><option>Feedback or a suggestion</option><option>Something else</option></select><p class="x-err" id="cf-subject-e" role="alert"></p></div>
+        <form class="x-formc j-card cm-form contact-page-form" id="cf" novalidate aria-labelledby="cf-title">
+          <h2 class="x-fh x-fh--s" id="cf-title">Let's talk about your business</h2>
+          <p class="cm-sub">Share a few details and we'll get back to you.</p>
+          <p class="cm-alert" id="cf-status" role="alert" hidden></p>
+          <div class="cm-row">
+            <div class="cm-field"><label class="cm-lbl" for="cf-name">Full name</label><input class="cm-in" id="cf-name" name="name" autocomplete="name" placeholder="Your name" maxlength="80" aria-describedby="cf-name-e" required><p class="cm-err" id="cf-name-e"></p></div>
+            <div class="cm-field"><label class="cm-lbl" for="cf-phone">Mobile number</label><div class="cm-ph"><b>+91</b><input class="cm-in" id="cf-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" maxlength="10" aria-describedby="cf-phone-e" required></div><p class="cm-err" id="cf-phone-e"></p></div>
           </div>
-          <div class="x-f" data-f="message"><label for="cf-message">Message <em>required</em></label><textarea id="cf-message" name="message" rows="6" maxlength="2000" required aria-describedby="cf-message-c cf-message-e"></textarea><p class="x-count" id="cf-message-c" aria-live="off"><span id="cf-n">0</span> / 2000</p><p class="x-err" id="cf-message-e" role="alert"></p></div>
-          <div class="x-hp" aria-hidden="true"><label>Leave this field empty<input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <div class="x-status" id="cf-status" role="status" aria-live="polite" hidden></div>
-          <div class="x-submit"><button class="btn b-acc" type="submit" id="cf-go"><span class="x-spin" aria-hidden="true"></span><span class="bl">Send message</span></button>
-            <p class="x-fine">We use the details you enter only to reply to you. See the <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
+          <div class="cm-row">
+            <div class="cm-field"><label class="cm-lbl" for="cf-email">Email <small>Optional</small></label><input class="cm-in" id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="120" aria-describedby="cf-email-e"><p class="cm-err" id="cf-email-e"></p></div>
+            <div class="cm-field"><label class="cm-lbl" for="cf-business">Business name <small>Optional</small></label><input class="cm-in" id="cf-business" name="businessName" autocomplete="organization" placeholder="Shop or company" maxlength="100" aria-describedby="cf-business-e"><p class="cm-err" id="cf-business-e"></p></div>
+          </div>
+          <div class="cm-row">
+            <div class="cm-field"><label class="cm-lbl" for="cf-topic">What can we help with?</label><select class="cm-sel" id="cf-topic" name="topic" aria-describedby="cf-topic-e" required><option value="">Choose one</option><option value="demo">Product demo</option><option value="setup">Help getting started</option><option value="support">Support</option><option value="partnership">Partnership</option><option value="other">Something else</option></select><p class="cm-err" id="cf-topic-e"></p></div>
+            <div class="cm-field"><label class="cm-lbl" for="cf-type">Type of business <small>Optional</small></label><select class="cm-sel" id="cf-type" name="businessType"><option value="">Choose one</option><option value="retail">Retail store</option><option value="wholesale">Wholesale</option><option value="distribution">Distribution</option><option value="services">Services</option><option value="manufacturing">Manufacturing</option><option value="other">Other</option></select></div>
+          </div>
+          <fieldset class="cm-fs"><legend class="cm-lbl">How should we reach you?</legend><div class="cm-seg"><label><input type="radio" name="pref" value="call" checked><span>Call</span></label><label><input type="radio" name="pref" value="whatsapp"><span>WhatsApp</span></label><label><input type="radio" name="pref" value="email"><span>Email</span></label></div></fieldset>
+          <div class="cm-field"><div class="cm-lrow"><label class="cm-lbl" for="cf-message">How can we help?</label><span class="cm-count" id="cf-count" aria-live="polite">0 / 1000</span></div><textarea class="cm-ta" id="cf-message" name="message" rows="4" maxlength="1000" placeholder="Tell us a little about your business and what you need" aria-describedby="cf-message-e cf-count" required></textarea><p class="cm-err" id="cf-message-e"></p></div>
+          <div class="cm-field"><label class="cm-consent"><input type="checkbox" name="consent" aria-describedby="cf-consent-e"><span>JOYN may contact me about this enquiry. <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label><p class="cm-err" id="cf-consent-e"></p></div>
+          <div class="cm-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="cm-send" id="cf-go" type="submit"><span class="sp" aria-hidden="true"></span>Send message <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form></div>
         <aside class="x-cinfo" aria-label="Other ways to reach JOYN">
           <div class="x-ci rv"><span class="x-ico"><i data-lucide="message-circle-question"></i></span><h2>What we can help with</h2>
@@ -110,10 +121,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
   </main>
 
-  <footer>
+  <div data-site-footer></div><footer hidden>
     <div class="j-wrap">
       <div class="fg2 stg">
-        <div class="rv"><a href="index.html" aria-label="Joyn home"><img class="logo" data-logo src="assets/logo.png" alt="Joyn" width="71" height="30"></a>
+        <div class="rv"><a href="/" aria-label="Joyn home"><img class="logo" data-logo src="assets/logo.png" alt="Joyn" width="71" height="30"></a>
           <p>Run your business operations with greater clarity and control.</p>
         </div>
         <nav class="rv" aria-label="Product">
