@@ -26,7 +26,15 @@
   else{a.removeAttribute('href');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.tabIndex=0;a.title=name+' link coming soon';
    const say=e=>{e.preventDefault();msg.textContent='The '+name+' link will be available soon. You can start free on the web right now.'};
    a.addEventListener('click',say);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')say(e)})}};
- wire('dl-play',S.PLAY_STORE_URL,'Google Play');wire('dl-ios',S.APP_STORE_URL,'App Store');
+ /* Google Play campaign referrer: only when the visitor arrived with ad/UTM parameters captured by js/attribution.js.
+    Play receives one URL-encoded `referrer` string (e.g. utm_source=google&gclid=abc); the app reads it back as the install referrer.
+    Nothing is added for ordinary visits, and an existing referrer on the configured URL is left unchanged. */
+ const PLAY_REF_KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid'];
+ const withPlayReferrer=url=>{try{if(!https(url)||/[?&]referrer=/.test(url))return url;
+   const a=window.JoynAttribution&&JoynAttribution.get();if(!a)return url;
+   const ref=PLAY_REF_KEYS.filter(k=>a[k]).map(k=>k+'='+encodeURIComponent(a[k])).join('&');
+   return ref?url+(url.includes('?')?'&':'?')+'referrer='+encodeURIComponent(ref):url}catch(e){return url}};
+ wire('dl-play',withPlayReferrer(S.PLAY_STORE_URL),'Google Play');wire('dl-ios',S.APP_STORE_URL,'App Store');
  el.querySelectorAll('[data-signup]').forEach(a=>a.href=S.SIGNUP_URL||'signup.html');
 
  /* ---- QR code (lazy) ---- */

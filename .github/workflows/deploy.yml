@@ -1,4 +1,3 @@
-
 name: Deploy UAT Frontend
 
 on:
@@ -17,6 +16,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate and validate sitemap
+        run: |
+          python3 scripts/generate_sitemap.py
 
       - name: Install sshpass and rsync
         run: |

@@ -21,10 +21,13 @@ function map(e,ctx){ /* translate transport errors into auth-specific kinds with
  if(ctx==='send')return new E('send_failed',m,keep(e));
  if(ctx==='google')return new E(e.status===404||e.status===403?'google_denied':'google_failed',m,keep(e)); /* deliberately generic: never reveal whether a number is registered */
  return e}
+/* Ad attribution captured by js/attribution.js (first-touch, 90 days). Sent only when present; the API stores it for NEW users only.
+   Also sends platform:'web' so the API can record the signup platform on NEW users only. */
+function withAttribution(body){body.platform='web';const a=window.JoynAttribution&&JoynAttribution.get();if(a)body.attribution=a;return body}
 async function sendOtp(phone){const p=normalizePhone(phone);if(!p)throw new E('validation','Invalid phone');
- try{await Api.request('/auth/send-otp',{method:'POST',body:{phoneNumber:p},auth:false,business:false});return{}}catch(e){throw map(e,'send')}}
+ try{await Api.request('/auth/send-otp',{method:'POST',body:withAttribution({phoneNumber:p}),auth:false,business:false});return{}}catch(e){throw map(e,'send')}}
 async function verifyOtp(phone,otp){const p=normalizePhone(phone);if(!p||!/^\d{4,8}$/.test(String(otp)))throw new E('validation','Invalid input');
- let d;try{d=await Api.request('/auth/verify-otp',{method:'POST',body:{phoneNumber:p,otp:String(otp)},auth:false,business:false})}catch(e){throw map(e,'verify')}
+ let d;try{d=await Api.request('/auth/verify-otp',{method:'POST',body:withAttribution({phoneNumber:p,otp:String(otp)}),auth:false,business:false})}catch(e){throw map(e,'verify')}
  return start(d,'verify-otp')}
 /* Shared by OTP and Google: store the session and report whether this is a new account. */
 function start(d,src){const raw=d||{};d=raw.data&&raw.data.accessToken&&!raw.accessToken?raw.data:raw;
@@ -37,7 +40,7 @@ function start(d,src){const raw=d||{};d=raw.data&&raw.data.accessToken&&!raw.acc
 /* Google: the browser gets a one-time authorization code from Google (popup); the backend exchanges and verifies it. */
 async function googleSignIn(code){if(!code||typeof code!=='string')throw new E('validation','No Google code');
  const C=window.JOYN||{};let d;
- try{d=await Api.request(C.GOOGLE_AUTH_PATH||'/auth/google',{method:'POST',body:{code,redirectUri:'postmessage'},auth:false,business:false})}catch(e){throw map(e,'google')}
+ try{d=await Api.request(C.GOOGLE_AUTH_PATH||'/auth/google',{method:'POST',body:withAttribution({code,redirectUri:'postmessage'}),auth:false,business:false})}catch(e){throw map(e,'google')}
  return start(d,'google')}
 /* Validate the stored session with the SERVER. user+businesses | null (no/invalid session) | {gate} (cannot tell: network/server). */
 async function session(){

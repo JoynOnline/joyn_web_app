@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.joynonline.app",
+      "sha256_cert_fingerprints": [
+        "66:F0:68:DB:F7:4B:16:CE:CC:F9:D1:10:C0:F2:3C:F2:37:35:96:DF:20:4B:D3:CA:E5:AD:63:9E:D2:B9:D8:FA"
+      ]
+    }
+  }
+]

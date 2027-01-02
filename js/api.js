@@ -14,6 +14,12 @@ const K={tok:'joyn:tok',user:'joyn:user',biz:'joyn:biz'};
 const store=()=>{try{return C.TOKEN_STORAGE==='local'?localStorage:sessionStorage}catch(e){return null}};
 const rd=k=>{try{return store().getItem(k)}catch(e){return null}},wr=(k,v)=>{try{v==null?store().removeItem(k):store().setItem(k,v)}catch(e){}};
 let token=rd(K.tok),bizId=rd(K.biz),epoch=0;const hooks={authLost:()=>{},forbidden:()=>{}};const inflight=new Map();
+/* GA4 user_id through Google Tag Manager (container GTM-M38NC33N, Data Layer Variable "user_id").
+   The value is ONLY the backend account id (user.id). Never phone, email, Firebase UID or business id.
+   null clears it (logout, expired session, account without an id). Tracking can never break sign-in. */
+function gaUserId(id){try{const v=(typeof id==='string'||typeof id==='number')?String(id).trim():'';window.dataLayer=window.dataLayer||[];window.dataLayer.push({user_id:v||null})}catch(e){}}
+/* A restored session keeps its user_id on refresh and navigation: the dataLayer starts empty on every page load. */
+if(token){try{const su=JSON.parse(rd(K.user));gaUserId(su&&su.id)}catch(e){gaUserId(null)}}
 class ApiError extends Error{constructor(kind,message,x){super(message||kind);this.kind=kind;Object.assign(this,x||{})}}
 const msgOf=d=>{const m=d&&(d.message||d.error||(d.data&&d.data.message));let s=typeof m==='string'?m:(m&&typeof m.message==='string'?m.message:'');
  const L=d&&(d.errors||d.details||(d.data&&d.data.errors));   /* 400/422 validation lists: keep which FIELD was rejected */
@@ -45,9 +51,9 @@ async function request(path,{method='GET',body,auth=true,business=true,timeout=T
   return d})();
  if(key){inflight.set(key,run);run.then(()=>inflight.delete(key),()=>inflight.delete(key))}
  return run}
-function setSession(t,user){token=t;wr(K.tok,t);wr(K.user,user?JSON.stringify(user):null)}
+function setSession(t,user){token=t;wr(K.tok,t);wr(K.user,user?JSON.stringify(user):null);gaUserId(user&&user.id)}
 function setBusiness(id){bizId=id||null;wr(K.biz,bizId);epoch++;inflight.clear()}
-function clearSession(){token=null;bizId=null;epoch++;inflight.clear();wr(K.tok,null);wr(K.user,null);wr(K.biz,null);
+function clearSession(){gaUserId(null);token=null;bizId=null;epoch++;inflight.clear();wr(K.tok,null);wr(K.user,null);wr(K.biz,null);
  try{['sessionStorage','localStorage'].forEach(n=>{const s=window[n];Object.keys(s).filter(k=>k.startsWith('joyn:tok')||k.startsWith('joyn:user')||k.startsWith('joyn:biz')||k.startsWith('joyn:onb')).forEach(k=>s.removeItem(k))})}catch(e){}}
 function patchUser(o){let u={};try{u=JSON.parse(rd(K.user))||{}}catch(e){}wr(K.user,JSON.stringify({...u,...o}))}
 window.JoynApi={patchUser,request,setSession,setBusiness,clearSession,ApiError,base:BASE,
