@@ -2047,6 +2047,45 @@ dialog.ita-dlg {
    cursor: not-allowed
 }
 
+.ita-taxsum {
+   margin-top: 2px;
+   background: #f3f3f5;
+   border-radius: 16px;
+   overflow: hidden;
+   padding: 4px 0
+}
+
+.ita-taxsum>div {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 9px 14px
+}
+
+.ita-taxsum .fin {
+   border-top: 1px solid var(--ln)
+}
+
+.ita-taxsum span {
+   font-size: 13px;
+   color: var(--mut)
+}
+
+.ita-taxsum b {
+   font-size: 14px;
+   font-weight: 700
+}
+
+.ita-taxsum .fin span {
+   font-weight: 700;
+   color: #0d0d10
+}
+
+.ita-taxsum .fin b {
+   color: var(--red, #c8202f);
+   font-weight: 800
+}
+
 .ita-fgrid {
    display: block
 }
