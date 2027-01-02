@@ -6,6 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied', 'functionality_storage': 'granted', 'security_storage': 'granted', 'wait_for_update': 500});
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
@@ -78,7 +79,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label class="lg-lbl" for="si_phone">Mobile number</label>
             <div class="lg-row">
               <div class="lg-cc"><label class="lg-vh" for="si_cc">Country code</label><select id="si_cc" autocomplete="tel-country-code"><option value="+91">+91</option></select></div>
-              <div class="lg-in au-ph" id="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><input id="si_phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile number" data-rule="phone" aria-describedby="si_phone_e lg-hint" required><span class="tick" aria-hidden="true"></span></div>
+              <div class="lg-in au-ph" id="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><input id="si_phone" type="tel" data-clarity-mask="true" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile number" data-rule="phone" aria-describedby="si_phone_e lg-hint" required><span class="tick" aria-hidden="true"></span></div>
             </div>
             <p class="lg-err" id="si_phone_e" aria-live="polite"></p>
             <p class="lg-hint" id="lg-hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>We'll send a one-time code to this number. No password needed.</p>
@@ -86,8 +87,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="st" data-step="2" hidden>
             <label class="lg-lbl lg-otpl" id="otp_l" for="otp0">Code sent to <b data-sent></b></label>
-            <div class="lg-otp au-otp" id="otpbox" role="group" aria-labelledby="otp_l"></div>
-            <input type="hidden" id="si_otp" data-rule="otp">
+            <div class="lg-otp au-otp" id="otpbox" data-clarity-mask="true" role="group" aria-labelledby="otp_l"></div>
+            <input type="hidden" id="si_otp" data-clarity-mask="true" data-rule="otp">
             <p class="lg-err" id="si_otp_e" aria-live="polite" style="text-align:center"></p>
             <button class="lg-btn" type="submit"><span class="sp" aria-hidden="true"></span><span class="bl">Verify &amp; sign in</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <div class="lg-otpa"><button type="button" data-resend>Resend code</button><button type="button" data-change>Change number</button></div>

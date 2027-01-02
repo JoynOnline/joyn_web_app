@@ -6,6 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied', 'functionality_storage': 'granted', 'security_storage': 'granted', 'wait_for_update': 500});
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
@@ -72,7 +73,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="support@joynonline.com" required>
 
       <label for="phone">Registered mobile number (optional)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210">
+      <input id="phone" name="phone" type="tel" data-clarity-mask="true" autocomplete="tel" placeholder="+91 98765 43210">
 
       <label for="reason">Reason for leaving (optional)</label>
       <select id="reason" name="reason">
