@@ -1,6 +1,8 @@
+
 (function () {
+  const C= window.JOYN||{}
   // SETTINGS
-  const FORM_URL = "";            // Paste the web address that receives your form details
+  const FORM_URL = `${C.API_BASE_URL}/forms/demo `;
   const DELAY_MS = 3000;          // 5000 = 5 seconds
   const SHOW_EVERY_VISIT = true;  // false = stop showing it once the visitor has closed it
 
@@ -60,8 +62,8 @@
       if (!FORM_URL) throw new Error("Set FORM_URL in book-demo.js to receive form details.");
       const response = await fetch(FORM_URL, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form)
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
       if (!response.ok) throw new Error("Form service returned " + response.status);
 
