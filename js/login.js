@@ -16,7 +16,7 @@ ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.length>PL
 ph.addEventListener('input',()=>sync());ph.addEventListener('blur',()=>{if(ph.value)check(ph)});
 /* OTP: separate digit boxes (typing, backspace, arrows, paste and SMS autofill) feeding one hidden value */
 const ob=$('#otpbox'),boxes=[];
-for(let i=0;i<OL;i++){const b=document.createElement('input');b.type='text';b.inputMode='numeric';b.maxLength=i?1:OL;b.autocomplete=i?'off':'one-time-code';b.id='otp'+i;b.setAttribute('aria-label',`Digit ${i+1} of ${OL}`);ob.appendChild(b);boxes.push(b)}
+for(let i=0;i<OL;i++){const b=document.createElement('input');b.type='text';b.inputMode='numeric';b.maxLength=i?1:OL;b.autocomplete=i?'off':'one-time-code';b.id='otp'+i;b.setAttribute('data-clarity-mask','true');b.setAttribute('aria-label',`Digit ${i+1} of ${OL}`);ob.appendChild(b);boxes.push(b)}
 const sync0=()=>{otp.value=boxes.map(b=>b.value).join('');boxes.forEach(b=>b.classList.toggle('f',!!b.value));if(otp.getAttribute('aria-invalid')==='true')check(otp);if(typeof sync==='function')sync()};
 const fill=(i,s)=>{const d=s.replace(/\D/g,'');for(let k=0;k<d.length&&i+k<OL;k++)boxes[i+k].value=d[k];sync0();boxes[Math.min(i+d.length,OL-1)].focus()};
 boxes.forEach((b,i)=>{b.addEventListener('input',()=>{const d=b.value.replace(/\D/g,'');b.value='';d?fill(i,d):sync0()});

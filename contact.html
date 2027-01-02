@@ -7,6 +7,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied', 'functionality_storage': 'granted', 'security_storage': 'granted', 'wait_for_update': 500});
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
@@ -91,7 +92,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="cm-alert" id="cf-status" role="alert" hidden></p>
           <div class="cm-row">
             <div class="cm-field"><label class="cm-lbl" for="cf-name">Full name</label><input class="cm-in" id="cf-name" name="name" autocomplete="name" placeholder="Your name" maxlength="80" aria-describedby="cf-name-e" required><p class="cm-err" id="cf-name-e"></p></div>
-            <div class="cm-field"><label class="cm-lbl" for="cf-phone">Mobile number</label><div class="cm-ph"><b>+91</b><input class="cm-in" id="cf-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" maxlength="10" aria-describedby="cf-phone-e" required></div><p class="cm-err" id="cf-phone-e"></p></div>
+            <div class="cm-field"><label class="cm-lbl" for="cf-phone">Mobile number</label><div class="cm-ph"><b>+91</b><input class="cm-in" id="cf-phone" data-clarity-mask="true" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" maxlength="10" aria-describedby="cf-phone-e" required></div><p class="cm-err" id="cf-phone-e"></p></div>
           </div>
           <div class="cm-row">
             <div class="cm-field"><label class="cm-lbl" for="cf-email">Email <small>Optional</small></label><input class="cm-in" id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="120" aria-describedby="cf-email-e"><p class="cm-err" id="cf-email-e"></p></div>
