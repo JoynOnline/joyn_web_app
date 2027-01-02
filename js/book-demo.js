@@ -41,9 +41,12 @@
   });
 
   // The header button jumps to the form
-  document.getElementById("joynHeaderButton").addEventListener("click", function () {
-    if (!form.hidden) mobile.focus();
-  });
+   const headerButton = document.getElementById("joynHeaderButton");
+  if (headerButton) {
+    headerButton.addEventListener("click", function () {
+      if (!form.hidden) mobile.focus();
+    });
+  }
 
   // Keep only the 10 digits, even if +91 or a leading 0 is pasted
   mobile.addEventListener("input", function () {

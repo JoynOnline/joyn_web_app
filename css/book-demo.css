@@ -129,7 +129,7 @@
   outline: none;
 }
 
-#joynPopup .joyn-popup__tagline { margin: 0 0 14px; color: #48515e; font-size: 13.5px; }
+#joynPopup .joyn-popup__tagline { margin: 0 0 30px; color: #48515e; font-size: 13.5px; }
 
 #joynPopup .joyn-popup__offer {
   display: flex;
@@ -271,12 +271,16 @@
   #joynPopup .joyn-popup__logo { height: 36px; }
   #joynPopup .joyn-popup__body {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-    align-items: center;
+    align-items: start;
     gap: 48px;
     padding: 28px 36px 32px;
   }
   #joynPopup .joyn-popup__title { font-size: 46px; line-height: 1.12; }
-  #joynPopup .joyn-popup__tagline { margin-bottom: 20px; font-size: 15px; }
+  #joynPopup .joyn-popup__title:focus {
+  outline: none;
+  box-shadow: none;
+}
+  #joynPopup .joyn-popup__tagline { margin-bottom: 38px; font-size: 15px; }
   #joynPopup .joyn-popup__offer { padding: 18px 26px; }
   #joynPopup .joyn-popup__offer-text { flex: 1; text-align: center; }
   #joynPopup .joyn-popup__offer .joyn-popup__offer-title { font-size: 18px; }
