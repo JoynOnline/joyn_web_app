@@ -1,0 +1,44 @@
+/* Field info (ⓘ) icons and popup — see js/field-info.js */
+.fi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mut);
+  cursor: pointer;
+  vertical-align: middle;
+  flex: none;
+  font: inherit;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
+}
+.fi-btn:hover,
+.fi-btn[aria-expanded="true"] { color: var(--ink); background: var(--bg); }
+.fi-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.fi-pop {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: min(260px, calc(100vw - 16px));
+  padding: 12px 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .14);
+  font: 400 13px/1.45 Manrope, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+.fi-pop b { display: block; margin-bottom: 4px; font-weight: 700; font-size: 13px; }
+.fi-pop p { margin: 0; color: var(--mut); }

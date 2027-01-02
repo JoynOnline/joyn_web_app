@@ -9,10 +9,10 @@ window.JOYN={
 
   /* PRODUCTION API (JOYN Web Developer Guide). Phone OTP login + business selection + dashboard data. See docs/PHASE1-REPORT.md.
      Never put database or server credentials, keys or secrets in this file — it is public. */
-  API_BASE_URL: location.hostname === "uat.joynonline.in"
-    ? "https://uat.server.joynonline.in/api/v1"
-    : "https://api.joynonline.in/api/v1",
-   //  API_BASE_URL:"http://localhost:3002/api/v1",
+//   API_BASE_URL: location.hostname === "uat.joynonline.in"
+//     ? "https://uat.server.joynonline.in/api/v1"
+//     : "https://api.joynonline.in/api/v1",
+    API_BASE_URL:"http://localhost:3002/api/v1",
   TOKEN_STORAGE:"local",           // Persist the web login across browser restarts. Use "session" for tab-only storage.
   API_TIMEOUT_MS:15000,
   BACKEND_V11:false,               // set true ONLY after backend-v11 is deployed: full item edit, idempotent item/party creates, tenant-scoped writes
