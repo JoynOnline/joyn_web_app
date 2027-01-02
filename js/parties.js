@@ -752,12 +752,15 @@
 
 
 
+const EMAIL_ERROR = "Enter a valid email address";
+const PARTY_EMAIL = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
+
 function validate() {
   const v = FM.v,
     e = [];
   if (!v.name.trim()) e.push("Party Name is required");
-  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))
-    e.push("Enter a valid email address");
+  const email = v.email.trim();
+  if (email && !PARTY_EMAIL.test(email)) e.push(EMAIL_ERROR);
 
   if (v.phone.trim()) {
     let d = v.phone.replace(/\D/g, "");
@@ -835,6 +838,7 @@ function validate() {
     if (e.length) {
       const f = $('[data-f="name"]');
       if (!FM.v.name.trim() && f) f.focus();
+      if (FM.err === EMAIL_ERROR) $("#pf_email")?.focus();
       snack(e[0], 1);
       return;
     }
