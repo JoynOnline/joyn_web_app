@@ -663,7 +663,7 @@
   <button type="button" class="pt-cl ${+v.credit > 0 ? "set" : ""}" data-pt="credit"><span class="pt-ico">${ic(+v.credit > 0 ? "badge-check" : "credit-card")}</span><span class="tx">${+v.credit > 0 ? "Credit Limit: ₹" + (+v.credit).toFixed(2) : "Set Credit Limit"}</span>${ic("chevron-right").replace("<i ", '<i class="cv" ')}</button></div>`;
     const s3 = `${secH(3, "tag", "Category")}<div class="pt-card"><div class="pt-cats" id="pt-cats">${cats.map((c) => `<span class="pt-cat pt-press ${v.cat === c ? "on pt-g" : ""}" style="--c:#111111" role="button" tabindex="0" data-pt="cat:${esc(c)}" data-cat="${esc(c)}">${v.cat === c ? ic("check") : ""}${esc(c)}</span>`).join("")}<button type="button" class="pt-cat add pt-press" data-pt="catnew">${ic("plus")}Add New</button></div><div class="pt-hint">${ic("info")}Right-click or long press a category to delete it</div></div>`;
     const s4 = `${secH(4, "map-pin", "Address & GST")}<div class="pt-card"><div class="pt-tabs" role="tablist"><button type="button" role="tab" aria-selected="${FM.tab === "addr"}" class="${FM.tab === "addr" ? "on pt-g" : ""}" style="--c:#111111" data-pt="tab:addr">Addresses</button><button type="button" role="tab" aria-selected="${FM.tab === "gst"}" class="${FM.tab === "gst" ? "on pt-g" : ""}" style="--c:#111111" data-pt="tab:gst">GST Details</button></div>
-  ${FM.tab === "addr" ? `${fbox("addr", "Billing Address", "map-pin", { ph: "Enter billing address", ta: 1, max: 500 })}${pick("state", "State", "map", v.state, "Select State")}` : `<div class="pt-g2">${pick("gstT", "GST Type", "clipboard-check", v.gstT, "Select GST Type")}${fbox("gstin", "GSTIN", "receipt", { ph: "Enter 15-character GSTIN" })}</div>${fbox("pos", "Place of Supply", "map", { ph: "Enter place of supply", max: 60 })}`}</div>`;
+  ${FM.tab === "addr" ? `${fbox("addr", "Billing Address", "map-pin", { ph: "Enter billing address", ta: 1, max: 500 })}${pick("state", "State", "map", v.state, "Select State")}` : `<div class="pt-g2">${pick("gstT", "GST Type", "clipboard-check", v.gstT, "Select GST Type")}<div>${fbox("gstin", "GSTIN", "receipt", { ph: "Enter 15-character GSTIN" })}<div id="pf-gst-status" role="status" class="${FM.gst?.error ? "pt-err" : "pt-hint"}">${esc(FM.gst?.message)}</div></div></div>${fbox("pos", "Place of Supply", "map", { ph: "Enter place of supply", max: 60 })}`}</div>`;
     const W = (n, h) => `<div class="pt-sec" style="order:${n}">${h}</div>`;
     return `<div class="pt-fgrid"><div class="pt-col">${W(1, s1)}${W(3, s3)}</div><div class="pt-col">${W(2, s2)}${W(4, s4)}</div></div>
  <div class="pt-info"><span class="ci pt-g" style="--c:#111111;color:#fff">${ic("info")}</span><p>Parties are people you do business with. Use them for invoices and to keep track of your payables & receivables.</p></div>
@@ -752,7 +752,80 @@
 
 
 
-const GSTIN_ERROR = "Enter a valid 15-character GSTIN (e.g. 07AABCU9603R1ZX).";
+  const normalizeGstin = (value) => value.trim().toUpperCase();
+
+  function showGstStatus(check, message, error = false) {
+    check.message = message;
+    check.error = error;
+    const status = $("#pf-gst-status");
+    if (!status) return;
+    status.textContent = message;
+    status.className = error ? "pt-err" : "pt-hint";
+    const input = $("#pf_gstin");
+    input.setAttribute("aria-describedby", "pf-gst-status");
+    input.setAttribute("aria-invalid", String(error));
+  }
+
+  async function lookupPartyGst(form, check) {
+    const current = () => FM === form && form.gst === check &&
+      normalizeGstin(form.v.gstin) === check.number;
+    showGstStatus(check, "Checking GSTIN…");
+    let data;
+    try {
+      data = await Api.request("/reports/gst/lookup/" + encodeURIComponent(check.number));
+    } catch (error) {
+      if (!current()) return false;
+      const invalid = error.status === 400 || error.status === 422 ||
+        (error.status === 404 && error.data?.success === false);
+      showGstStatus(check, invalid ? "Invalid GSTIN." : "GSTIN lookup failed. Please retry.", true);
+      return false;
+    }
+    if (!current()) return false;
+    const name = data?.tradeName?.trim() || data?.legalName?.trim();
+    // The backend can return just a derived PAN and state even without a match.
+    if (data?.success !== true || data.gstin !== check.number || !name) {
+      showGstStatus(check, "GSTIN could not be verified. Check the number or retry.", true);
+      return false;
+    }
+
+    const parts = [];
+    for (const value of [data.address, data.city, data.pincode]) {
+      const part = String(value ?? "").trim();
+      if (part && !parts.join(", ").toLowerCase().includes(part.toLowerCase())) parts.push(part);
+    }
+    const address = parts.join(", ");
+    form.v.name = name;
+    if (address) form.v.addr = address;
+    if (data.state?.trim()) form.v.state = data.state.trim();
+    // Keep visible fields in sync so collect() cannot restore their previous values.
+    const partyName = $("#pf_name");
+    if (partyName) partyName.value = name;
+    const billing = $("#pf_addr");
+    if (billing) billing.value = form.v.addr;
+    const state = $('[data-pt="pick:state"] .tx');
+    if (state && form.v.state) {
+      state.textContent = form.v.state;
+      state.classList.remove("ph");
+    }
+    if (partyName) paintFT();
+    showGstStatus(check, "GSTIN matched. Party details filled.");
+    return true;
+  }
+
+  function checkPartyGst(form, submitting) {
+    const number = normalizeGstin(form.v.gstin);
+    if (form.gst?.number === number && form.gst.request && !form.gst.error)
+      return form.gst.request;
+    const check = { number };
+    form.gst = check;
+    if (!number || number.length !== 15) {
+      const invalid = !!number && (submitting || number.length > 15);
+      showGstStatus(check, invalid ? "Enter a 15-character GSTIN." : "", invalid);
+      return !number;
+    }
+    check.request = lookupPartyGst(form, check);
+    return check.request;
+  }
 
 function validate() {
   const v = FM.v,
@@ -783,9 +856,6 @@ function validate() {
     !(Number(v.credit) >= 0 && Number.isFinite(Number(v.credit)))
   )
     e.push("Credit limit must be 0 or more");
-  const gstin = v.gstin.trim().toUpperCase();
-  if (gstin && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin))
-    e.push(GSTIN_ERROR);
   return e;
 }
 
@@ -833,6 +903,21 @@ function validate() {
   async function save(more) {
     if (FM.busy) return;
     collect();
+    const form = FM;
+    const result = checkPartyGst(form, true);
+    const check = form.gst;
+    const valid = await result;
+    if (FM !== form || form.gst !== check || form.busy || !$("#pf")) return;
+    if (!valid) {
+      if (form.tab !== "gst") {
+        form.tab = "gst";
+        paintForm();
+      }
+      $("#pf_gstin")?.focus();
+      return;
+    }
+    collect();
+    if (normalizeGstin(form.v.gstin) !== check.number) return;
     const e = validate(),
       er = $("#pt-er");
     FM.err = e[0] || "";
@@ -840,13 +925,6 @@ function validate() {
     if (e.length) {
       const f = $('[data-f="name"]');
       if (!FM.v.name.trim() && f) f.focus();
-      if (FM.err === GSTIN_ERROR) {
-        if (FM.tab !== "gst") {
-          FM.tab = "gst";
-          paintForm();
-        }
-        $("#pf_gstin")?.focus();
-      }
       snack(e[0], 1);
       return;
     }
@@ -869,7 +947,7 @@ function validate() {
         avatarIndex: v.av,
         photoPath: v.photo || "",
         gstType: v.gstT,
-        gstNumber: v.gstin.trim().toUpperCase(),
+        gstNumber: check.number,
         placeOfSupply: v.pos.trim(),
         asOfDate: v.asOf || null,
       };
@@ -1722,6 +1800,7 @@ function validate() {
       }
       if (FM && t.dataset.f && t.closest("#pf")) {
         FM.v[t.dataset.f] = t.value;
+        if (t.dataset.f === "gstin") checkPartyGst(FM, false);
         paintFT();
         if (t.dataset.f === "pri") {
           const c = priC(t.value),
