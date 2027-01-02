@@ -48,7 +48,7 @@
   }
   const countText = q => { const n = Live.businessCount(), t = String(q || '').trim().toLowerCase(), k = t ? Live.businesses().filter(b => hay(b).includes(t)).length : n; return t ? `${k} of ${plural(n)}` : plural(n) };
   const phoneMask = () => A.U && A.U.phone ? Auth.mask(Auth.normalizePhone(A.U.phone)) : '';
-  const topbar = right => `<header class="bz-top"><a class="bz-logo" href="index.html" aria-label="Joyn"><img src="assets/logo.png" alt="Joyn" width="71" height="30"></a>${right}</header>`;
+  const topbar = right => `<header class="bz-top"><a class="bz-logo" href="/" aria-label="Joyn"><img src="assets/logo.png" alt="Joyn" width="71" height="30"></a>${right}</header>`;
   const userChip = () => { const n = uname(), p = phoneMask(); return `<div class="bz-user"><span class="bz-uav" aria-hidden="true">${esc(ini(n || 'U'))}</span><span class="bz-un"><b>${esc(n || 'Signed in')}</b>${p ? `<small>${esc(p)}</small>` : ''}</span><button type="button" class="b sm" data-act="out">${ic('log-out')}<span>Log out</span></button></div>` };
   function select() {
     const nm = uname().split(/\s+/)[0], hasCur = !!Live.bizId();

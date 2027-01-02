@@ -41,6 +41,9 @@
     KEY = "";
   /* ---------- AUTH: uses the real session endpoint (config.js). Never trusts a click. ---------- */
   async function logout() {
+    const { message, confirm } = window.JoynStrings.logout;
+    const confirmed = await ask(message, confirm);
+    if (!confirmed) return;
     try {
       await JoynAuth.logout();
     } catch (e) {}
@@ -271,6 +274,9 @@
       const d = dlg(
         `<form method="dialog"><header><h3>Please confirm</h3></header><div class="fb"><p>${esc(msg)}</p></div><footer><button type="button" class="b" data-x>Cancel</button><button class="b red" value="y">${ok}</button></footer></form>`,
       );
+      d.addEventListener("click", (e) => {
+        if (e.target === d) d.close();
+      });
       d.addEventListener("close", () => r(d.returnValue === "y"));
     });
   }

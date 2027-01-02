@@ -1,0 +1,334 @@
+/* Main colours */
+#joynPopup {
+  --joyn-blue: #2262b7;
+  --joyn-dark: #171a21;
+  --joyn-grey: #5f6875;
+  --joyn-border: #dbe2ec;
+  --joyn-field: #f6f8fb;
+  --joyn-background: #eef1f6;
+
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  max-width: 1080px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--joyn-background);
+  color: var(--joyn-dark);
+  font-family: "Segoe UI", "Noto Sans", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+}
+
+#joynPopup *, #joynPopup *::before { box-sizing: border-box; }
+#joynPopup [hidden] { display: none; }
+#joynPopup::backdrop { background: rgba(10, 14, 22, 0.65); }
+#joynPopup[open] { animation: joyn-popup-in 0.3s ease-out; }
+
+@keyframes joyn-popup-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#joynPopup .joyn-popup__blue { color: var(--joyn-blue); }
+
+#joynPopup :is(button, input, select):focus-visible {
+  outline: 3px solid rgba(34, 98, 183, 0.55);
+  outline-offset: 2px;
+}
+
+/* Ignore the website's own text styles inside the popup */
+#joynPopup :is(p, span, label, small) {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+#joynPopup :is(p, label) { color: inherit; }
+#joynPopup .joyn-popup__phone span { color: inherit; }
+#joynPopup :is(h2, h3) { text-align: inherit; text-transform: none; }
+#joynPopup img { max-width: none; }
+
+/* Header */
+#joynPopup .joyn-popup__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 20px;
+  border-bottom: 1px solid var(--joyn-border);
+  background: #ffffff;
+}
+
+#joynPopup .joyn-popup__logo {
+  display: block;
+  width: auto;
+  height: 32px;
+  margin: 0 auto 0 0;
+}
+
+#joynPopup .joyn-popup__header-button,
+#joynPopup .joyn-popup__submit {
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--joyn-dark);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+#joynPopup .joyn-popup__header-button { padding: 10px 15px; font-size: 13px; }
+#joynPopup .joyn-popup__header-button:hover,
+#joynPopup .joyn-popup__submit:hover { background: #2b303b; }
+
+#joynPopup .joyn-popup__close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--joyn-dark);
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+
+#joynPopup .joyn-popup__close:hover { background: var(--joyn-background); }
+
+/* Layout: one column on phones */
+#joynPopup .joyn-popup__body {
+  display: grid;
+  gap: 16px;
+  padding: 20px 16px 24px;
+}
+
+#joynPopup .joyn-popup__intro { min-width: 0; }
+
+#joynPopup .joyn-popup__title {
+  margin: 0 0 8px;
+  color: inherit;
+  font: inherit;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+
+#joynPopup .joyn-popup__tagline { margin: 0 0 14px; color: #48515e; font-size: 13.5px; }
+
+#joynPopup .joyn-popup__offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 12px 14px;
+  border: 1px solid #d5e0f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(30, 60, 110, 0.06);
+}
+
+#joynPopup .joyn-popup__offer p { margin: 0; }
+#joynPopup .joyn-popup__offer .joyn-popup__offer-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+#joynPopup .joyn-popup__offer .joyn-popup__offer-line { margin: 4px 0; font-size: 13px; font-weight: 600; }
+#joynPopup .joyn-popup__offer .joyn-popup__offer-note { color: var(--joyn-grey); font-size: 12px; }
+#joynPopup .joyn-popup__printer { display: block; flex: none; width: 82px; height: auto; margin: 0; }
+
+/* Form */
+#joynPopup .joyn-popup__card {
+  min-width: 0;
+  padding: 18px 17px;
+  border: 1px solid #e3e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(30, 60, 110, 0.09);
+}
+
+#joynPopup .joyn-popup__card form { margin: 0; }
+
+#joynPopup .joyn-popup__form-title {
+  margin: 0 0 3px;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+#joynPopup .joyn-popup__form-subtitle { margin: 0 0 16px; color: var(--joyn-grey); }
+
+#joynPopup .joyn-popup__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+#joynPopup .joyn-popup__field { min-width: 0; }
+#joynPopup .joyn-popup__field--wide { grid-column: 1 / -1; }
+
+#joynPopup .joyn-popup__field label {
+  display: block;
+  margin: 0 0 6px;
+  color: #252b36;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+#joynPopup .joyn-popup__field small { color: var(--joyn-grey); font-size: 11.5px; font-weight: 400; }
+
+#joynPopup .joyn-popup__field input,
+#joynPopup .joyn-popup__field select,
+#joynPopup .joyn-popup__phone {
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  border: 1px solid var(--joyn-border);
+  border-radius: 9px;
+  background-color: var(--joyn-field);
+  color: var(--joyn-dark);
+  font: inherit;
+  font-size: 16px; /* smaller text makes iPhones zoom in */
+  box-shadow: none;
+}
+
+#joynPopup .joyn-popup__field input,
+#joynPopup .joyn-popup__field select { padding: 0 11px; }
+#joynPopup .joyn-popup__field input::placeholder { color: #687180; opacity: 1; }
+
+#joynPopup .joyn-popup__field select {
+  padding-right: 32px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f6875' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+#joynPopup .joyn-popup__field select:has(option[value=""]:checked) { color: #687180; }
+#joynPopup .joyn-popup__field select option { color: var(--joyn-dark); }
+
+#joynPopup .joyn-popup__phone { display: flex; align-items: center; }
+#joynPopup .joyn-popup__phone span {
+  padding: 0 7px 0 10px;
+  border-right: 1px solid #cfd6e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+#joynPopup .joyn-popup__phone input {
+  min-width: 0;
+  height: 100%;
+  padding: 0 7px;
+  border: 0;
+  background: transparent;
+}
+#joynPopup .joyn-popup__phone:focus-within { outline: 3px solid rgba(34, 98, 183, 0.55); outline-offset: 2px; }
+#joynPopup .joyn-popup__phone input:focus-visible { outline: none; }
+
+#joynPopup .joyn-popup__submit { display: block; width: 100%; margin-top: 18px; padding: 14px; font-size: 15px; }
+#joynPopup .joyn-popup__submit:disabled { opacity: 0.65; cursor: wait; }
+#joynPopup .joyn-popup__error { margin: 10px 0 0; color: #b3261e; font-weight: 600; text-align: center; }
+#joynPopup .joyn-popup__form-note { margin: 10px 0 0; color: var(--joyn-grey); font-size: 12px; text-align: center; }
+#joynPopup .joyn-popup__success { padding: 40px 10px; text-align: center; outline: none; }
+#joynPopup .joyn-popup__success p { margin: 8px 0 0; font-size: 16px; }
+
+/* Tablet portrait: one centred column */
+@media (min-width: 600px) and (max-width: 859px) {
+  #joynPopup { max-width: 640px; }
+  #joynPopup .joyn-popup__header { padding: 12px 20px 12px 28px; }
+  #joynPopup .joyn-popup__logo { height: 36px; }
+  #joynPopup .joyn-popup__body { gap: 20px; padding: 28px 28px 32px; }
+  #joynPopup .joyn-popup__title { font-size: 46px; }
+  #joynPopup .joyn-popup__tagline { font-size: 16px; }
+  #joynPopup .joyn-popup__offer { padding: 16px 26px 16px 22px; }
+  #joynPopup .joyn-popup__offer .joyn-popup__offer-title { font-size: 20px; }
+  #joynPopup .joyn-popup__printer { width: 104px; }
+  #joynPopup .joyn-popup__card { padding: 26px; }
+  #joynPopup .joyn-popup__form-title { font-size: 26px; }
+  #joynPopup .joyn-popup__grid { gap: 18px 14px; }
+}
+
+/* Tablet landscape and desktop: two columns */
+@media (min-width: 860px) {
+  #joynPopup .joyn-popup__header { padding: 10px 20px 10px 36px; }
+  #joynPopup .joyn-popup__logo { height: 36px; }
+  #joynPopup .joyn-popup__body {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding: 28px 36px 32px;
+  }
+  #joynPopup .joyn-popup__title { font-size: 46px; line-height: 1.12; }
+  #joynPopup .joyn-popup__tagline { margin-bottom: 20px; font-size: 15px; }
+  #joynPopup .joyn-popup__offer { padding: 18px 26px; }
+  #joynPopup .joyn-popup__offer-text { flex: 1; text-align: center; }
+  #joynPopup .joyn-popup__offer .joyn-popup__offer-title { font-size: 18px; }
+  #joynPopup .joyn-popup__offer .joyn-popup__offer-line { margin: 10px 0; }
+  #joynPopup .joyn-popup__printer { width: 108px; }
+  #joynPopup .joyn-popup__card { padding: 24px 26px; }
+  #joynPopup .joyn-popup__form-title { font-size: 25px; }
+  #joynPopup .joyn-popup__field input,
+  #joynPopup .joyn-popup__field select { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #joynPopup[open] { animation: none; }
+}
+
+/* Tablet landscape: tighter two columns */
+@media (min-width: 860px) and (max-width: 1099px) {
+  #joynPopup .joyn-popup__body { gap: 28px; padding: 26px 24px 28px; }
+  #joynPopup .joyn-popup__header { padding-left: 24px; }
+  #joynPopup .joyn-popup__title { font-size: 40px; }
+  #joynPopup .joyn-popup__offer { padding: 16px 18px; }
+  #joynPopup .joyn-popup__printer { width: 96px; }
+}
+
+/* Phones and tablet portrait */
+@media (max-width: 859px) {
+  #joynPopup .joyn-popup__field select {
+    padding: 0 24px 0 9px;
+    background-position: right 9px center;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Small phones (360-400px): same two-column form, tighter spacing */
+@media (max-width: 400px) {
+  #joynPopup { width: calc(100% - 12px); }
+  #joynPopup .joyn-popup__header { padding-left: 14px; }
+  #joynPopup .joyn-popup__logo { height: 28px; }
+  #joynPopup .joyn-popup__header-button { padding: 10px; font-size: 12px; white-space: nowrap; }
+  #joynPopup .joyn-popup__body { padding: 18px 10px 20px; }
+  #joynPopup .joyn-popup__title { font-size: 33px; }
+  #joynPopup .joyn-popup__card { padding: 16px 12px; }
+  #joynPopup .joyn-popup__grid { gap: 14px 8px; }
+  #joynPopup .joyn-popup__field select {
+    padding: 0 20px 0 8px;
+    background-position: right 6px center;
+    background-size: 10px;
+    letter-spacing: -0.045em;
+  }
+}
+
+/* Very narrow phones: one field per row */
+@media (max-width: 349px) {
+  #joynPopup .joyn-popup__grid { grid-template-columns: minmax(0, 1fr); }
+}
