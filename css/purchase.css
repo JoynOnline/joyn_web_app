@@ -1798,6 +1798,25 @@
    background: #fff
 }
 
+.pu-sug-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.pu-sug-head > span {
+  color: var(--ink2);
+  font-weight: 600;
+}
+
+
 .pu-sug[hidden] {
    display: none
 }
