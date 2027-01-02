@@ -212,8 +212,16 @@
     const opt = (v, l, sub) => `<button type="button" class="ita-tp ${cur === v ? 'on' : ''}" data-seg="${k}:${v}" ${d}><b>${l}</b><small>${sub}</small></button>`;
     const chip = l => `<button type="button" class="ita-tc ${FM.v.taxRateLabel === l ? 'on' : ''}" data-taxl="${esc(l)}" ${dis('taxRateLabel')}>${esc(l.replace(/^(I?GST)@/, '').replace(/%$/, '%'))}</button>`;
     return `<div class="ita-taxbox"><div class="ita-lbl">Tax type</div><div class="ita-tps" role="group" aria-label="Tax type">${opt('inclusive', 'Inclusive of Tax', 'Tax is already in the price')}${opt('exclusive', 'Exclusive of Tax', 'Tax will be added on top')}</div>
- <div class="ita-lbl">Tax Rate</div><div class="ita-tgp"><span>GST</span><div>${GSTS.map(x => chip('GST@' + x + '%')).join('')}</div></div><div class="ita-tgp"><span>IGST</span><div>${GSTS.map(x => chip('IGST@' + x + '%')).join('')}</div></div><div class="ita-tgp"><span>Other</span><div>${chip('Exempted')}${chip('None')}</div></div></div>`
+ <div class="ita-lbl">Tax Rate</div><div class="ita-tgp"><span>GST</span><div>${GSTS.map(x => chip('GST@' + x + '%')).join('')}</div></div><div class="ita-tgp"><span>IGST</span><div>${GSTS.map(x => chip('IGST@' + x + '%')).join('')}</div></div><div class="ita-tgp"><span>Other</span><div>${chip('Exempted')}${chip('None')}</div></div><div id="ita-taxsum">${taxSumHtml()}</div></div>`
   }
+  /* ---- live tax breakdown (same maths as the app): Base Price | Tax Added/Included | Final Price ---- */
+  const fmtRate = r => (r % 1 ? String(r) : r.toFixed(1)) + '%';
+  function taxSumHtml() {
+    const sell = FM.pt === 'selling', p = n0(FM.v[sell ? 'sellingPrice' : 'purchasePrice']), type = FM.v[sell ? 'saleTaxType' : 'purTaxType'], rate = taxPct(FM.v.taxRateLabel);
+    const c = calc(p, type === 'inclusive' ? 'withTax' : 'withoutTax', rate, 0, 'percentage');
+    return `<div class="ita-taxsum"><div><span>Base Price</span><b>${m2(c.base)}</b></div><div><span>${type === 'inclusive' ? 'Tax Included' : 'Tax Added'} (${fmtRate(rate)})</span><b>${m2(c.tax)}</b></div><div class="fin"><span>Final Price</span><b>${m2(c.total)}</b></div></div>`
+  }
+  const paintTaxSum = () => { const e = $('#ita-taxsum'); if (e) e.innerHTML = taxSumHtml() };
   function priceHtml() {
     const sell = FM.pt === 'selling', k = sell ? 'sellingPrice' : 'purchasePrice', tk = sell ? 'saleTaxOn' : 'purTaxOn', on = !!FM.v[tk];
     return `<div class="ita-seg2" role="tablist"><button type="button" role="tab" aria-selected="${!sell}" class="${sell ? '' : 'on'}" data-ptab="buying">${ic('arrow-down')}Buying</button><button type="button" role="tab" aria-selected="${sell}" class="${sell ? 'on' : ''}" data-ptab="selling">${ic('arrow-up')}Selling</button></div>
@@ -675,6 +683,7 @@
           paintBc();
         }
         if (k === "barcode") paintBcp();
+        if (k === "sellingPrice" || k === "purchasePrice") paintTaxSum();
         paintPv();
       }
     });
