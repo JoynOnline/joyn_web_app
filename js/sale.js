@@ -130,11 +130,13 @@
     busy: {},
   };
   let FORM = null;
+  let resumeAddItem = false;
   const reset = () => {
     D.orders = D.norm = D.items = D.parties = D.next = null;
     D.err = {};
     D.busy = {};
     FORM = null;
+    resumeAddItem = false;
   };
   Live.onReset(reset);
   const SRC = {
@@ -464,20 +466,12 @@
     return `<div class="lin pu-lin"><button type="button" class="pu-lmain" data-sa="item-edit:${i}" aria-label="Edit ${esc(l.name)}"><span class="r1"><span><b>${esc(l.name)}</b>${l.oneTime ? '<em class="pu-ot">One-time</em>' : ""}<br><small class="mut">${esc(l.qty)} ${esc(l.unit || "")} × ${R(l.price)}${dt}${+l.rate ? ` · GST ${esc(l.rate)}%` : ""}${st != null ? ` · in stock ${esc(st)}` : ""}${over ? ' · <b style="color:var(--red)">exceeds stock</b>' : ""}</small></span><span id="pu-la${i}">${R(x.total)}</span></span>
  <small class="mut" id="pu-lt${i}">Taxable ${R(x.taxable)} · GST ${R(x.tax)}</small></button><button type="button" class="ib sm pu-rm" data-sa="rm:${i}" aria-label="Remove ${esc(l.name)}">${ic("trash-2")}</button></div>`;
   }
-  function quickItems() {
-    const seen = new Map();
-    (D.norm || []).forEach((o) =>
-      o.lines.forEach((l) => {
-        if (l.itemId && !l.oneTime)
-          seen.set(l.itemId, (seen.get(l.itemId) || 0) + 1);
-      }),
+    function quickItems() {
+    return [...(D.items || [])].sort((a, b) =>
+      (a.name || "").localeCompare(b.name || ""),
     );
-    return [...seen.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .map(([id]) => (D.items || []).find((i) => String(i.id) === String(id)))
-      .filter(Boolean)
-      .slice(0, 6);
   }
+  
   const set = (id, v) => {
     const e = $id(id);
     if (e) e.textContent = v;
@@ -917,8 +911,10 @@
     const d = dlg(
       `<form novalidate class="pu-ai"><header class="pu-aih"><span class="pu-oi dk">${ic("package-plus")}</span><div><h3>${edit ? "Edit Item" : "Add Item"}</h3><small class="mut">Fill in the item details</small></div><button type="button" class="ib sm" data-x aria-label="Close">${ic("x")}</button></header>
  <div class="fb pu-aib">
- <div class="pu-aisw"><span class="pu-oi sm">${ic("zap")}</span><div><b>One Time Item</b><small class="mut" id="ai-ots">Quick one-off entry</small></div><button type="button" class="pu-sw2" id="ai-ot" role="switch" aria-checked="false" aria-label="One time item"><i></i></button></div>
- <label class="lab req" for="ai-n">Item Name</label><div class="pu-ainw"><div class="pu-ain"><span class="pu-aiic">${ic("archive")}</span><input id="ai-n" autocomplete="off" maxlength="150" placeholder="Type to search or scan…"></div><button type="button" class="ib" id="ai-scan" aria-label="Scan item barcode">${ic("scan-barcode")}</button></div><div class="pu-sug" id="ai-sug" hidden></div>
+
+ <div class="pu-aisw-row"><div class="pu-aisw"><span class="pu-oi sm">${ic('zap')}</span><div><b>One Time Item</b><small class="mut" id="ai-ots">Quick one-off entry</small></div><button type="button" class="pu-sw2" id="ai-ot" role="switch" aria-checked="false" aria-label="One time item"><i></i></button></div></div>
+ <label class="lab req" for="ai-n">Item Name</label><div class="pu-ainw"><div class="pu-ain"><span class="pu-aiic">${ic('archive')}</span><input id="ai-n" autocomplete="off" maxlength="150" placeholder="Type to search or scan…"></div><button type="button" class="ib" id="ai-scan" aria-label="Scan item barcode">${ic('scan-barcode')}</button></div><div class="pu-sug" id="ai-sug" hidden></div>
+
  <div id="ai-oo" hidden><label class="lab req" for="ai-op">Price</label><div class="pu-ain"><span class="pu-aiic">${CUR}</span><input id="ai-op" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00"></div></div>
  <div id="ai-full">
  <div class="pu-ai2"><div><label class="lab req" for="ai-q">Quantity</label><div class="pu-ain"><span>#</span><input id="ai-q" type="number" step="1" min="1" inputmode="numeric"></div></div><div><label class="lab" for="ai-u">Unit</label><select id="ai-u" class="inp"><option value="">Select Unit</option>${units.map((u) => `<option ${u === S.unit ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div></div>
@@ -1039,25 +1035,23 @@
         return;
       }
       const v = n.value.trim().toLowerCase();
-      if (!v) {
-        sug.hidden = true;
-        return;
-      }
       const a = items
         .filter((i) =>
           (i.name + " " + (i.itemCode || "") + " " + (i.barcode || ""))
             .toLowerCase()
             .includes(v),
-        )
-        .slice(0, 6);
-      sug.innerHTML = a.length
-        ? a
-            .map(
-              (i) =>
-                `<button type="button" class="pu-opt" data-aiid="${esc(i.id)}"><span><b>${esc(i.name)}</b><br><small class="mut">stock ${esc(i.stockQuantity ?? i.stock ?? "?")} ${esc(i.unit || "")} · ${R(i.salePrice)} · GST ${esc(gstOf(i))}%</small></span></button>`,
-            )
-            .join("")
-        : `<p class="mut pu-hint">No matching item in your inventory.${""} Turn on “One Time Item” for a one-off entry.</p>`;
+        );
+
+            sug.innerHTML =
+        `<div class="pu-sug-head"><span>Saved Items</span><button type="button" class="b" data-sa="newitem">${ic("plus")}New Item</button></div>` +
+        (a.length
+          ? a
+              .map(
+                (i) =>
+                  `<button type="button" class="pu-opt" data-aiid="${esc(i.id)}"><span><b>${esc(i.name)}</b><br><small class="mut">stock ${esc(i.stockQuantity ?? i.stock ?? "?")} ${esc(i.unit || "")} · ${R(i.salePrice)} · GST ${esc(gstOf(i))}%</small></span></button>`,
+              )
+              .join("")
+          : `<p class="mut pu-hint">No matching item in your inventory.${""} Turn on “One Time Item” for a one-off entry.</p>`);
       sug.hidden = false;
       A.icons();
     };
@@ -1103,6 +1097,7 @@
       S.rate = +gs.value;
       calc();
     });
+    n.addEventListener("focus", showSug);
     n.addEventListener("input", () => {
       S.name = n.value;
       if (S.itemId) {
@@ -1515,6 +1510,12 @@
     },
     items: () => aiDlg(-1),
     "item-edit": (i) => aiDlg(+i),
+    "newitem": () => {
+  resumeAddItem = true;
+  window.JoynItemReturnPath = "/sales/new";
+  closeDlgs();
+  go("/items/new");
+},
     "item-add": (id) => {
       if (addItem(id, 1)) toast("Item added");
     },
@@ -1696,6 +1697,27 @@
       FORM.dirty = true;
       paint("more");
     }
+  });
+    A.after.push((path) => {
+    if (path !== "/sales/new" || !resumeAddItem) return;
+
+    resumeAddItem = false;
+    window.JoynItemReturnPath = "";
+
+    const epoch = Api.epoch();
+    SRC.items()
+      .then((data) => {
+        if (epoch !== Api.epoch()) return;
+
+        D.items = rowsOf(data, KEY.items);
+
+        if (FORM && location.hash === "#/sales/new") {
+          aiDlg(-1);
+        }
+      })
+      .catch((error) => {
+        if (error.kind !== "stale") toast(apiMsg(error), 1);
+      });
   });
   window.JoynSaleForm = {
     render: (mode, id) => formPage(mode, id),

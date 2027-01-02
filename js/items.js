@@ -4,9 +4,7 @@
    Talks to the backend only through JoynApi.request (contract.js). Nothing here is mocked.
    Backend-pending pieces are marked PENDING and described in docs/ITEMS-BACKEND-REQUIREMENTS.md.
    ========================================================================== */
-(() => {
-  'use strict';
-  const C = window.JOYN || {}, V11 = () => !!C.BACKEND_V11;
+(() => {'use strict';const C = window.JOYN || {}, V11 = () => !!C.BACKEND_V11;
   let K = null, A = null, Api = null;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const GSTS = ['0', '0.25', '3', '5', '12', '18', '28', '40'];
@@ -427,9 +425,11 @@
             ),
           600,
         );
-      const back = edit ? "/items/" + FM.id : "/items";
-      FM = null;
-      A.go(back);
+      const returnPath = !edit ? (window.JoynItemReturnPath || "") : "";
+if (!edit) window.JoynItemReturnPath = "";
+const back = edit ? "/items/" + FM.id : returnPath || "/items";
+FM = null;
+A.go(back);
     } catch (x) {
       FM.busy = false;
       FM.err = K.apiMsg(x);
@@ -616,9 +616,12 @@
             paintList();
           },
           cancel: () => {
-            const back = FM && FM.id ? "/items/" + FM.id : "/items";
-            FM = null;
-            A.go(back);
+            const isEdit = !!(FM && FM.id);
+const returnPath = !isEdit ? (window.JoynItemReturnPath || "") : "";
+if (!isEdit) window.JoynItemReturnPath = "";
+const back = isEdit ? "/items/" + FM.id : returnPath || "/items";
+FM = null;
+A.go(back);
           },
           save,
           gen: genBarcode,
