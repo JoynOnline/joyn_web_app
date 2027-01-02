@@ -16,13 +16,18 @@ const mask=d=>d.length===10?`+91 ${d.slice(0,2)}•••••${d.slice(-3)}`:'
 const keep=e=>({status:e.status,retryAfter:e.retryAfter,data:e.data}); /* copy ONLY transport details; never the original 'kind' */
 function map(e,ctx){ /* translate transport errors into auth-specific kinds without leaking server text */
  if(!(e instanceof E))return e;const m=e.message||'';
- if(['rate_limit','server','network','timeout'].includes(e.kind))return e;
- if(ctx==='verify'){if(/expire/i.test(m))return new E('expired',m,keep(e));if(/used/i.test(m))return new E('used',m,keep(e));return new E('invalid_otp',m,keep(e))}
+ if(['rate_limit','network','timeout'].includes(e.kind))return e;
  if(ctx==='send')return new E('send_failed',m,keep(e));
+ if(e.kind==='server')return e;
+ if(ctx==='verify'){if(/expire/i.test(m))return new E('expired',m,keep(e));if(/used/i.test(m))return new E('used',m,keep(e));return new E('invalid_otp',m,keep(e))}
  if(ctx==='google')return new E(e.status===404||e.status===403?'google_denied':'google_failed',m,keep(e)); /* deliberately generic: never reveal whether a number is registered */
  return e}
 async function sendOtp(phone){const p=normalizePhone(phone);if(!p)throw new E('validation','Invalid phone');
- try{await Api.request('/auth/send-otp',{method:'POST',body:{phoneNumber:p},auth:false,business:false});return{}}catch(e){throw map(e,'send')}}
+ let response;
+ try{response=await Api.request('/auth/send-otp',{method:'POST',body:{phoneNumber:p},auth:false,business:false})}
+ catch(e){throw map(e,'send')}
+ if(response?.success!==true)throw new E('send_failed','OTP request not confirmed');
+ return{}}
 async function verifyOtp(phone,otp){const p=normalizePhone(phone);if(!p||!/^\d{4,8}$/.test(String(otp)))throw new E('validation','Invalid input');
  let d;try{d=await Api.request('/auth/verify-otp',{method:'POST',body:{phoneNumber:p,otp:String(otp)},auth:false,business:false})}catch(e){throw map(e,'verify')}
  return start(d,'verify-otp')}
@@ -50,7 +55,7 @@ session.expired=false;
 async function logout(){Api.clearSession()} /* no server-side logout is documented: the token stays valid until it expires on the server */
 const T={network:'Could not reach the server. Check your connection and try again.',timeout:'The server took too long to respond. Please try again.',server:'Something went wrong on our side. Please try again in a moment.',
  rate_limit:'Too many attempts. Please wait before trying again.',invalid_otp:'That code is incorrect. Check it and try again.',expired:'That code has expired. Request a new one.',used:'That code was already used. Request a new one.',
- send_failed:'We could not send a code to this number. Check the number and try again.',contract:'The server replied in an unexpected way. Please contact support.',validation:'Please check the details and try again.',
+ send_failed:'We could not send the OTP. Please try again.',contract:'The server replied in an unexpected way. Please contact support.',validation:'Please check the details and try again.',
  google_failed:'We couldn\'t sign you in with Google. Please try again, or use your mobile number.',google_denied:'This Google account can\'t be used to sign in. Please use your mobile number.',http:'Something went wrong. Please try again.'};
 function userMessage(e){if(!e||!e.kind)return T.http;if(e.kind==='rate_limit'&&e.retryAfter)return`Too many attempts. Try again in ${Math.ceil(e.retryAfter)}s.`;return T[e.kind]||T.http}
 const gateMessage=g=>({net:'Could not reach the Joyn server. Check your connection and try again.',server:'The Joyn server returned an error. Please try again.',contract:'Your session is incomplete. Please sign in again.'}[g]||'Please sign in.');
