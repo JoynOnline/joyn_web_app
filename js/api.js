@@ -5,7 +5,7 @@
    - x-business-id: <active business UUID> on every business-scoped request (never on public/auth calls).
    - 401  -> session cleared, user sent to login.  403 -> access-denied handling + business-list refresh.
    - Business switch bumps an "epoch": responses that arrive for a previous business are discarded (never rendered).
-   - Token storage: sessionStorage by default (cleared when the tab closes). Bearer tokens in browser storage are readable by
+   - Token storage: localStorage for persistent web sign-in. Bearer tokens in browser storage are readable by
      any script on the origin (XSS risk); the safer design is an HttpOnly cookie issued by the API. Tokens are never put in URLs or logged.
    ========================================================================== */
 (()=>{'use strict';
@@ -13,6 +13,21 @@ const C=window.JOYN||{},BASE=(C.API_BASE_URL||'https://api.joynonline.in/api/v1'
 const K={tok:'joyn:tok',user:'joyn:user',biz:'joyn:biz'};
 const store=()=>{try{return C.TOKEN_STORAGE==='local'?localStorage:sessionStorage}catch(e){return null}};
 const rd=k=>{try{return store().getItem(k)}catch(e){return null}},wr=(k,v)=>{try{v==null?store().removeItem(k):store().setItem(k,v)}catch(e){}};
+// Preserve an existing tab session when switching to persistent storage.
+if(C.TOKEN_STORAGE==='local'){
+ try{
+  const previousToken=sessionStorage.getItem(K.tok);
+  if(previousToken&&!localStorage.getItem(K.tok)){
+   for(const key of [K.user,K.biz]){
+    const value=sessionStorage.getItem(key);
+    if(value===null)localStorage.removeItem(key);
+    else localStorage.setItem(key,value);
+   }
+   localStorage.setItem(K.tok,previousToken);
+   for(const key of Object.values(K))sessionStorage.removeItem(key);
+  }
+ }catch(e){}
+}
 let token=rd(K.tok),bizId=rd(K.biz),epoch=0;const hooks={authLost:()=>{},forbidden:()=>{}};const inflight=new Map();
 /* GA4 user_id through Google Tag Manager (container GTM-M38NC33N, Data Layer Variable "user_id").
    The value is ONLY the backend account id (user.id). Never phone, email, Firebase UID or business id.
