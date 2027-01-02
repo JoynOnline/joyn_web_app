@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "description": "Info (ⓘ) popup text for labels in the app. Each page lists the form it applies to (route is a regex on the hash path), and each label lists the text shown in its popup. 'match' lists extra label texts the app may render for the same field.",
+  "pages": [
+    {
+      "page": "ADD Sales",
+      "route": "^/sales/(new|[^/]+/edit)$",
+      "labels": [
+        {
+          "label": "Customer",
+          "match": [],
+          "info": "Who you are selling to, e.g. Meena Sharma or Gupta Traders."
+        },
+        {
+          "label": "Quick Add",
+          "match": [],
+          "info": "Quickly add newly created items to this sale, e.g. a new saree or shirt."
+        },
+        {
+          "label": "Rate",
+          "match": ["Rate (Price/Unit)"],
+          "info": "The selling price for one unit, e.g. ₹500 per piece or ₹100 per metre." 
+           }
+      ]
+    },
+    {
+      "page": "ADD Purchase",
+      "route": "^/purchases/(new|[^/]+/edit)$",
+      "labels": [
+        {
+          "label": "Party",
+          "match": ["Party Name"],
+          "info": "The supplier you are buying from. Pick one of your saved parties, or add a new one first in Parties. For a one-time purchase, type the supplier name instead."
+        },
+        {
+          "label": "Due Date",
+          "match": [],
+          "info": "The date by which you plan to pay this supplier bill. Leave it blank if there is no fixed due date."
+        },
+        {
+          "label": "Quick Add",
+          "match": [],
+          "info": "Items you buy often, saved for one-tap adding. Tap an item to add it to this purchase at its saved price, without searching."
+        },
+        {
+          "label": "Paid",
+          "match": [],
+          "info": "The amount you have already paid the supplier for this purchase, e.g. ₹2,000."
+        }
+      ]
+    },
+    {
+      "page": "Add new Party",
+      "route": "^/parties/(new|[^/]+/edit)$",
+      "labels": [
+        {
+          "label": "Party Type",
+          "match": ["Type"],
+          "info": "Choose whether this party buys from you, sells to you, or both, e.g. customer or supplier."        },
+        {
+          "label": "Priority Level",
+          "match": ["Priority", "part Level", "Party Level"],
+          "info":"Set this party’s priority for your business: High, Medium or Low."        },
+        {
+          "label": "Opening Balance",
+          "match": ["Opening balance"],
+          "info": "The amount already owed when you start keeping records here, e.g. ₹5,000 to receive or ₹2,000 to pay."        },
+        {
+          "label": "As of Date",
+          "match": ["As of date"],
+          "info": "The date your opening balance applies to, e.g. 1 January 2027."        },
+        {
+          "label": "Category",
+          "match": [],
+          "info": "A group for organising your customers or suppliers, e.g. regular customers or fabric suppliers."        },
+        {
+          "label": "Billing Address",
+          "match": ["Billing address"],
+          "info": "The address to show on bills for this party, e.g. Shop 12, Karol Bagh, Delhi."        },
+        {
+          "label": "Place of Supply",
+          "match": ["Place of supply"],
+          "info": "The state where goods or services are supplied for GST, e.g. Delhi or Haryana."        }
+      ]
+    },
+    {
+      "page": "Add Item",
+      "route": "^/items/(new|[^/]+/edit)$",
+      "labels": [
+        {
+          "label": "Item Name",
+          "match": ["Name"],
+          "info": "The name used to identify this product or service, e.g. Banarasi Silk Saree or Alteration Service."        },
+        {
+          "label": "SKU",
+          "match": [],
+          "info":"Your own unique code for this item, e.g. SAR-001 or SHIRT-BLU-M."        },
+        {
+          "label": "Unit",
+          "match": [],
+          "info":"How you count or measure this item, e.g. pieces, metres or kilograms."        },
+        {
+          "label": "Item Category",
+          "match": ["Category"],
+          "info": "A group for similar items, e.g. sarees or shirts."        },
+        {
+          "label": "HSN / SAC Code",
+          "match": ["HSN / SAC", "HSN/SAC", "HSN / SAC code"],
+          "info": "The GST classification code for your goods (HSN) or services (SAC), e.g. sarees use HSN and tailoring uses SAC."        },
+        {
+          "label": "Location",
+          "match": [],
+          "info": "Where this item is kept, e.g. Front Shop or Karol Bagh Godown 1."        },
+        {
+          "label": "Rate",
+          "match": ["Rate (Price/Unit)"],
+          "info": "The price per unit for this item. It is the price used on the sale or purchase line, before tax."
+        },
+        {
+          "label": "Pricing",
+          "match": [],
+          "info": "The buying and selling prices for this item, e.g. buy at ₹400 and sell at ₹500 per piece."        },
+        {
+          "label": "Barcode",
+          "match": [],
+          "info": "A scannable code used to identify the item, e.g. the code on its packet or a printed label."        },
+        {
+          "label": "QR Code",
+          "match": ["Qr Code"],
+          "info": "A square code you can scan to identify the item, e.g. a QR label on a saree packet."        }
+      ]
+    },
+    {
+      "page": "Barcodes & QR",
+      "route": "^/barcodes$",
+      "labels": [
+        {
+          "label": "Item",
+          "match": [],
+          "info": "The product you want to create a label for, e.g. Banarasi Silk Saree."        },
+        {
+          "label": "Code type",
+          "match": ["Barcode Type"],
+          "info": "Choose the format to print, e.g. a barcode or a QR code."        },
+        {
+          "label": "Value to encode",
+          "match": ["Barcode Value", "QR Data (URL / Text)", "QR Code Value"],
+          "info": "The text or number stored inside the code, e.g. SAR-001 or 8901234567890."        }
+      ]
+    }
+  ]
+}
