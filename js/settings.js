@@ -51,6 +51,7 @@ const ini=n=>(String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').joi
 const HUES=['#c8202b','#1c1917','#d97706','#2563eb','#16a34a','#7c3aed','#0891b2'];const hue=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))>>>0;return HUES[h%HUES.length]};
 const safeImg=u=>{u=String(u||'');return(/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)||/^https?:\/\/[^\s"'<>]+$/.test(u))?u:''};
 const hex=v=>/^#[0-9a-fA-F]{6}$/.test(String(v||''))?String(v):'';
+const memberAvatar=(member,cls='')=>`<span class="st-av ${cls}">${JoynAvatars.person(member)}</span>`;
 const avatar=(name,img,cls='')=>{const u=safeImg(img);return u?`<span class="st-av ${cls}"><img src="${esc(u)}" alt=""></span>`:`<span class="st-av ${cls}" style="background:${hue(name)}" aria-hidden="true">${esc(ini(name))}</span>`};
 const has=k=>Live.has(k),isAdmin=()=>has('accessAdmin');
 const roleLabel=()=>Live.isOwner()?'Owner':((Live.current()&&Live.current().userRole)||'Staff');
@@ -258,7 +259,7 @@ function teamPage(entering,memberId){if(!isAdmin())return page('Team',``,denied(
    sub=`${m.length} team member${m.length===1?'':'s'}`;
    tiles=tile('users-round','Team Members',m.length)+tile('circle-check','Active',act)+tile('circle-off','Not Active',m.length-act);
    inner=`<div class="note">Add staff and assign roles to manage access. Deactivating a member blocks their access to this business immediately (enforced by the server).</div>
-   ${m.length?`<div class="st-list">${m.map(x=>`<div class="card st-mem ${x.isActive?'':'off'}"><button class="st-mm" data-st="member:${esc(x.id)}" aria-label="View ${esc(x.name)}">${avatar(x.name,x.photoPath)}<span class="st-mt"><b>${esc(x.name)}</b><small>${esc(x.phone||'')}${x.email?' · '+esc(x.email):''}</small><span class="st-mr"><span class="chip">${esc(x.roleName||'Staff')}</span> ${x.isActive?seeIt('g','Active'):seeIt('r','Not Active')}</span></span></button>
+   ${m.length?`<div class="st-list">${m.map(x=>`<div class="card st-mem ${x.isActive?'':'off'}"><button class="st-mm" data-st="member:${esc(x.id)}" aria-label="View ${esc(x.name)}">${memberAvatar(x)}<span class="st-mt"><b>${esc(x.name)}</b><small>${esc(x.phone||'')}${x.email?' · '+esc(x.email):''}</small><span class="st-mr"><span class="chip">${esc(x.roleName||'Staff')}</span> ${x.isActive?seeIt('g','Active'):seeIt('r','Not Active')}</span></span></button>
     <div class="st-ma"><button class="b sm" data-st="memedit:${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${ic('pencil')}Edit</button><button class="b sm" data-st="memtoggle:${esc(x.id)}">${x.isActive?'Deactivate':'Activate'}</button><button class="b sm" data-st="memdel:${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('trash-2')}</button></div></div>`).join('')}</div>`:`<div class="card">${emptyS('users','No Team Members Yet','Add staff and assign roles to manage access.')}</div>`}`}}
  else{
   if(R.err&&!R.ok)inner=errBox('roles','roles');else if(!R.ok)inner=loadingBox;else{
@@ -306,7 +307,7 @@ function memberPage(entering,id){ensure('team',entering);ensure('roles',false);c
  return page(esc(m.name),`<button class="b sm" data-st="memedit:${esc(m.id)}">${ic('pencil')}Edit</button><button class="b sm" data-st="memtoggle:${esc(m.id)}">${m.isActive?'Deactivate':'Activate'}</button><button class="b sm" data-st="memdel:${esc(m.id)}">${ic('trash-2')}Remove</button>`,
   `<section class="card st-sec">${ih('contact','Details')}<div class="kvs st-kv"><div class="kv"><span>Mobile</span><b>${esc(m.phone||'—')}</b></div><div class="kv"><span>Email</span><b>${esc(m.email||'—')}</b></div><div class="kv"><span>Last Login</span><b>${esc(fdt(m.lastLoginTime))}</b></div><div class="kv"><span>Added on</span><b>${esc(fday(m.createdAt))}</b></div></div></section>
   <section class="card st-sec">${ih('shield-check','Access')}<div class="st-pc">${permChips(m.permissions)}</div></section>
-  <h2 class="st-gh">Activity Log</h2>${periodBar()}${logList(k)}`,'/settings/team',{lead:avatar(m.name,m.photoPath,'lg'),sub:`${esc(m.roleName||'Staff')} · ${m.isActive?'Active':'Not Active'}`})}
+  <h2 class="st-gh">Activity Log</h2>${periodBar()}${logList(k)}`,'/settings/team',{lead:memberAvatar(m,'lg'),sub:`${esc(m.roleName||'Staff')} · ${m.isActive?'Active':'Not Active'}`})}
 
 /* ================================================================== CLOUD BACKUP */
 const bk=b=>({id:b.id,name:b.backup_name||b.backupName||'Backup',type:String(b.backup_type||b.backupType||'MANUAL').toUpperCase(),size:b.file_size_bytes??b.fileSizeBytes,count:b.record_count??b.recordCount,device:b.device_name||b.deviceName||'',at:b.created_at||b.createdAt});

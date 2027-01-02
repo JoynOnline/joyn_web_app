@@ -550,6 +550,7 @@
           ],
         ],
         cards: a.map((x) => ({
+          partyId: x.partyId,
           n: x.party || "Cash Sale",
           d: x.date,
           tag: "SALE #" + x.no,
@@ -631,6 +632,7 @@
           ["Total Purchase", T],
         ],
         cards: a.map((x) => ({
+          partyId: x.partyId,
           n: x.party || "—",
           d: x.date,
           tag: "PURCHASE #" + x.no,
@@ -748,6 +750,7 @@
           ["Expenses", tot("Expense")],
         ],
         cards: a.map((x) => ({
+          partyId: x.partyId,
           n: x.party || x.k,
           d: x.date,
           k: x.k,
@@ -827,6 +830,7 @@
         pn = (d.party && d.party.name) || p0.name;
       return {
         stmt: {
+          party: p0,
           name: pn,
           type: p0.partyType || "",
           phone: p0.contactNumber || "",
@@ -1519,6 +1523,7 @@
           ],
         ],
         cards: a.map((x) => ({
+          partyId: x.partyId,
           n: x.party || "—",
           d: x.date,
           tag: (x.k === "Sale" ? "SALE" : "PURCHASE") + " ORDER #" + x.no,
@@ -2063,6 +2068,7 @@
       bills = srch(
         d.bills.map((b) => ({
           inv: b.invoiceNo,
+          partyId: b.partyId,
           p: b.partyName || "—",
           d: day(b.date),
           sale: num(b.saleAmount),
@@ -2768,10 +2774,18 @@
   const emptyCard = (i, t, d) =>
     `<div class="rp-empty"><span class="rp-eic">${ic(i)}</span><h3>${esc(t)}</h3><p>${esc(d || "")}</p></div>`;
   const BADGE = { Paid: "rp-g", Partial: "rp-o", Unpaid: "rp-r" };
+  function reportAvatar(name, id) {
+    if (!name || name === "—" || name === "Cash Sale") return ic("user");
+    const cached = CACHE.get(Api.businessId() + "|/parties");
+    const matches = p => String(p.id) === String(id);
+    const party = id && (LM.core.rows("parties").find(matches) ||
+      rowsOf(cached?.res, "parties").find(matches));
+    return JoynAvatars.person(party || { name });
+  }
   const cardsHtml = (a) =>
     `<div class="rp-cards">${a
       .map((c) => {
-        const inner = `<div class="rp-ch"><span class="rp-av">${esc((String(c.n || "?").trim()[0] || "?").toUpperCase())}</span><span class="rp-cm"><b>${esc(c.n || "—")}</b><small>${c.d ? esc(fdU(c.d)) : ""}${c.tag ? ` <i>•</i> <u>${esc(c.tag)}</u>` : ""}</small></span><span class="rp-cr"><b>${M(c.amt)}</b>${c.badge ? `<em class="rp-bd ${BADGE[c.badge] || "rp-n"}">${esc(c.badge)}</em>` : ""}</span></div>${c.foot ? `<div class="rp-cf">${c.foot.map((f) => `<span>${ic(f[0])}${esc(f[1])}: <b>${esc(String(f[2]))}</b></span>`).join("")}${c.act ? `<span class="rp-go">${ic("arrow-right")}</span>` : ""}</div>` : ""}`;
+        const inner = `<div class="rp-ch"><span class="rp-av">${reportAvatar(c.n, c.partyId)}</span><span class="rp-cm"><b>${esc(c.n || "—")}</b><small>${c.d ? esc(fdU(c.d)) : ""}${c.tag ? ` <i>•</i> <u>${esc(c.tag)}</u>` : ""}</small></span><span class="rp-cr"><b>${M(c.amt)}</b>${c.badge ? `<em class="rp-bd ${BADGE[c.badge] || "rp-n"}">${esc(c.badge)}</em>` : ""}</span></div>${c.foot ? `<div class="rp-cf">${c.foot.map((f) => `<span>${ic(f[0])}${esc(f[1])}: <b>${esc(String(f[2]))}</b></span>`).join("")}${c.act ? `<span class="rp-go">${ic("arrow-right")}</span>` : ""}</div>` : ""}`;
         return c.act
           ? `<button class="rp-card rp-cd" data-lm="${esc(c.act)}">${inner}</button>`
           : `<div class="rp-card rp-cd">${inner}</div>`;
@@ -2807,10 +2821,10 @@
   const pickerHtml = (a, total, s) =>
     `<div class="rp-sq">${ic("search")}<input type="search" data-rpf="q" value="${esc(s.q)}" placeholder="Search party by name or phone" aria-label="Search party"></div><p class="rp-hint">Select a party to view the statement (${total} part${total === 1 ? "y" : "ies"})</p>` +
     (a.length
-      ? `<div class="rp-cards">${a.map((p) => `<button class="rp-card rp-cd" data-lm="rep-party:${esc(p.id)}"><div class="rp-ch"><span class="rp-av ${String(p.partyType || "").toLowerCase() === "supplier" ? "rp-k-r" : "rp-k-g"}">${esc((String(p.name || "?").trim()[0] || "?").toUpperCase())}</span><span class="rp-cm"><b>${esc(p.name)}</b><small>${esc(p.partyType || "")}${p.contactNumber ? " <i>•</i> " + esc(p.contactNumber) : ""}</small></span><span class="rp-go">${ic("chevron-right")}</span></div></button>`).join("")}</div>`
+      ? `<div class="rp-cards">${a.map((p) => `<button class="rp-card rp-cd" data-lm="rep-party:${esc(p.id)}"><div class="rp-ch"><span class="rp-av ${String(p.partyType || "").toLowerCase() === "supplier" ? "rp-k-r" : "rp-k-g"}">${JoynAvatars.person(p)}</span><span class="rp-cm"><b>${esc(p.name)}</b><small>${esc(p.partyType || "")}${p.contactNumber ? " <i>•</i> " + esc(p.contactNumber) : ""}</small></span><span class="rp-go">${ic("chevron-right")}</span></div></button>`).join("")}</div>`
       : `<div class="rp-card rp-empty">${emptyS("search", "No party found", "Try another name or number.")}</div>`);
   const stmtHtml = (t) =>
-    `<div class="rp-card rp-pcard"><span class="rp-av ${String(t.type).toLowerCase() === "supplier" ? "rp-k-r" : "rp-k-g"}">${esc((String(t.name || "?").trim()[0] || "?").toUpperCase())}</span><span class="rp-cm"><b>${esc(t.name)}</b><small>${esc(t.type)}${t.phone ? " <i>•</i> " + esc(t.phone) : ""}</small></span></div><div class="rp-colhd rp-shd"><span>Entry</span><span>Debit / Credit</span><span>Balance</span></div>` +
+    `<div class="rp-card rp-pcard"><span class="rp-av ${String(t.type).toLowerCase() === "supplier" ? "rp-k-r" : "rp-k-g"}">${JoynAvatars.person(t.party)}</span><span class="rp-cm"><b>${esc(t.name)}</b><small>${esc(t.type)}${t.phone ? " <i>•</i> " + esc(t.phone) : ""}</small></span></div><div class="rp-colhd rp-shd"><span>Entry</span><span>Debit / Credit</span><span>Balance</span></div>` +
     (t.led.length
       ? `<div class="rp-card rp-cflist">${t.led.map((x) => `<div class="rp-cfrow rp-sr"><span><b>${esc(x.type || "—")}${x.voucherNo != null && x.voucherNo !== "" ? " #" + esc(x.voucherNo) : ""}</b><small>${esc(fdl(x.date))}</small></span><b class="${num(x.credit) > 0 ? "pos" : ""}">${num(x.credit) > 0 ? "−" + M(num(x.credit)) : num(x.debit) > 0 ? M(num(x.debit)) : "—"}</b><b class="bal">${M(num(x.balance))}</b></div>`).join("")}</div>`
       : emptyCard(
@@ -2872,7 +2886,7 @@
     `<div class="rp-cards">${a
       .map((c) => {
         const k = KIND[c.k] || "g",
-          inner = `<div class="rp-ch"><span class="rp-av rp-k-${k}">${esc((String(c.n || "?").trim()[0] || "?").toUpperCase())}</span><span class="rp-cm"><b>${esc(c.n || "—")}</b><small>${c.d ? esc(fdl(c.d).replace(", ", " ")) : ""} <em class="rp-tg rp-k-${k}">${esc(c.tagv2 || c.k)}</em></small></span><span class="rp-cr"><b>${M(c.amt)}</b>${c.badge ? `<em class="rp-bd ${BADGE[c.badge] || "rp-n"}">${esc(c.badge)}</em>` : ""}</span></div>`;
+          inner = `<div class="rp-ch"><span class="rp-av rp-k-${k}">${reportAvatar(c.n, c.partyId)}</span><span class="rp-cm"><b>${esc(c.n || "—")}</b><small>${c.d ? esc(fdl(c.d).replace(", ", " ")) : ""} <em class="rp-tg rp-k-${k}">${esc(c.tagv2 || c.k)}</em></small></span><span class="rp-cr"><b>${M(c.amt)}</b>${c.badge ? `<em class="rp-bd ${BADGE[c.badge] || "rp-n"}">${esc(c.badge)}</em>` : ""}</span></div>`;
         return c.act
           ? `<button class="rp-card rp-cd rp-v2c" data-lm="${esc(c.act)}">${inner}</button>`
           : `<div class="rp-card rp-cd rp-v2c">${inner}</div>`;
@@ -2880,7 +2894,7 @@
       .join("")}</div>`;
   const billsHtml = (a, sg) =>
     a.length
-      ? `<div class="rp-colhd rp-bhd"><span>Party Name</span><span>Sale Amount</span><span>Profit/Loss</span></div><div class="rp-cards">${a.map((b, i) => `<button class="rp-card rp-cd rp-bill" data-lm="rep-bill:${i}"><span class="rp-av rp-k-g">${esc((b.p.trim()[0] || "?").toUpperCase())}</span><span class="rp-cm"><b>${esc(b.p)}</b><small>${esc(fdm(b.d))} <i>•</i> #${esc(b.inv ?? "—")}</small></span><span class="rp-bamt">${M(b.sale)}</span><em class="rp-pp ${b.pr < 0 ? "rp-dn" : "rp-up"}">${sg(b.pr)}</em><span class="rp-go">${ic("chevron-right")}</span></button>`).join("")}</div>`
+      ? `<div class="rp-colhd rp-bhd"><span>Party Name</span><span>Sale Amount</span><span>Profit/Loss</span></div><div class="rp-cards">${a.map((b, i) => `<button class="rp-card rp-cd rp-bill" data-lm="rep-bill:${i}"><span class="rp-av rp-k-g">${reportAvatar(b.p, b.partyId)}</span><span class="rp-cm"><b>${esc(b.p)}</b><small>${esc(fdm(b.d))} <i>•</i> #${esc(b.inv ?? "—")}</small></span><span class="rp-bamt">${M(b.sale)}</span><em class="rp-pp ${b.pr < 0 ? "rp-dn" : "rp-up"}">${sg(b.pr)}</em><span class="rp-go">${ic("chevron-right")}</span></button>`).join("")}</div>`
       : emptyCard(
           "file-text",
           "No data for this report",
@@ -3062,7 +3076,7 @@
       loss = b.pr < 0;
     sheetEl(`<div class="rp-ov" data-lm="rep-sclose"></div><div class="rp-sh sm rpx-bs" role="dialog" aria-modal="true" aria-label="Bill details"><i class="rp-grab"></i><header class="rpx-sh"><span class="rpx-hic">${ic("receipt-text")}</span><div class="rpx-hti"><h3>Bill Details</h3><small>#${esc(b.inv ?? "—")} • ${esc(fdl(b.d))}</small></div><button class="rp-x" data-lm="rep-sclose" aria-label="Close">${ic("x")}</button></header>
  <div class="sdx-hero ${loss ? "loss" : "gain"}"><div class="sdx-amt"><small>Profit / Loss on this bill</small><b>${sg(b.pr)}</b></div><div class="sdx-hm"><div><small>Sale amount</small><b>${M(b.sale)}</b></div><div><small>Bill number</small><b>#${esc(b.inv ?? "—")}</b></div></div></div>
- <div class="sdx-card sdx-cust"><span class="sdx-av">${esc((String(b.p || "?").trim()[0] || "?").toUpperCase())}</span><div class="sdx-cm"><small>Party</small><b>${esc(b.p)}</b><span class="sdx-ph">${ic("calendar")}${esc(fdl(b.d))}</span></div></div>
+ <div class="sdx-card sdx-cust"><span class="sdx-av">${reportAvatar(b.p, b.partyId)}</span><div class="sdx-cm"><small>Party</small><b>${esc(b.p)}</b><span class="sdx-ph">${ic("calendar")}${esc(fdl(b.d))}</span></div></div>
  <footer><button class="rp-dk" data-lm="rep-sclose">Close</button></footer></div>`);
     if (window.lucide)
       try {
@@ -3129,7 +3143,7 @@
         sub = document.querySelector("#rp-sheet .rpx-hti small");
       if (sub) sub.textContent = `Bill #${x.no ?? "—"} • ${dmy(x.date)}`;
       b.innerHTML = `<div class="sdx-hero"><div class="sdx-h1"><div><small>BILL NO.</small><b>${esc(x.no ?? "—")}</b></div><div class="r"><small>DATE</small><b>${esc(dmy(x.date))}</b></div></div><div class="sdx-amt"><small>Total Amount</small><b>${M(x.total)}</b></div>${due_ && due_ !== x.date ? `<div class="sdx-hm one"><div><small>Due date</small><b>${esc(dmy(due_))}</b></div></div>` : ""}</div>
-  <div class="sdx-card sdx-cust"><span class="sdx-av k">${esc((String(x.party || "?").trim()[0] || "?").toUpperCase())}</span><div class="sdx-cm"><small>Supplier</small><b>${esc(x.party || "—")}</b>${ph ? `<a class="sdx-ph" href="tel:${esc(ph)}">${ic("phone")}${esc(ph)}</a>` : ""}</div></div>
+  <div class="sdx-card sdx-cust"><span class="sdx-av k">${JoynAvatars.person(pl || {name:x.party})}</span><div class="sdx-cm"><small>Supplier</small><b>${esc(x.party || "—")}</b>${ph ? `<a class="sdx-ph" href="tel:${esc(ph)}">${ic("phone")}${esc(ph)}</a>` : ""}</div></div>
   <div class="sdx-sh"><span>${ic("circle-check")}Billed Items</span><small>${x.lines.length} item${x.lines.length === 1 ? "" : "s"}</small></div>${sdItems(x)}
   <div class="sdx-sum">${sm.sb ? `<div><span>Subtotal</span><b>${M(sm.sb)}</b></div>` : ""}${sm.ds ? `<div><span>Discount</span><b>− ${M(sm.ds)}</b></div>` : ""}${sm.tx ? `<div><span>Tax</span><b>${M(sm.tx)}</b></div>` : ""}<div class="t"><span>Total Amount</span><b>${M(x.total)}</b></div></div>
   <footer class="sd-ft"><button class="rp-gh" data-lm="rep-sclose">Close</button><button class="rp-dk" data-lm="rep-pfull:${esc(id)}">${ic("external-link")}View Bill</button></footer>`;
@@ -3184,7 +3198,7 @@
         sub = document.querySelector("#rp-sheet .rpx-hti small");
       if (sub) sub.textContent = `Invoice #${x.no ?? "—"} • ${dmy(x.date)}`;
       b.innerHTML = `<div class="sdx-hero"><div class="sdx-h1"><div><small>INVOICE NO.</small><b>${esc(x.no ?? "—")}</b></div><div class="r"><small>DATE</small><b>${esc(dmy(x.date))}</b></div><span class="sdx-st ${sc}">${stt}</span></div><div class="sdx-amt"><small>Total Amount</small><b>${M(x.total)}</b></div><div class="sdx-hm"><div><small>Received</small><b>${M(x.paid)}</b></div><div><small>Balance Due</small><b class="${dv > 0.005 ? "due" : ""}">${M(dv)}</b></div></div></div>
-  <div class="sdx-card sdx-cust"><span class="sdx-av">${esc((String(x.party || "?").trim()[0] || "?").toUpperCase())}</span><div class="sdx-cm"><small>Customer</small><b>${esc(x.party || "—")}</b>${ph ? `<a class="sdx-ph" href="tel:${esc(ph)}">${ic("phone")}${esc(ph)}</a>` : ""}</div>${bal != null ? `<span class="sdx-bal ${num(bal) >= 0 ? "g" : "r"}"><small>Party balance</small><b>${M(num(bal))}</b></span>` : ""}</div>
+  <div class="sdx-card sdx-cust"><span class="sdx-av">${JoynAvatars.person(pl || {name:x.party})}</span><div class="sdx-cm"><small>Customer</small><b>${esc(x.party || "—")}</b>${ph ? `<a class="sdx-ph" href="tel:${esc(ph)}">${ic("phone")}${esc(ph)}</a>` : ""}</div>${bal != null ? `<span class="sdx-bal ${num(bal) >= 0 ? "g" : "r"}"><small>Party balance</small><b>${M(num(bal))}</b></span>` : ""}</div>
   <div class="sdx-sh"><span>${ic("circle-check")}Billed Items</span><small>Rate excl. tax</small></div>${sdItems(x, 1)}
   <div class="sdx-sum">${sm.sb ? `<div><span>Subtotal</span><b>${M(sm.sb)}</b></div>` : ""}${sm.ds ? `<div><span>Discount</span><b>− ${M(sm.ds)}</b></div>` : ""}${sm.tx ? `<div><span>Tax</span><b>${M(sm.tx)}</b></div>` : ""}<div class="t"><span>Total Amount</span><b>${M(x.total)}</b></div><div><span>Received</span><b class="g">${M(x.paid)}</b></div><div class="d ${dv > 0.005 ? "on" : ""}"><span>Balance Due</span><b>${M(dv)}</b></div></div>
   <div class="sdx-pt"><span>Payment type</span><b>${ic("indian-rupee")}${esc(x.mode || "Cash")}</b></div>
