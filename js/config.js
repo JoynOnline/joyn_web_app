@@ -69,8 +69,8 @@ window.JOYN={
      Replace the two preview paths with your real dashboard screenshots — nothing else needs to change.
      Recommended sizes: desktop 1440×1000 (laptop screen ~3:2), mobile 640×1330 (phone screen ~1:2). PNG/WebP/JPG. Empty = neutral placeholder. */
   LOGO_URL:"assets/logo.png",     // black JOYN wordmark used in the header, auth pages and popup
-  DASHBOARD_PREVIEW_DESKTOP:"assets/dashboard-webapp.jpeg",   // e.g. "assets/dashboard-desktop.webp" – shown inside the laptop mockup (hero + mobile hero)
-  DASHBOARD_PREVIEW_MOBILE:"assets/dashboard-mobile.jpeg",    // e.g. "assets/dashboard-mobile.webp"  – shown inside the phone mockup
+  DASHBOARD_PREVIEW_DESKTOP:"assets/dashboard-desktop-960.webp",   // default laptop preview
+  DASHBOARD_PREVIEW_MOBILE:"assets/dashboard-phone-420.webp",    // default phone preview
   SIGNUP_URL:"signup.html",       // "Start Free on Web" / "Continue on web" destination (account creation page)
   LOGIN_URL:"login.html",        // "Sign in" destination (login.html: mobile number + one-time code)
   // Google sign-in ("Continue with Google" on login.html + signup.html). Leave empty until the backend endpoint is live —

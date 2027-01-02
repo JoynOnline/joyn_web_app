@@ -10,27 +10,28 @@
 </script>
 <!-- End Google Tag Manager -->
   <meta charset="utf-8">
+  <link rel="canonical" href="https://joynonline.com/signup.html">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Create your free account — JOYN</title>
   <meta name="robots" content="index, follow">
   <meta name="description" content="Create your free JOYN account with your mobile number or Google. Sales, stock, payments and your team in one place. Every feature included, free at launch.">
   <meta name="theme-color" content="#f6f9ff">
   <script>document.documentElement.className += ' js'</script>
-  <link rel="icon" href="assets/fav.png">
+  <link rel="icon" href="assets/fav-64.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/dashboard-webapp.jpeg">
-  <link rel="stylesheet" href="css/login-v2.css?v=20261207c">
-  <link rel="stylesheet" href="css/google-auth.css?v=20261207">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="image" href="assets/dashboard-desktop-960.webp" imagesrcset="assets/dashboard-desktop-640.webp 640w, assets/dashboard-desktop-960.webp 960w" imagesizes="(min-width: 1081px) 40vw, 50vw" media="(min-width: 641px)" fetchpriority="high">
+  <style>body.lg{margin:0;background:#f6f9ff;color:#0b1220}form [hidden]{display:none}</style>
+  <link rel="stylesheet" href="css/signup.bundle.min.css?v=20261231c">
   <!-- Sign-in uses the existing OTP flow: js/auth.js (POST /auth/send-otp, POST /auth/verify-otp) driven by js/login.js.
        Same tracking (sign_up / login dataLayer events) and the same "session expired" notice for login.html#expired. -->
-  <script src="js/config.js?v=20261208e"></script>
+  <script src="js/config.min.js?v=20261231b" defer></script>
   <script src="js/api.js?v=20261208e" defer></script>
-  <script src="js/auth.js?v=20261207" defer></script>
-  <script src="js/login.js?v=20261207" defer></script>
-  <script src="js/google-auth.js?v=20261207" defer></script>
+  <script src="js/auth.min.js?v=20261231" defer></script>
+  <script src="js/login.js?v=20261231c" defer></script>
+  <script src="js/google-auth.js?v=20261231" data-load-on-intent defer></script>
 </head>
-<body class="lg">
+<body class="lg signup-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M38NC33N"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -39,7 +40,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="lg-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 
   <header class="lg-top">
-    <a class="lg-logo" href="index.html" aria-label="JOYN home"><img src="assets/logo.png" alt="JOYN" width="96" height="40"></a>
+    <a class="lg-logo" href="index.html" aria-label="JOYN home"><img src="assets/logo-192.webp" alt="JOYN" width="96" height="40"></a>
     <p class="lg-new">Already have an account? <a href="login.html">Sign in</a></p>
   </header>
 
@@ -49,8 +50,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Run your business.<br><span class="lg-blue">Not the paperwork.<svg class="lg-swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M40 15C110 6 210 4 298 10"/></svg></span></h1>
       <p class="lg-lead">Sales, stock, payments and your team.<br>All in one place.</p>
       <div class="lg-dev" role="img" aria-label="JOYN dashboard on a laptop and in the mobile app">
-        <div class="lg-lap"><div class="lg-lid"><div class="lg-scr"><img src="assets/dashboard-webapp.jpeg" alt="" width="1896" height="982" data-shot="desktop"></div></div><div class="lg-base"></div></div>
-        <div class="lg-ph"><div class="lg-scr-m"><img src="assets/dashboard-mobile.jpeg" alt="" width="753" height="1600" data-shot="mobile"></div></div>
+        <div class="lg-lap"><div class="lg-lid"><div class="lg-scr"><picture><source media="(min-width: 641px)" srcset="assets/dashboard-desktop-640.webp 640w, assets/dashboard-desktop-960.webp 960w" sizes="(min-width: 1081px) 40vw, 50vw"><img alt="" width="1896" height="982" fetchpriority="high" decoding="async"></picture></div></div><div class="lg-base"></div></div>
+        <div class="lg-ph"><div class="lg-scr-m"><picture><source media="(min-width: 641px)" srcset="assets/dashboard-phone-240.webp 240w, assets/dashboard-phone-420.webp 420w" sizes="(min-width: 1081px) 15vw, 20vw"><img alt="" width="753" height="1600" decoding="async"></picture></div></div>
       </div>
     </section>
 
@@ -87,10 +88,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
   </main>
   <p class="lg-copy">© <span id="yr"></span> JOYN · <a href="index.html">Back to website</a></p>
-  <script>
-  /* dashboard screenshots can be swapped from js/config.js (DASHBOARD_PREVIEW_DESKTOP / _MOBILE) */
-  (function(){var C=window.JOYN||{},m={desktop:C.DASHBOARD_PREVIEW_DESKTOP,mobile:C.DASHBOARD_PREVIEW_MOBILE};
-   document.querySelectorAll('img[data-shot]').forEach(function(i){var u=m[i.getAttribute('data-shot')];if(u)i.src=u})})();
-  </script>
 </body>
 </html>

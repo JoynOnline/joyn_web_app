@@ -150,3 +150,16 @@
   .cr-facts li{flex:none;height:32px;font-size:13px}
   .cr #why{padding-top:24px}
 }
+/* ---------- preloader (once per session) ---------- */
+.pre3{display:none}
+.pre-on .pre3{position:fixed;inset:0;z-index:500;display:grid;place-items:center;
+  background:radial-gradient(50% 50% at 50% 45%,#E8EFFF 0%,rgba(232,239,255,0) 70%),#FAFBFF;transition:opacity .6s ease,visibility .6s}
+.pre3-in{display:grid;justify-items:center;gap:22px}
+.pre3 img{height:44px;width:auto;opacity:0;transform:translateY(8px) scale(.96);animation:pre3In .7s var(--ease) .05s forwards}
+.pre3-bar{position:relative;width:140px;height:3px;border-radius:3px;background:#E1E8F5;overflow:hidden}
+.pre3-bar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),#7EA2FF);animation:pre3Bar 1.4s var(--ease) .15s forwards}
+@keyframes pre3In{to{opacity:1;transform:none}}
+@keyframes pre3Bar{0%{transform:scaleX(0)}70%{transform:scaleX(.85)}100%{transform:scaleX(.92)}}
+.pre-done .pre3{opacity:0;visibility:hidden}
+.pre-done .pre3-bar i{animation:none;transform:scaleX(1);transition:transform .3s}
+.pre-on body{overflow:hidden}

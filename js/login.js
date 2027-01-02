@@ -16,12 +16,17 @@ ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.length>PL
 ph.addEventListener('input',()=>sync());ph.addEventListener('blur',()=>{if(ph.value)check(ph)});
 /* OTP: separate digit boxes (typing, backspace, arrows, paste and SMS autofill) feeding one hidden value */
 const ob=$('#otpbox'),boxes=[];
-for(let i=0;i<OL;i++){const b=document.createElement('input');b.type='text';b.inputMode='numeric';b.maxLength=i?1:OL;b.autocomplete=i?'off':'one-time-code';b.id='otp'+i;b.setAttribute('aria-label',`Digit ${i+1} of ${OL}`);ob.appendChild(b);boxes.push(b)}
+for(let i=0;i<OL;i++){const b=document.createElement('input');b.type='text';b.inputMode='numeric';b.autocomplete=i?'off':'one-time-code';b.id='otp'+i;b.setAttribute('aria-label',`Digit ${i+1} of ${OL}`);ob.appendChild(b);boxes.push(b)}
 const sync0=()=>{otp.value=boxes.map(b=>b.value).join('');boxes.forEach(b=>b.classList.toggle('f',!!b.value));if(otp.getAttribute('aria-invalid')==='true')check(otp);if(typeof sync==='function')sync()};
 const fill=(i,s)=>{const d=s.replace(/\D/g,'');for(let k=0;k<d.length&&i+k<OL;k++)boxes[i+k].value=d[k];sync0();boxes[Math.min(i+d.length,OL-1)].focus()};
-boxes.forEach((b,i)=>{b.addEventListener('input',()=>{const d=b.value.replace(/\D/g,'');b.value='';d?fill(i,d):sync0()});
+boxes.forEach((b,i)=>{b.addEventListener('input',e=>{
+  const digits=(e.data || b.value).replace(/\D/g,'').slice(0,OL);
+  b.value='';
+  if(digits) fill(digits.length===OL?0:i,digits);
+  else sync0();
+ });
  b.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!b.value&&i){boxes[i-1].value='';boxes[i-1].focus();sync0()}else if(e.key==='ArrowLeft'&&i)boxes[i-1].focus();else if(e.key==='ArrowRight'&&i<OL-1)boxes[i+1].focus()});
- b.addEventListener('paste',e=>{e.preventDefault();fill(i,(e.clipboardData||window.clipboardData).getData('text'))});b.addEventListener('focus',()=>b.select())});
+ b.addEventListener('paste',()=>b.select());b.addEventListener('focus',()=>b.select())});
 const go=n=>{st=n;f.querySelectorAll('.st').forEach(s=>s.hidden=s.dataset.step!=n);sub.textContent=n===1?(f.dataset.sub1||"Enter your phone number and we'll send you a one-time code."):(f.dataset.sub2||"Enter the code to continue to your dashboard.");(n===1?ph:boxes[0]).focus({preventScroll:true});fit()};
 const busy=(b,on,t)=>{b.disabled=on;b.classList.toggle('loading',on);if(t)b.querySelector('.bl').textContent=t};
 let inflight=false,done=false;const btn1=f.querySelector('.st[data-step="1"] button[type=submit]'),btn2=f.querySelector('.st[data-step="2"] button[type=submit]');
@@ -32,7 +37,7 @@ const fail=e=>alertBox(JoynAuth.userMessage(e));
 async function send(resend){if(inflight)return;alertBox('');if(!resend&&!check(ph)){ph.focus();return}
  inflight=true;const btn=resend?rb:btn1,old=resend?'':btn.querySelector('.bl').textContent;busy(btn,true,resend?'':'Sending…');
  try{const num=JoynAuth.normalizePhone(ph.value);const out=await JoynAuth.sendOtp(num);/* resolved = server ACCEPTED the request (not proof of SMS delivery) */
-  phone=num;f.querySelector('[data-sent]').textContent=JoynAuth.mask(num);if(!resend)go(2);else boxes.forEach(b=>b.value=''),sync();countdown(out.retryAfter??RS)}
+  phone=num;f.querySelector('[data-sent]').textContent=JoynAuth.mask(num);if(!resend)go(2);else boxes.forEach(b=>b.value=''),sync0();countdown(out.retryAfter??RS)}
  catch(e){fail(e);if(e.kind==='rate_limit'&&e.retryAfter&&st===2)countdown(e.retryAfter)}
  finally{inflight=false;if(!resend)busy(btn,false,old);else rb.classList.remove('loading');sync();if(resend)rb.disabled=rb.textContent.startsWith('Resend code in')}}
 
@@ -58,7 +63,7 @@ function onOtpVerified(res,phoneNumber){
 async function verify(){if(inflight||done)return;alertBox('');if(!check(otp)){boxes[Math.max(0,boxes.findIndex(b=>!b.value))].focus();return}
  inflight=true;const old=btn2.querySelector('.bl').textContent;busy(btn2,true,'Verifying…');
  try{const res=await JoynAuth.verifyOtp(phone,otp.value);done=true;otp.value='';onOtpVerified(res,phone);return}
- catch(e){fail(e);if(['invalid_otp','expired','used'].includes(e.kind)){boxes.forEach(b=>b.value='');sync();boxes[0].focus()}if(e.kind==='rate_limit'&&e.retryAfter)countdown(e.retryAfter)}
+ catch(e){fail(e);if(['invalid_otp','expired','used'].includes(e.kind)){boxes.forEach(b=>b.value='');sync0();boxes[0].focus()}if(e.kind==='rate_limit'&&e.retryAfter)countdown(e.retryAfter)}
  finally{inflight=false;if(!done)busy(btn2,false,old);sync()}}
 f.addEventListener('submit',e=>{e.preventDefault();st===1?send(false):verify()});
 rb.addEventListener('click',()=>send(true));
