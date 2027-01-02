@@ -1542,15 +1542,6 @@
     Object.keys(MORED)
       .map((p) => SIDE.find((n) => n[0] === p))
       .filter((n) => n && can(n[0]));
-  const initials = (n) =>
-    (
-      String(n || "U")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w[0] || "")
-        .join("") || "U"
-    ).toUpperCase();
   const bell = (c) =>
     LIVE && window.JoynNotifications ? window.JoynNotifications.bell(c) : "";
   const bizSwitch = (v) =>
@@ -1576,7 +1567,7 @@
    .join(
      "",
    )}${LO.length ? `<div class="mw"><button type="button" class="mbtn" id="mm" aria-haspopup="true" aria-expanded="false" aria-controls="mmp" ${moreOn ? 'aria-current="page"' : ""}>More${ic("chevron-down")}</button><div class="mmp" id="mmp" role="menu" aria-label="More pages" aria-hidden="true">${grp("Stock")}${grp("Business")}</div></div>` : ""}</nav>
- <div class="tr"><button class="ib2" aria-label="Search" data-act="gsearch">${ic("search")}</button>${bizSwitch("tn")}${bell("ib2")}<div style="position:relative"><button class="avt" id="um2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}">${esc(initials(U.name))}</button></div></div></header>`;
+ <div class="tr"><button class="ib2" aria-label="Search" data-act="gsearch">${ic("search")}</button>${bizSwitch("tn")}${bell("ib2")}<div style="position:relative"><button class="avt" id="um2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}">${JoynAvatars.person(U)}</button></div></div></header>`;
   }
   function sidebar(path, act) {
     return `<aside class="side" aria-label="Sidebar"><a class="slogo" href="#/" aria-label="Joyn — home"><img src="assets/logo.png" alt="Joyn" width="71" height="30"></a>${SIDE.filter(
@@ -1603,7 +1594,7 @@
         : "";
     const col = localStorage.getItem("joyn:col") === "1" ? " col" : "";
     return `${U.preview ? '<div class="pre">Demo mode — local sample data (localhost only). Not connected to Joyn.</div>' : ""}${db.demo ? '<div class="pre" style="background:#7c3aed">Demo data — temporary, kept only in this browser, not connected to any server</div>' : ""}<div class="app${col}">${ed ? "" : sidebar(path, act)}
- <div><div class="wrap ${ed ? "ed" : ""}">${ed ? "" : `<div class="hd hd-shell"><div style="position:relative"><button class="who" id="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}"><span class="wl">Hello, <span class="uname">${esc(U.name || "User")}</span></span><span class="wa" aria-hidden="true">${esc(initials(U.name))}</span> ${ic("chevron-down")}</button></div><div class="hd-tools">${bizSwitch("hd")}${bell("ib")}<button class="ib" aria-label="Search" data-act="gsearch">${ic("search")}</button><button class="ib" aria-label="Settings" data-go="/settings">${ic("settings")}</button></div></div>`}${ed || path === "/" ? "" : crumbs(path)}<main id="main">${inner}</main></div></div></div>
+ <div><div class="wrap ${ed ? "ed" : ""}">${ed ? "" : `<div class="hd hd-shell"><div style="position:relative"><button class="who" id="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}"><span class="wl">Hello, <span class="uname">${esc(U.name || "User")}</span></span><span class="wa" aria-hidden="true">${JoynAvatars.person(U)}</span> ${ic("chevron-down")}</button></div><div class="hd-tools">${bizSwitch("hd")}${bell("ib")}<button class="ib" aria-label="Search" data-act="gsearch">${ic("search")}</button><button class="ib" aria-label="Settings" data-go="/settings">${ic("settings")}</button></div></div>`}${ed || path === "/" ? "" : crumbs(path)}<main id="main">${inner}</main></div></div></div>
  ${
    ed
      ? ""

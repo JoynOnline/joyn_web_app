@@ -5270,3 +5270,25 @@ body {
   width: 14px;
   height: 14px;
 }
+/* Profile images inherit the existing avatar slot dimensions. */
+.joyn-face, .joyn-legacy {
+   display: block;
+   width: 100%;
+   height: 100%;
+   min-width: 0;
+   min-height: 0;
+   object-fit: cover;
+   border-radius: 50%;
+   pointer-events: none;
+}
+.joyn-legacy { display: grid; place-items: center; }
+:is(.rp-av,.sdx-av,.avt,.wa,.bz-uav,.av,.st-av,.py-av):has(> :is(.joyn-face,.joyn-legacy)) {
+   background: transparent;
+   border-radius: 50%;
+   padding: 0;
+}
+:is(.pu-opt,.pu-pick) > :is(.joyn-face,.joyn-legacy) {
+   flex: none;
+   width: 32px;
+   height: 32px;
+}

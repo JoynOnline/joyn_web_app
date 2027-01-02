@@ -78,17 +78,6 @@
     "Uttarakhand",
     "West Bengal",
   ];
-  const AV = [
-    ["🐰", "#ffd6e8", "#f599c2"],
-    ["🦉", "#d9c2ff", "#8e6fce"],
-    ["🐯", "#ffcb8e", "#f57c3c"],
-    ["🧑‍💼", "#f8c6d8", "#e187a6"],
-    ["🦸", "#b3e5fc", "#4fa3d1"],
-    ["💼", "#a1c4fd", "#6e9bd9"],
-    ["🎌", "#ffe29f", "#ffa751"],
-    ["👩‍💼", "#cfd9df", "#8b9fa8"],
-    ["👨‍💼", "#ffb88c", "#ff7e5f"],
-  ];
   const NOAV = 99;
   const CATS0 = ["Retail", "Wholesale", "Distributor", "VIP Customers"];
   const PRI = {
@@ -193,7 +182,6 @@
           ? f(n / 1e3, "K")
           : "₹" + Math.round(n);
   };
-  const initial = (n) => (String(n || "?").trim()[0] || "?").toUpperCase();
   const snack = (m, err) => {
     const t = document.createElement("div");
     t.className = "pt-snack" + (err ? " e" : "");
@@ -238,14 +226,8 @@
       ]),
     ];
   };
-  const avHtml = (p, cls = "") => {
-    if (p.photo)
-      return `<span class="pt-av ${cls}"><img src="${esc(p.photo)}" alt=""></span>`;
-    const a = AV[p.av];
-    return a
-      ? `<span class="pt-av ${cls}" style="background:linear-gradient(135deg,${a[1]},${a[2]})" aria-hidden="true">${a[0]}</span>`
-      : `<span class="pt-av ${cls} pt-g" style="--c:#111111" aria-hidden="true">${esc(initial(p.name))}</span>`;
-  };
+  const avHtml = (p, cls = "") =>
+    `<span class="pt-av ${cls}">${JoynAvatars.person(p)}</span>`;
   const priC = (p) => (PRI[p] || PRI.medium).c;
   /* ============================ LIST ============================ */
   const applyF = () => {
@@ -640,13 +622,8 @@
   function formBody() {
     const v = FM.v,
       cats = catList([...FM.cats, v.cat]);
-    const av = AV[v.av];
-    const photo = v.photo
-      ? `<img src="${esc(v.photo)}" alt="Party photo">`
-      : av
-        ? `<span style="font-size:34px">${av[0]}</span>`
-        : ic("camera").replace("<i ", '<i style="opacity:.5" ');
-    const s1 = `${secH(1, "badge-check", "Party Details")}<div class="pt-card"><div class="pt-pd"><div class="pt-ph"><button type="button" class="pt-pb pt-press" data-pt="photo" aria-label="Add or change photo"><span class="in" ${!v.photo && av ? `style="background:linear-gradient(135deg,${av[1]},${av[2]})"` : ""}>${photo}</span><span class="cam pt-g pt-chipsh" style="--c:#111111">${ic("camera")}</span></button></div>
+    const photo = JoynAvatars.portrait(v) || ic("camera").replace("<i ", '<i style="opacity:.5" ');
+    const s1 = `${secH(1, "badge-check", "Party Details")}<div class="pt-card"><div class="pt-pd"><div class="pt-ph"><button type="button" class="pt-pb pt-press" data-pt="photo" aria-label="Add or change photo"><span class="in">${photo}</span><span class="cam pt-g pt-chipsh" style="--c:#111111">${ic("camera")}</span></button></div>
   <div class="pt-pdf">${fbox("name", "Party Name *", "user", { ph: "Enter party name", max: 150 })}<button type="button" class="pt-contacts" data-pt="contacts"><span class="cc">${ic("contact")}</span>Add party through contacts</button></div></div>
   <div class="pt-g2">${fbox("phone", "Contact Number", "phone", { ph: "Enter contact number", t: "tel", m: "tel", max: 15 })}${fbox("email", "Email Address", "mail", { ph: "Enter email address", t: "email", m: "email" })}</div>
   <div class="pt-g2">${selF("type", "Party Type", "users", TYPES, v.type)}${selF(
@@ -669,8 +646,8 @@
  <div class="pt-info"><span class="ci pt-g" style="--c:#111111;color:#fff">${ic("info")}</span><p>Parties are people you do business with. Use them for invoices and to keep track of your payables & receivables.</p></div>
  <div class="pt-err" id="pt-er" role="alert">${esc(FM.err)}</div>`;
   }
-  const ptTile = (c, i, l, v, sub) =>
-    `<div class="ptl-s ${c}"><span class="ptl-si">${ic(i)}</span><div class="ptl-sb"><small>${l}</small><b>${v}</b><i>${sub}</i></div></div>`;
+  const ptTile = (c, i, l, v, sub, portrait = "") =>
+    `<div class="ptl-s ${c}"><span class="ptl-si">${portrait || ic(i)}</span><div class="ptl-sb"><small>${l}</small><b>${v}</b><i>${sub}</i></div></div>`;
   const ftiles = () => {
     if (!FM) return "";
     const v = FM.v,
@@ -680,7 +657,7 @@
       cr = +v.credit || 0,
       pr = (PRI[v.pri] || PRI.medium).l.replace(" Priority", "");
     return (
-      ptTile("", "users", "Party type", esc(ty), esc(v.cat || "No category")) +
+      ptTile("", "users", "Party type", esc(ty), esc(v.cat || "No category"), JoynAvatars.portrait(v)) +
       ptTile(
         ob > 0.005 ? (pay ? "rd2" : "gr") : "dk",
         "wallet",
@@ -1139,7 +1116,7 @@ function validate() {
   }
   function avatarSheet() {
     const d = sheet(
-      `<h3>Choose an Avatar</h3><div class="bd"><div class="pt-avg">${AV.map((a, i) => `<button type="button" class="pt-avo" data-i="${i}" aria-label="Avatar ${i + 1}" style="background:linear-gradient(135deg,${a[1]},${a[2]})">${a[0]}</button>`).join("")}</div></div>`,
+      `<h3>Choose an Avatar</h3><div class="bd"><div class="pt-avg">${JoynAvatars.options.map(({ name, index }) => `<button type="button" class="pt-avo" data-i="${index}" aria-label="Avatar ${name}">${JoynAvatars.selected(index)}</button>`).join("")}</div></div>`,
     );
     $$(".pt-avo", d).forEach((b) => {
       if (!FM.v.photo && +b.dataset.i === FM.v.av) {

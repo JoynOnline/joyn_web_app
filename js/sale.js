@@ -403,7 +403,7 @@
   ${
     FORM.oneTime
       ? `<label class="lab req" for="pf-name">Customer Name</label><input id="pf-name" class="inp" data-sf="name" maxlength="150" value="${esc(FORM.name)}" placeholder="Enter customer name" autocomplete="off">`
-      : `<label class="lab req" for="pu-party">Customer</label><button id="pu-party" class="pu-pick" data-sa="party">${ic("store")}<span class="${p ? "" : "ph"}">${p ? esc(p.name) + (p.contactNumber ? ` · ${esc(p.contactNumber)}` : "") : FORM.partyId ? "Saved customer (not in list)" : "Tap to select customer"}</span>${ic("chevron-down")}</button>${p && num(p.currentBalance) != null ? `<p class="mut pu-hint">Current balance: ${R(Math.abs(num(p.currentBalance)))} ${/pay/i.test(p.balanceType || "") ? "payable" : "receivable"}</p>` : ""}`
+      : `<label class="lab req" for="pu-party">Customer</label><button id="pu-party" class="pu-pick" data-sa="party">${p ? JoynAvatars.person(p) : ic("store")}<span class="${p ? "" : "ph"}">${p ? esc(p.name) + (p.contactNumber ? ` · ${esc(p.contactNumber)}` : "") : FORM.partyId ? "Saved customer (not in list)" : "Tap to select customer"}</span>${ic("chevron-down")}</button>${p && num(p.currentBalance) != null ? `<p class="mut pu-hint">Current balance: ${R(Math.abs(num(p.currentBalance)))} ${/pay/i.test(p.balanceType || "") ? "payable" : "receivable"}</p>` : ""}`
   }`;
     },
     items() {
@@ -631,7 +631,7 @@
       ? a
           .map(
             (p) =>
-              `<button class="pu-opt ${String(p.id) === String(FORM.partyId) ? "on" : ""}" data-sa="party-set:${esc(p.id)}"><b>${esc(p.name)}</b><small class="mut">${esc(p.contactNumber || "")} ${isCust(p) ? "" : "· supplier"}</small>${String(p.id) === String(FORM.partyId) ? ic("check") : ""}</button>`,
+              `<button class="pu-opt ${String(p.id) === String(FORM.partyId) ? "on" : ""}" data-sa="party-set:${esc(p.id)}">${JoynAvatars.person(p)}<b>${esc(p.name)}</b><small class="mut">${esc(p.contactNumber || "")} ${isCust(p) ? "" : "· supplier"}</small>${String(p.id) === String(FORM.partyId) ? ic("check") : ""}</button>`,
           )
           .join("")
       : `<p class="mut" style="padding:12px">${(D.parties || []).length ? "No matching parties." : "No parties yet."}</p><p style="padding:0 12px 12px"><button class="b" data-sa="party-add">${ic("plus")}Add a party</button></p>`;
