@@ -61,8 +61,8 @@ window.JOYN={
   BUSINESS_HOURS:"",              // OPTIONAL – e.g. "Mon–Sat, 10:00 AM – 6:00 PM IST". Leave "" to hide.
   /* ---- Download popup (homepage hero button). Leave "" until the official listing exists: the button then shows as "Coming soon". ---- */
   APP_STORE_URL:"",               // PLACEHOLDER – ADD OFFICIAL JOYN iOS LISTING (https://apps.apple.com/…)
-  PLAY_STORE_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dchannel_link%26utm_campaign%3Dyoutube_channel",              // PLACEHOLDER – ADD OFFICIAL JOYN ANDROID LISTING (https://play.google.com/store/apps/details?id=…)
-  APP_DOWNLOAD_QR_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dchannel_link%26utm_campaign%3Dyoutube_channel",         // PLACEHOLDER – where the QR code in the "Download the App" popup points (e.g. a smart link that sends Android to Play and iPhone to the App Store).
+  PLAY_STORE_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Ddownload",              // PLACEHOLDER – ADD OFFICIAL JOYN ANDROID LISTING (https://play.google.com/store/apps/details?id=…)
+  APP_DOWNLOAD_QR_URL:"https://play.google.com/store/apps/details?id=com.joynonline.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Ddownload",         // PLACEHOLDER – where the QR code in the "Download the App" popup points (e.g. a smart link that sends Android to Play and iPhone to the App Store).
                                   //   Leave "" and the popup shows a neutral "QR code coming soon" box instead of a code. Must be an https:// URL.
 
   /* ---- Black & white redesign (Dec 2026): brand assets + hero device previews ----
