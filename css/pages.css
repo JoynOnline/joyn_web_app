@@ -243,6 +243,7 @@ button.loading .x-spin{display:inline-block}button.loading{pointer-events:none;o
 .x-ci{padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;gap:12px;margin-bottom:14px;justify-items:start}
 .x-ci h2{font-size:18px;margin:0;letter-spacing:-.02em;font-weight:800}.x-ci p{margin:0;color:#55544f;font-size:15px}.x-ci .x-ico{width:40px;height:40px;border-radius:12px}
 .x-cd{display:grid;gap:6px}.x-cd a{font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.x-conf{padding:0 4px}
+.contact-page-form{--ink:#111;--mut:#5e5e5e;--line:#dadada;--soft:#f4f4f4;--err:#b42318;--h:44px;--gap:12px;--lbl:13px;--pad:0;gap:var(--gap);background:#fff}.contact-page-form .x-fh{margin:0}.contact-page-form .cm-alert{margin:0;padding:10px 12px;border-radius:10px;font:500 13.5px/1.45 var(--f);border:1px solid}.contact-page-form .cm-alert[data-t=err]{background:#fdf3f2;border-color:#f1c9c5;color:#8c1d13}.contact-page-form .cm-alert[data-t=ok]{background:#f3fbd9;border-color:#cfe58a;color:#3d5200}.contact-page-form .cm-row{margin:0}.contact-page-form .cm-send{margin-top:2px}.contact-page-form .cm-send.loading{cursor:progress;opacity:.85}.contact-page-form .cm-send.loading .sp{display:inline-block}.contact-page-form .cm-send.loading svg{display:none}
 
 /* ---------- legal ---------- */
 .x-lg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
@@ -274,6 +275,8 @@ button.loading .x-spin{display:inline-block}button.loading{pointer-events:none;o
 .x-node b{width:38px;height:38px;font-size:14px}}
 @media(max-width:640px){.x-fgrid,.x-vs{grid-template-columns:1fr}.x-idx--1{grid-template-columns:1fr}.x-idx{gap:8px}.x-ix{padding:12px;font-size:14px}.x-aside{grid-template-columns:1fr}.x-sel button{padding:10px 14px;font-size:13px}
 .x-sp,.x-vmc{border-radius:20px}.x-help{grid-template-columns:38px minmax(0,1fr) 16px;padding:12px}.x-hi{width:38px;height:38px}}
+.contact-page-form .cm-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+@media(max-width:640px){.contact-page-form{padding:22px 18px}.contact-page-form .cm-row{grid-template-columns:1fr}.contact-page-form .cm-seg span{font-size:13px;padding:0 4px}.contact-page-form .cm-send{min-height:48px}}
 
 /* ---------- reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){.x-ring,.x-spokes line,.x-hn,.x-chart i,.x-bbars i,.x-ringp,.x-panel,.x-cp,.x-status{animation:none!important}.x-node::after{transition:none}}

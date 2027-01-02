@@ -1,7 +1,7 @@
 (function () {
   // SETTINGS
   const FORM_URL = "";            // Paste the web address that receives your form details
-  const DELAY_MS = 5000;          // 5000 = 5 seconds
+  const DELAY_MS = 3000;          // 5000 = 5 seconds
   const SHOW_EVERY_VISIT = true;  // false = stop showing it once the visitor has closed it
 
   const popup = document.getElementById("joynPopup");

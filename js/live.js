@@ -642,7 +642,10 @@
     );
   }
   function dashboard() {
-    return bento();
+    const t = A.tab ? A.tab() : "dash";
+    if (t === "dash" && A.homeTabs && A.homeDash)
+      return A.homeTabs("dash") + A.homeDash();
+    return (A.homeTabs ? A.homeTabs("ov") : "") + bento();
   }
   function profilePage() {
     const p = profile() || {},
