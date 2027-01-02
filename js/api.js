@@ -36,12 +36,14 @@ const msgOf=d=>{const m=d&&(d.message||d.error||(d.data&&d.data.message));let s=
  return s.slice(0,260)};
 /* Failure log (console only; never the token, headers or body). Makes 'Could not reach the server' vs a real HTTP error visible in DevTools. */
 const warn=(method,path,status,note)=>{try{console.warn('[JOYN API]',method,path.split('?')[0],status==null?'NO HTTP RESPONSE':'HTTP '+status,note||'')}catch(e){}};
+const getKey=(path,business=true)=>`GET ${path} ${business?bizId:''} ${epoch}`;
+function invalidateGet(path){inflight.delete(getKey(path))}
 async function request(path,{method='GET',body,auth=true,business=true,timeout=TIMEOUT,blob=false}={}){
  const my=epoch,h={Accept:'application/json'};
  if(body!==undefined)h['Content-Type']='application/json';
  if(auth){if(!token)throw new ApiError('unauthorized','Not signed in');h.Authorization='Bearer '+token}
  if(business){if(!bizId)throw new ApiError('no_business','No business selected');h['x-business-id']=bizId}
- const key=method==='GET'?`${method} ${path} ${business?bizId:''} ${my}`:null;
+ const key=method==='GET'?getKey(path,business):null;
  if(key&&inflight.has(key))return inflight.get(key);          /* de-duplicate identical in-flight GETs */
  const run=(async()=>{
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),timeout);let r;
@@ -58,14 +60,19 @@ async function request(path,{method='GET',body,auth=true,business=true,timeout=T
   if(!r.ok)throw new ApiError(r.status>=500?'server':'http',msgOf(d),{status:r.status,data:d,nonJson:bad});
   if(d&&d.success===false)throw new ApiError('http',msgOf(d),{status:r.status,data:d});
   return d})();
- if(key){inflight.set(key,run);run.then(()=>inflight.delete(key),()=>inflight.delete(key))}
+ if(key){
+  inflight.set(key,run);
+  // An invalidated request can finish after its replacement has started.
+  const release=()=>{if(inflight.get(key)===run)inflight.delete(key)};
+  run.then(release,release);
+ }
  return run}
 function setSession(t,user){token=t;wr(K.tok,t);wr(K.user,user?JSON.stringify(user):null)}
 function setBusiness(id){bizId=id||null;wr(K.biz,bizId);epoch++;inflight.clear()}
 function clearSession(){token=null;bizId=null;epoch++;inflight.clear();wr(K.tok,null);wr(K.user,null);wr(K.biz,null);
  try{['sessionStorage','localStorage'].forEach(n=>{const s=window[n];Object.keys(s).filter(k=>k.startsWith('joyn:tok')||k.startsWith('joyn:user')||k.startsWith('joyn:biz')||k.startsWith('joyn:onb')).forEach(k=>s.removeItem(k))})}catch(e){}}
 function patchUser(o){let u={};try{u=JSON.parse(rd(K.user))||{}}catch(e){}wr(K.user,JSON.stringify({...u,...o}))}
-window.JoynApi={patchUser,request,setSession,setBusiness,clearSession,ApiError,base:BASE,
+window.JoynApi={patchUser,request,invalidateGet,setSession,setBusiness,clearSession,ApiError,base:BASE,
  hasToken:()=>!!token,businessId:()=>bizId,epoch:()=>epoch,storedUser:()=>{try{return JSON.parse(rd(K.user))}catch(e){return null}},
  on:(n,f)=>{hooks[n]=f}};
 })();

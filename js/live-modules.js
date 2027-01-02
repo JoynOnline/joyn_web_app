@@ -22,7 +22,17 @@ function fetchK(k){const s=ST[k]||(ST[k]={rows:null,raw:null,err:null,loading:fa
  return SRC[k]().then(d=>{if(my!==Api.epoch())return;s.raw=d;s.rows=rowsOf(d,KEYS[k]||[k]);s.at=Date.now()},e=>{if(e.kind==='stale'||my!==Api.epoch())return;s.err=e}).finally(()=>{if(my===Api.epoch())s.loading=false})}
 function ensure(k,force){const s=ST[k]||(ST[k]={rows:null,raw:null,err:null,loading:false,at:0});if(s.loading||(!force&&(s.rows||s.err)))return s;fetchK(k).then(()=>{if(my0===Api.epoch())rerender()});const my0=Api.epoch();return s}
 const rows=k=>(ST[k]&&ST[k].rows)||[];
-const refreshAfterWrite=async(keys)=>{Live.invalidate();if(window.JoynSync)await window.JoynSync.advance();await Promise.all(keys.map(k=>fetchK(k)));rerender()};
+const refreshAfterWrite=async(keys)=>{
+ if(keys.includes('sales')){
+  // Pending reads hold the old state object. Keep their results out of the new list.
+  for(const path of Live.EP.sales)Api.invalidateGet(path);
+  ST.sales={rows:null,raw:null,err:null,loading:true,at:0};
+ }
+ Live.invalidate();
+ if(window.JoynSync)await window.JoynSync.advance();
+ await Promise.all(keys.map(k=>fetchK(k)));
+ rerender();
+};
 function apiMsg(e){if(!e||!e.kind)return'Something went wrong. Please try again.';
  if(e.kind==='forbidden')return'You do not have permission to do this.';if(e.kind==='network')return'Could not reach the server. Check your connection and try again.';if(e.kind==='timeout')return'The server took too long to respond. Please try again.';
  if(e.kind==='rate_limit')return e.retryAfter?`Too many requests. Try again in ${Math.ceil(e.retryAfter)}s.`:'Too many requests. Please wait and try again.';if(e.kind==='server')return'Something went wrong on our side'+(e.status?' (HTTP '+e.status+')':'')+(e.message&&e.message.length<260?': '+e.message:'. Please try again in a moment.');
