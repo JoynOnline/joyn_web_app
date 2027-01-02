@@ -274,6 +274,9 @@
       const d = dlg(
         `<form method="dialog"><header><h3>Please confirm</h3></header><div class="fb"><p>${esc(msg)}</p></div><footer><button type="button" class="b" data-x>Cancel</button><button class="b red" value="y">${ok}</button></footer></form>`,
       );
+      d.addEventListener("click", (e) => {
+        if (e.target === d) d.close();
+      });
       d.addEventListener("close", () => r(d.returnValue === "y"));
     });
   }
@@ -1422,14 +1425,19 @@
       ["/more", "ellipsis", "More"],
     ],
     SIDE = [
-      ...NAV.slice(0, 3),
-      ["/purchases", "shopping-bag", "Purchases"],
-      ["/parties", "users", "Parties"],
-      ["/items", "package", "Items"],
-      ["/inventory", "warehouse", "Inventory"],
-      ["/payments", "wallet", "Payments"],
-      ["/barcodes", "qr-code", "Barcodes & QR"],
-      ["/settings", "settings", "Settings"],
+      ["/", "house", "Home"],
+      // ["/sales", "shopping-cart", "Sales"],
+      ["/reports", "file-text", "Reports"],
+      // ["/purchases", "shopping-bag", "Purchases"],
+      // ["/parties", "users", "Parties"],
+      // ["/items", "package", "Items"],
+      // ["/inventory", "warehouse", "Inventory"],
+      // ["/payments", "wallet", "Payments"],
+      // ["/barcodes", "qr-code", "Barcodes & QR"],
+      ["/settings/profile", "building-2", "Business Profile"],
+      ["/team", "users", "Team"],
+      ["/labels", "tag", "Labels"],
+      ["/businesses", "store", "Businesses"],
     ];
   const ACT = {
     lookup: () => {
@@ -1454,8 +1462,18 @@
       a.classList.toggle("col");
       localStorage.setItem("joyn:col", a.classList.contains("col") ? "1" : "0");
     },
-    pin: () => formPay("in"),
-    pout: () => formPay("out"),
+    pin: () =>
+      LIVE && window.JoynPayments && window.JoynPayments.open
+        ? window.JoynPayments.open("in")
+        : LIVE
+          ? go("/payments")
+          : formPay("in"),
+    pout: () =>
+      LIVE && window.JoynPayments && window.JoynPayments.open
+        ? window.JoynPayments.open("out")
+        : LIVE
+          ? go("/payments")
+          : formPay("out"),
   };
   const can = (p) => !LIVE || !window.JoynLive || JoynLive.can(p);
   const bizName = () =>
@@ -1560,6 +1578,18 @@
    )}${LO.length ? `<div class="mw"><button type="button" class="mbtn" id="mm" aria-haspopup="true" aria-expanded="false" aria-controls="mmp" ${moreOn ? 'aria-current="page"' : ""}>More${ic("chevron-down")}</button><div class="mmp" id="mmp" role="menu" aria-label="More pages" aria-hidden="true">${grp("Stock")}${grp("Business")}</div></div>` : ""}</nav>
  <div class="tr"><button class="ib2" aria-label="Search" data-act="gsearch">${ic("search")}</button>${bizSwitch("tn")}${bell("ib2")}<div style="position:relative"><button class="avt" id="um2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}">${esc(initials(U.name))}</button></div></div></header>`;
   }
+  function sidebar(path, act) {
+    return `<aside class="side" aria-label="Sidebar"><a class="slogo" href="#/" aria-label="Joyn — home"><img src="assets/logo.png" alt="Joyn" width="71" height="30"></a>${SIDE.filter(
+      (n) => can(n[0]),
+    )
+      .map(
+        (n) =>
+          `<a href="#${n[0]}" ${act(n[0])} title="${esc(n[2])}">${ic(n[1])}<span>${n[2]}</span></a>`,
+      )
+      .join(
+        "",
+      )}<button type="button" class="side-col" data-act="col" aria-label="Collapse sidebar" title="Collapse">${ic("panel-left-close")}<span>Collapse</span></button></aside>`;
+  }
   function shell(inner, path, ed) {
     if (
       LIVE &&
@@ -1571,8 +1601,9 @@
       (p === "/" ? path === "/" : path.startsWith(p))
         ? 'aria-current="page"'
         : "";
-    return `${U.preview ? '<div class="pre">Demo mode — local sample data (localhost only). Not connected to Joyn.</div>' : ""}${db.demo ? '<div class="pre" style="background:#7c3aed">Demo data — temporary, kept only in this browser, not connected to any server</div>' : ""}<div class="app">${ed ? "" : topnav(path, act)}
- <div><div class="wrap ${ed ? "ed" : ""}">${ed ? "" : `<div class="hd hd-shell">${bizSwitch("hd")}<div style="position:relative"><button class="who" id="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}"><span class="wl">Welcome ${esc(U.name || "User")}</span><span class="wa" aria-hidden="true">${esc(initials(U.name))}</span> ${ic("chevron-down")}</button></div><div style="display:flex;gap:8px">${bell("ib")}<button class="ib" aria-label="Search" data-act="gsearch">${ic("search")}</button><button class="ib" aria-label="Settings" data-go="/settings">${ic("settings")}</button></div></div>`}${ed || path === "/" ? "" : crumbs(path)}<main id="main">${inner}</main></div></div></div>
+    const col = localStorage.getItem("joyn:col") === "1" ? " col" : "";
+    return `${U.preview ? '<div class="pre">Demo mode — local sample data (localhost only). Not connected to Joyn.</div>' : ""}${db.demo ? '<div class="pre" style="background:#7c3aed">Demo data — temporary, kept only in this browser, not connected to any server</div>' : ""}<div class="app${col}">${ed ? "" : sidebar(path, act)}
+ <div><div class="wrap ${ed ? "ed" : ""}">${ed ? "" : `<div class="hd hd-shell"><div style="position:relative"><button class="who" id="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for ${esc(U.name || "User")}"><span class="wl">Hello, <span class="uname">${esc(U.name || "User")}</span></span><span class="wa" aria-hidden="true">${esc(initials(U.name))}</span> ${ic("chevron-down")}</button></div><div class="hd-tools">${bizSwitch("hd")}${bell("ib")}<button class="ib" aria-label="Search" data-act="gsearch">${ic("search")}</button><button class="ib" aria-label="Settings" data-go="/settings">${ic("settings")}</button></div></div>`}${ed || path === "/" ? "" : crumbs(path)}<main id="main">${inner}</main></div></div></div>
  ${
    ed
      ? ""
@@ -1583,57 +1614,103 @@
   }
   /* ---------- VIEWS ---------- */
   let TAB = "dash";
-  function home() {
+  function homeTabs(t) {
+    const cur = t || TAB;
+    return `<div class="seg" role="tablist"><button role="tab" id="td" aria-selected="${cur === "dash"}" data-tab="dash">${ic("layout-dashboard")}Dashboard</button><button role="tab" id="to" aria-selected="${cur === "ov"}" data-tab="ov">${ic("activity")}Overview</button></div>`;
+  }
+  function homeDash() {
     const dash = [
-      [
-        "shopping-cart",
-        "var(--grn)",
-        "Sale",
-        "Manage all your sales",
-        "/sales/new",
-        "/sales",
-      ],
-      [
-        "shopping-bag",
-        "var(--org)",
-        "Purchase",
-        "Manage all your purchases",
-        "/purchases/new",
-        "/purchases",
-      ],
-      [
-        "users",
-        "var(--blu)",
-        "Party",
-        "Manage all your parties",
-        "party",
-        "/parties",
-      ],
-      [
-        "package",
-        "var(--cyn)",
-        "Items",
-        "Manage your item catalogue",
-        "item",
-        "/items",
-      ],
-      [
-        "warehouse",
-        "var(--vio)",
-        "Inventory",
-        "Manage your inventory",
-        "adj",
-        "/inventory",
-      ],
+      {
+        icon: "shopping-cart",
+        color: "#E7F5EC",
+        icColor: "#168C52",
+        title: "Sale",
+        desc: "Manage all your sales",
+        go: "/sales",
+        add: "/sales/new",
+      },
+      {
+        icon: "shopping-bag",
+        color: "#FCF0E3",
+        icColor: "#D97724",
+        title: "Purchase",
+        desc: "Manage all your purchases",
+        go: "/purchases",
+        add: "/purchases/new",
+      },
+      {
+        icon: "users",
+        color: "#E8F0FE",
+        icColor: "#2863C8",
+        title: "Party",
+        desc: "Manage all your parties",
+        go: "/parties",
+        add: "/parties/new",
+      },
+      {
+        icon: "shapes",
+        color: "#E5F6F7",
+        icColor: "#138A9A",
+        title: "Items",
+        desc: "Manage your item catalogue",
+        go: "/items",
+        add: "/items/new",
+      },
+      {
+        icon: "arrow-down",
+        color: "#159447",
+        icColor: "#FFFFFF",
+        title: "Payment In",
+        desc: "Record payment received",
+        act: "pin",
+        perm: "/payments",
+        add:"/",
+        cls: "fc-green",
+      },
+      {
+        icon: "arrow-up",
+        color: "#d62d13",
+        icColor: "#FFFFFF",
+        title: "Payment Out",
+        desc: "Record payment paid out",
+        act: "pout",
+        perm: "/payments",
+        add: "/",
+        cls: "fc-red",
+      },
+      {
+        icon: "warehouse",
+        color: "#153b55",
+        icColor: "#FFFFFF",
+        title: "Inventory",
+        desc: "Manage your inventory",
+        go: "/inventory",
+        // add: "/items/new",
+        cls: "fc-mauve",
+      },
+      {
+        icon: "qr-code",
+        color: "#2159D8",
+        icColor: "#FFFFFF",
+        title: "Barcode",
+        desc: "Generate barcodes & QR codes",
+        go: "/barcodes",
+        cls: "fc-blue",
+      },
     ];
-    const tabs = `<div class="seg" role="tablist"><button role="tab" id="td" aria-selected="${TAB === "dash"}" data-tab="dash">${ic("layout-dashboard")}Dashboard</button><button role="tab" aria-selected="${TAB === "ov"}" data-tab="ov">${ic("activity")}Overview</button></div>`;
-    if (TAB === "dash")
-      return (
-        tabs +
-        `<div class="grid fgrid">${dash.map((c) => `<div class="fc" role="link" tabindex="0" data-go="${c[5]}"><div class="ico" style="background:${c[1]}">${ic(c[0])}</div><div class="t"><b>${c[2]}</b><small>${c[3]}</small></div><button class="b red sm" data-add="${c[4]}" aria-label="Add ${c[2]}">${ic("plus")}Add</button><span class="arr">${ic("arrow-right")}</span></div>`).join("")}</div>
- <button class="big blu" style="margin-top:14px" data-go="/barcodes"><span class="ico" style="background:#ffffff33">${ic("plus")}</span><span><span style="font-size:19px">Barcodes &amp; QR</span><small>Generate new barcodes / QR codes</small></span></button>
- <div class="grid g2" style="margin-top:14px"><button class="big pay" style="background:var(--grn)" data-act="pin">${ic("arrow-down-left")}Payment IN</button><button class="big pay" style="background:var(--red)" data-act="pout">${ic("arrow-up-right")}Payment OUT</button></div>`
-      );
+    const items = dash.filter((c) => can(c.perm || c.go));
+    return `<div class="grid fgrid">${items
+      .map((c) => {
+        const ico = `<span class="ico" style="background:${c.color}${c.icColor ? `;color:${c.icColor}` : ""}">${ic(c.icon)}</span>`;
+        return c.add
+          ? `<div class="fc${c.cls ? " " + c.cls : ""}" role="link" tabindex="0" data-go="${c.go}">${ico}<span class="t"><b>${c.title}</b><small>${c.desc}</small></span><button type="button" class="fc-add" data-go="${c.add}" aria-label="Add ${esc(c.title)}">${ic("plus")}Add</button><span class="arr" aria-hidden="true">${ic("arrow-right")}</span></div>`
+          : `<button type="button" class="fc${c.cls ? " " + c.cls : ""}" ${c.act ? `data-act="${c.act}"` : `data-go="${c.go}"`}>${ico}<span class="t"><b>${c.title}</b><small>${c.desc}</small></span><span class="arr" aria-hidden="true">${ic("arrow-right")}</span></button>`;
+      })
+      .join("")}</div>`;
+  }
+  function home() {
+    const tabs = homeTabs(TAB);
+    if (TAB === "dash") return tabs + homeDash();
     const ms = monthStart(),
       sl = db.sales.filter((x) => x.date >= ms),
       pu = db.purchases.filter((x) => x.date >= ms),
@@ -2417,6 +2494,8 @@
   const JA = (window.JoynApp = {
     LIVE,
     tab: () => TAB,
+    homeTabs,
+    homeDash,
     S,
     Store,
     form,

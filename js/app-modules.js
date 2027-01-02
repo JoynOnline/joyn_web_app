@@ -3,7 +3,7 @@
 const BT=p=>p.balType||(p.type==='customer'?'toReceive':'toPay'),kv=(l,v)=>v?`<div class="kv"><span>${l}</span><b>${v}</b></div>`:'',bal=b=>`${M(Math.abs(b))} ${b>0?'to receive':b<0?'to pay':''}`.trim(),inp='style="width:100%;padding:11px;border:1px solid var(--line);border-radius:12px"';
 const share=async(title,text)=>{try{if(navigator.share){await navigator.share({title,text});return}await navigator.clipboard.writeText(text);toast('Copied to clipboard')}catch(e){if(e&&e.name!=='AbortError')toast('Sharing is not available in this browser.',1)}};
 /* ---- nav ---- */
-const st=A.SIDE.find(n=>n[0]==='/settings');st[1]='settings';st[2]='Settings';A.SIDE.push(['/team','users-round','Team'],['/labels','tags','Labels'],['/businesses','store','Businesses']);
+const st=A.SIDE.find(n=>n[0]==='/settings');if(st){st[1]='settings';st[2]='Settings';}[['/team','users-round','Team'],['/labels','tags','Labels'],['/businesses','store','Businesses']].forEach(item=>{if(!A.SIDE.some(n=>n[0]===item[0]))A.SIDE.push(item)});
 /* ---- code rendering (QR / barcode) ---- */
 function code(el,val,type){try{if(type==='qr'&&window.qrcode){const q=qrcode(0,'M');q.addData(val);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});return}
  if(window.JsBarcode){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.innerHTML='';el.append(svg);JsBarcode(svg,val,{format:/^\d{13}$/.test(val)?'EAN13':'CODE128',displayValue:true,fontSize:12,height:40,margin:2});return}}catch(e){}el.textContent=val}
